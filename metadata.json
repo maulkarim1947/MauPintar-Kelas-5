@@ -1,0 +1,6 @@
+{
+  "name": "Mau Pintar - SAS Kelas 5 SD",
+  "description": "Aplikasi persiapan ujian SAS Kelas 5 SD Mau Pintar Bimbingan Belajar bertema Minecraft dengan pemandu suara, pengawas kejujuran, analitik nilai, dan sinkronisasi Google Drive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

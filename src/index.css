@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #F3EFE4;
+    --bg-surface: #FFFDF8;
+    --bg-stone: #E5E0D3;
+    --border-block: #2E2720;
+    --border-soft: #C9BFA9;
+    --text-primary: #1E1B16;
+    --text-muted: #5A5348;
+    --emerald-main: #179E4C;
+    --emerald-dark: #0F6E34;
+    --oak-main: #8C5A32;
+    --oak-dark: #5C3A1E;
+    --redstone-main: #C83232;
+    --redstone-dark: #8E1F1F;
+    --gold-main: #D99B16;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    background-image:
+      linear-gradient(rgba(46, 39, 32, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46, 39, 32, 0.035) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-pixel {
+  font-family: "Silkscreen", "Plus Jakarta Sans", monospace;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minecraft stepped block containers */
+.mc-block {
+  background-color: #FFFDF8;
+  border: 2px solid #2E2720;
+  box-shadow: 4px 4px 0px #2E2720;
+}
+
+.mc-block-oak {
+  background-color: #F7EEDF;
+  border: 2px solid #5C3A1E;
+  box-shadow: 4px 4px 0px #5C3A1E;
+}
+
+.mc-block-stone {
+  background-color: #ECEAE4;
+  border: 2px solid #3B3F45;
+  box-shadow: 3px 3px 0px #3B3F45;
+}
+
+/* Tactile Minecraft buttons */
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  border: 2px solid #1E1B16;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 3px 0 #1E1B16;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mc-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.mc-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.2), 0 1px 0 #1E1B16;
+}
+
+.mc-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mc-btn-emerald {
+  background-color: #179E4C;
+  color: #FFFFFF;
+}
+.mc-btn-emerald:hover:not(:disabled) {
+  background-color: #1BB557;
+}
+
+.mc-btn-oak {
+  background-color: #8C5A32;
+  color: #FFFFFF;
+}
+.mc-btn-oak:hover:not(:disabled) {
+  background-color: #9F673B;
+}
+
+.mc-btn-redstone {
+  background-color: #C83232;
+  color: #FFFFFF;
+}
+.mc-btn-redstone:hover:not(:disabled) {
+  background-color: #DC3C3C;
+}
+
+.mc-btn-gold {
+  background-color: #D99B16;
+  color: #1E1B16;
+}
+.mc-btn-gold:hover:not(:disabled) {
+  background-color: #EAB024;
+}
+
+.mc-btn-stone {
+  background-color: #E5E0D3;
+  color: #1E1B16;
+}
+.mc-btn-stone:hover:not(:disabled) {
+  background-color: #EFEBE0;
+}
+
+/* Official Google Sign-In Button Styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  background-color: #FFFFFF;
+  background-image: none;
+  border: 2px solid #2E2720;
+  color: #1F1F1F;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  height: 44px;
+  letter-spacing: 0.15px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 16px;
+  position: relative;
+  text-align: center;
+  transition: background-color .18s, box-shadow .18s, transform .12s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #2E2720;
+}
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  transform: translateY(-1px);
+}
+.gsi-material-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #2E2720;
+}
+.gsi-material-button .gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+}
+
+/* Exam lockdown: prevent selection & drag during active test */
+.exam-locked {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
