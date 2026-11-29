@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { ExamSubject, OptionKey } from "../data/questionBank";
 import type { ExamMode, HonestyStatus, SessionQuestion } from "../types/exam";
+import { QuestionVisualAid } from "./QuestionVisualAid";
 
 interface ExamViewProps {
   subject: ExamSubject;
@@ -48,13 +49,11 @@ function shuffleArray<T>(arr: T[]): T[] {
 function buildSessionQuestions(subject: ExamSubject, mode: ExamMode): SessionQuestion[] {
   const baseQuestions =
     mode === "simulasi"
-      ? subject.questions
-      : [
-          // Include first 2 passage questions + 8 varied questions across the bank for 10-question quick mode
-          subject.questions[0],
-          subject.questions[1],
+      ? shuffleArray(subject.questions)
+      : shuffleArray([
+          ...shuffleArray(subject.questions.slice(0, 4)).slice(0, 2),
           ...shuffleArray(subject.questions.slice(4)).slice(0, 8),
-        ];
+        ]);
 
   return baseQuestions.map((q, idx) => {
     const shuffledOpts = shuffleArray(q.options);
@@ -154,6 +153,14 @@ export const ExamView: React.FC<ExamViewProps> = ({
   const copyCountRef = useRef(0);
   const answersRef = useRef(answers);
   const secondsLeftRef = useRef(secondsLeft);
+  const spokenPassagesRef = useRef<Set<string>>(new Set());
+  const initialViewportRef = useRef({
+    width: typeof window !== "undefined" ? window.innerWidth : 1200,
+    height: typeof window !== "undefined" ? window.innerHeight : 800,
+  });
+  const hadFullscreenRef = useRef(
+    typeof document !== "undefined" && Boolean(document.fullscreenElement)
+  );
 
   answersRef.current = answers;
   secondsLeftRef.current = secondsLeft;
@@ -174,7 +181,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
     setShowSubmitConfirm(false);
     try {
       if (document.fullscreenElement) {
-        await document.exitFullscreen().catch(() => {});
+        document.exitFullscreen().catch(() => {});
       }
       try {
         localStorage.removeItem(draftKey);
@@ -217,12 +224,17 @@ export const ExamView: React.FC<ExamViewProps> = ({
       lang === "en-US"
         ? `Question number ${currentQ.index + 1}. `
         : `Soal nomor ${currentQ.index + 1}. `;
-    const passageIntro =
-      currentQ.passageText && currentQ.index === 0
-        ? lang === "en-US"
-          ? `Reading passage: ${currentQ.passageText}. `
-          : `Teks bacaan: ${currentQ.passageText}. `
-        : "";
+    let passageIntro = "";
+    if (currentQ.passageText) {
+      const passageKey = currentQ.passageTitle || currentQ.passageText.slice(0, 40);
+      if (!spokenPassagesRef.current.has(passageKey)) {
+        spokenPassagesRef.current.add(passageKey);
+        passageIntro =
+          lang === "en-US"
+            ? `Reading passage: ${currentQ.passageText}. `
+            : `Teks bacaan: ${currentQ.passageText}. `;
+      }
+    }
     onSpeak(`${passageIntro}${prefix}${currentQ.question}`, lang);
   }, [currentIndex, voiceEnabled, autoDubbing, currentQ, subject.voiceLang, onSpeak]);
 
@@ -329,6 +341,33 @@ export const ExamView: React.FC<ExamViewProps> = ({
       }
     };
 
+    const onWindowResize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w > initialViewportRef.current.width) {
+        initialViewportRef.current.width = w;
+      }
+      if (h > initialViewportRef.current.height) {
+        initialViewportRef.current.height = h;
+      }
+      if (
+        initialViewportRef.current.width >= 640 &&
+        (w < initialViewportRef.current.width * 0.68 ||
+          h < initialViewportRef.current.height * 0.62)
+      ) {
+        recordFocusViolation("Terdeteksi mengecilkan jendela / mode layar terbagi (split-screen)");
+      }
+    };
+
+    const onFullscreenChange = () => {
+      if (document.fullscreenElement) {
+        hadFullscreenRef.current = true;
+      } else if (hadFullscreenRef.current && !submittedRef.current) {
+        hadFullscreenRef.current = false;
+        recordFocusViolation("Terdeteksi keluar dari mode Layar Penuh saat ujian");
+      }
+    };
+
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("blur", onWindowBlur);
     document.addEventListener("copy", onBlockClipboard);
@@ -338,6 +377,8 @@ export const ExamView: React.FC<ExamViewProps> = ({
     document.addEventListener("dragstart", onDragStart);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("beforeunload", onBeforeUnload);
+    window.addEventListener("resize", onWindowResize);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
 
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
@@ -349,6 +390,8 @@ export const ExamView: React.FC<ExamViewProps> = ({
       document.removeEventListener("dragstart", onDragStart);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("beforeunload", onBeforeUnload);
+      window.removeEventListener("resize", onWindowResize);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
     };
   }, [onPlayAlert, onSpeak, voiceEnabled]);
 
@@ -569,6 +612,11 @@ export const ExamView: React.FC<ExamViewProps> = ({
             <div className="text-base sm:text-lg font-semibold text-[#1E1B16] leading-relaxed whitespace-pre-line">
               {currentQ.question}
             </div>
+
+            <QuestionVisualAid
+              subjectId={subject.id}
+              questionNumber={currentQ.originalNumber}
+            />
 
             {/* Shuffled Options A, B, C, D */}
             <div className="space-y-3">

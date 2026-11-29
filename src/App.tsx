@@ -8,6 +8,14 @@ import { ExamView } from "./components/ExamView";
 import { ResultView } from "./components/ResultView";
 import { AnalyticsView } from "./components/AnalyticsView";
 import { TeacherPanelView } from "./components/TeacherPanelView";
+import { StudyMaterialView } from "./components/StudyMaterialView";
+import {
+  autoDownloadScoreCard,
+  generateScoreCardBlob,
+  preloadScoreCardAssets,
+  shareScoreCardImage,
+  type ScoreCardFormat,
+} from "./utils/scoreImageGenerator";
 import {
   playBlockClick,
   playEmeraldChime,
@@ -21,9 +29,37 @@ import type {
   ActivePage,
   ExamMode,
   ExamResultRecord,
+  HonestyStatus,
   QuestionDetailRecord,
+  ReadinessStatus,
   SessionQuestion,
 } from "./types/exam";
+
+const LOCAL_RESULTS_KEY = "mau_pintar_local_results_v1";
+
+function loadLocalResults(): ExamResultRecord[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_RESULTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalResult(rec: ExamResultRecord) {
+  try {
+    const existing = loadLocalResults();
+    const merged = [rec, ...existing.filter((r) => r.sessionId !== rec.sessionId)].slice(
+      0,
+      100
+    );
+    localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(merged));
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export default function App() {
   const [showWelcome, setShowWelcome] = useState(true);
@@ -41,9 +77,15 @@ export default function App() {
     studentClass: string;
   } | null>(null);
   const [latestResult, setLatestResult] = useState<ExamResultRecord | null>(null);
+  const [materialSubjectId, setMaterialSubjectId] = useState<string>(SUBJECTS[0].id);
+  const [scoreCardBackup, setScoreCardBackup] = useState<{
+    dataUrl: string;
+    filename: string;
+    sealCode: string;
+  } | null>(null);
 
   // Results state for Analytics & Teacher Panel
-  const [results, setResults] = useState<ExamResultRecord[]>([]);
+  const [results, setResults] = useState<ExamResultRecord[]>(() => loadLocalResults());
   const [resultsLoading, setResultsLoading] = useState(false);
 
   // Voice & SFX state — ON by default when entering web
@@ -76,20 +118,35 @@ export default function App() {
 
   const fetchResults = useCallback(async (refreshRemote = false) => {
     setResultsLoading(true);
+    const local = loadLocalResults();
     try {
       const res = await fetch(`/api/results${refreshRemote ? "?refresh=1" : ""}`);
-      const data = await res.json();
-      if (data.ok && Array.isArray(data.results)) {
-        setResults(data.results);
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/json")) {
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.results)) {
+          const map = new Map<string, ExamResultRecord>();
+          for (const r of [...data.results, ...local]) {
+            if (!map.has(r.sessionId)) map.set(r.sessionId, r);
+          }
+          setResults(
+            Array.from(map.values()).sort(
+              (a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
+            )
+          );
+          return;
+        }
       }
+      setResults(local);
     } catch {
-      // Keep existing results
+      setResults(local);
     } finally {
       setResultsLoading(false);
     }
   }, []);
 
   useEffect(() => {
+    preloadScoreCardAssets();
     fetchResults(false);
   }, [fetchResults]);
 
@@ -232,46 +289,192 @@ export default function App() {
     });
 
     const sessionId = payload.sessionId;
+    const submittedAt = new Date().toISOString();
 
-    const res = await fetch("/api/results", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        sessionId,
-        submittedAt: new Date().toISOString(),
-        studentName: activeExam.studentName,
-        studentClass: activeExam.studentClass,
-        subjectId: activeExam.subject.id,
-        subjectName: activeExam.subject.name,
-        mode: activeExam.mode,
-        durationSeconds: payload.durationSeconds,
-        focusViolations: payload.focusViolations,
-        copyShortcutViolations: payload.copyShortcutViolations,
-        details,
-      }),
-    });
+    // 1. Compute score & attemptNumber immediately so auto-download triggers inside the user's tap gesture!
+    const totalQuestions = details.length;
+    const correctCount = details.filter((d) => d.isCorrect).length;
+    const unansweredCount = details.filter((d) => !d.selectedOriginalKey).length;
+    const wrongCount = totalQuestions - correctCount;
+    const score = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+    const totalViolations = payload.focusViolations + payload.copyShortcutViolations;
+    const honestyStatus: HonestyStatus =
+      totalViolations <= 0
+        ? "Jujur Penuh"
+        : totalViolations <= 2
+        ? "Perlu Perhatian"
+        : "Pelanggaran Fokus";
 
-    const data = await res.json();
-    if (data.ok && data.result) {
-      const saved: ExamResultRecord = data.result;
-      setLatestResult(saved);
-      setActiveExam(null);
-      setActivePage("result");
-      playLevelUp(voiceSettings.sfxMuted);
-      await fetchResults(false);
-
-      const summarySpeech = `Selamat ${saved.studentName}! Kamu telah menyelesaikan ujian ${saved.subjectName} dengan nilai ${saved.score}. Jawaban benar ${saved.correctCount} dari ${saved.totalQuestions} soal. ${
-        saved.analysis.kkmPassed
-          ? "Hebat sekali, kamu sudah melampaui target KKM 75!"
-          : "Terus semangat berlatih lagi agar melampaui target KKM 75 ya!"
-      } Status kejujuran kamu: ${saved.honestyStatus}.`;
-
-      if (voiceSettings.voiceEnabled) {
-        runSpeak(summarySpeech, "id-ID");
-      } else {
-        setCurrentScript(summarySpeech);
+    const normalizedStudent = activeExam.studentName.trim().toLowerCase();
+    const knownAttempts = new Set<string>();
+    for (const r of [...results, ...loadLocalResults()]) {
+      if (
+        r.studentName.trim().toLowerCase() === normalizedStudent &&
+        r.subjectId === activeExam.subject.id &&
+        r.sessionId !== sessionId
+      ) {
+        knownAttempts.add(r.sessionId);
       }
     }
+    const attemptNumber = knownAttempts.size + 1;
+
+    const kkmPassed = score >= 75;
+    const readinessStatus: ReadinessStatus =
+      score >= 75 && honestyStatus !== "Pelanggaran Fokus"
+        ? "Siap Ujian Besok"
+        : "Harus Belajar Lagi";
+    const readinessNote =
+      readinessStatus === "Siap Ujian Besok"
+        ? `Nilai ${score} melampaui KKM 75 dengan status ${honestyStatus}. Kamu sudah siap menghadapi ujian besok!`
+        : !kkmPassed
+        ? `Nilai ${score} belum mencapai target KKM 75. Ayo pelajari kembali modul materi per bab dan ulangi latihan!`
+        : "Nilai sudah tuntas, namun terdeteksi terlalu sering meninggalkan layar ujian. Ulangi latihan dengan fokus penuh agar benar-benar siap!";
+
+    const passageQs = details.filter((d) => d.isPassageQuestion);
+    const passageCorrect = passageQs.filter((d) => d.isCorrect).length;
+    const passageTotal = passageQs.length;
+    const passageAccuracyPct =
+      passageTotal > 0 ? Math.round((passageCorrect / passageTotal) * 100) : 100;
+    const answerSummary = details
+      .map(
+        (d) =>
+          `${d.questionNumber}:${d.selectedDisplayLetter || "-"}${d.isCorrect ? "✓" : "✗"}`
+      )
+      .join(" | ");
+
+    const clientRecord: ExamResultRecord = {
+      sessionId,
+      submittedAt,
+      studentName: activeExam.studentName,
+      studentClass: activeExam.studentClass,
+      subjectId: activeExam.subject.id,
+      subjectName: activeExam.subject.name,
+      mode: activeExam.mode,
+      attemptNumber,
+      totalQuestions,
+      correctCount,
+      wrongCount,
+      unansweredCount,
+      score,
+      durationSeconds: payload.durationSeconds,
+      focusViolations: payload.focusViolations,
+      copyShortcutViolations: payload.copyShortcutViolations,
+      totalViolations,
+      honestyStatus,
+      answerSummary,
+      details,
+      analysis: {
+        kkmTarget: 75,
+        kkmPassed,
+        kkmLabel: kkmPassed ? "Tuntas KKM 75" : "Belum Tuntas KKM 75",
+        readinessStatus,
+        readinessNote,
+        passageCorrect,
+        passageTotal,
+        passageAccuracyPct,
+        readingComprehensionNote:
+          passageTotal > 0
+            ? `Pemahaman bacaan: benar ${passageCorrect} dari ${passageTotal} soal bacaan.`
+            : "Semua soal berbentuk pemahaman konsep.",
+        honestyNote:
+          totalViolations === 0
+            ? "Mengerjakan dengan fokus penuh tanpa pelanggaran."
+            : `Tercatat ${totalViolations} kali pelanggaran fokus/pintasan selama ujian.`,
+        wrongQuestionNumbers: details
+          .filter((d) => !d.isCorrect)
+          .map((d) => d.questionNumber),
+      },
+      syncStatus: "pending",
+      syncMessage: "Menyinkronkan ke Google Spreadsheet Guru & backup foto PNG otomatis...",
+    };
+
+    // 2. Immediately generate & trigger PNG download while user gesture is still active (critical for mobile HP)
+    let downloadedCard: {
+      dataUrl: string;
+      filename: string;
+      sealCode: string;
+    } | null = null;
+    try {
+      const card = await autoDownloadScoreCard(clientRecord, "png");
+      downloadedCard = {
+        dataUrl: card.dataUrl,
+        filename: card.filename,
+        sealCode: card.sealCode,
+      };
+    } catch {
+      // Non-blocking fallback
+    }
+
+    saveLocalResult(clientRecord);
+    setLatestResult(clientRecord);
+    setScoreCardBackup(downloadedCard);
+    setActiveExam(null);
+    setActivePage("result");
+    playLevelUp(voiceSettings.sfxMuted);
+
+    const readinessText =
+      clientRecord.analysis.readinessStatus === "Siap Ujian Besok"
+        ? "Keterangan: kamu sudah siap ujian besok!"
+        : "Keterangan: kamu harus belajar lagi ya!";
+    const summarySpeech = `Selamat ${clientRecord.studentName}! Kamu telah menyelesaikan ujian ${clientRecord.subjectName}, percobaan ke-${clientRecord.attemptNumber}, dengan nilai ${clientRecord.score}. Jawaban benar ${clientRecord.correctCount} dari ${clientRecord.totalQuestions} soal. ${readinessText} Gambar bukti nilai berstempel resmi Mau Pintar juga sudah otomatis diunduh sebagai cadangan.`;
+
+    if (voiceSettings.voiceEnabled) {
+      runSpeak(summarySpeech, "id-ID");
+    } else {
+      setCurrentScript(summarySpeech);
+    }
+
+    // 3. Persist to server & sync to Google Sheets / Drive without delaying mobile download
+    try {
+      const res = await fetch("/api/results", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          submittedAt,
+          studentName: clientRecord.studentName,
+          studentClass: clientRecord.studentClass,
+          subjectId: clientRecord.subjectId,
+          subjectName: clientRecord.subjectName,
+          mode: clientRecord.mode,
+          attemptNumber: clientRecord.attemptNumber,
+          durationSeconds: payload.durationSeconds,
+          focusViolations: payload.focusViolations,
+          copyShortcutViolations: payload.copyShortcutViolations,
+          details,
+        }),
+      });
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/json")) {
+        const data = await res.json();
+        if (data.ok && data.result) {
+          const syncedRecord = data.result as ExamResultRecord;
+          saveLocalResult(syncedRecord);
+          setLatestResult(syncedRecord);
+          if (syncedRecord.attemptNumber !== clientRecord.attemptNumber) {
+            const updatedCard = await generateScoreCardBlob(syncedRecord, "png").catch(
+              () => null
+            );
+            if (updatedCard) {
+              setScoreCardBackup({
+                dataUrl: updatedCard.dataUrl,
+                filename: updatedCard.filename,
+                sealCode: updatedCard.sealCode,
+              });
+            }
+          }
+        }
+      }
+    } catch {
+      const offlineRecord: ExamResultRecord = {
+        ...clientRecord,
+        syncMessage: "Tersimpan Lokal & Backup Foto PNG Berstempel Resmi.",
+      };
+      saveLocalResult(offlineRecord);
+      setLatestResult(offlineRecord);
+    }
+
+    await fetchResults(false);
   };
 
   const navigateTo = (page: ActivePage) => {
@@ -344,6 +547,15 @@ export default function App() {
               </button>
               <button
                 type="button"
+                onClick={() => navigateTo("materials")}
+                className={`whitespace-nowrap shrink-0 cursor-pointer hover:text-[#1E1B16] hover:underline underline-offset-4 ${
+                  activePage === "materials" ? "text-[#179E4C] underline font-bold" : ""
+                }`}
+              >
+                Materi Bab
+              </button>
+              <button
+                type="button"
                 onClick={() => navigateTo("analytics")}
                 className={`whitespace-nowrap shrink-0 cursor-pointer hover:text-[#1E1B16] hover:underline underline-offset-4 ${
                   activePage === "analytics" ? "text-[#179E4C] underline font-bold" : ""
@@ -397,6 +609,13 @@ export default function App() {
               className={activePage === "home" ? "text-[#179E4C] font-bold underline" : "text-[#4A4338]"}
             >
               Beranda
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo("materials")}
+              className={activePage === "materials" ? "text-[#179E4C] font-bold underline" : "text-[#4A4338]"}
+            >
+              Materi Bab
             </button>
             <button
               type="button"
@@ -468,10 +687,28 @@ export default function App() {
               setSelectedMode(m);
             }}
             onSelectSubject={handleSelectSubject}
+            onOpenMaterial={(subj) => {
+              playBlockClick(voiceSettings.sfxMuted);
+              setMaterialSubjectId(subj.id);
+              navigateTo("materials");
+            }}
+            onOpenAllMaterials={() => {
+              playBlockClick(voiceSettings.sfxMuted);
+              navigateTo("materials");
+            }}
             studentName={studentName}
             studentClass={studentClass}
             onChangeStudentName={setStudentName}
             onChangeStudentClass={setStudentClass}
+          />
+        )}
+
+        {activePage === "materials" && (
+          <StudyMaterialView
+            initialSubjectId={materialSubjectId}
+            onSpeak={(text, lang) => runSpeak(text, lang, true)}
+            onStartPractice={(subj) => handleSelectSubject(subj)}
+            onBackHome={() => navigateTo("home")}
           />
         )}
 
@@ -499,8 +736,24 @@ export default function App() {
         {activePage === "result" && latestResult && (
           <ResultView
             result={latestResult}
+            scoreCardDataUrl={scoreCardBackup?.dataUrl}
+            scoreCardFilename={scoreCardBackup?.filename}
+            scoreCardSealCode={scoreCardBackup?.sealCode}
+            onRedownloadCard={async (format: ScoreCardFormat = "png") => {
+              playBlockClick(voiceSettings.sfxMuted);
+              const card = await autoDownloadScoreCard(latestResult, format);
+              setScoreCardBackup({
+                dataUrl: card.dataUrl,
+                filename: card.filename,
+                sealCode: card.sealCode,
+              });
+            }}
+            onShareCard={async () => {
+              playBlockClick(voiceSettings.sfxMuted);
+              await shareScoreCardImage(latestResult, "png");
+            }}
             onSpeakSummary={() => {
-              const summarySpeech = `Ringkasan hasil ujian ${latestResult.subjectName} atas nama ${latestResult.studentName}. Nilai kamu ${latestResult.score}, benar ${latestResult.correctCount} dari ${latestResult.totalQuestions} soal. ${latestResult.analysis.readingComprehensionNote} Status kejujuran: ${latestResult.honestyStatus}.`;
+              const summarySpeech = `Ringkasan hasil ujian ${latestResult.subjectName} atas nama ${latestResult.studentName}, percobaan ke-${latestResult.attemptNumber}. Nilai kamu ${latestResult.score}, benar ${latestResult.correctCount} dari ${latestResult.totalQuestions} soal. ${latestResult.analysis.readinessStatus}. ${latestResult.analysis.honestyNote}`;
               runSpeak(summarySpeech, "id-ID", true);
             }}
             onGoAnalytics={() => navigateTo("analytics")}

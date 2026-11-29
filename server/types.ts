@@ -4,6 +4,8 @@ export type HonestyStatus = "Jujur Penuh" | "Perlu Perhatian" | "Pelanggaran Fok
 
 export type SyncStatus = "synced" | "pending" | "local-only";
 
+export type ReadinessStatus = "Siap Ujian Besok" | "Harus Belajar Lagi";
+
 export interface QuestionDetailRecord {
   questionNumber: number;
   selectedOriginalKey: string | null;
@@ -24,6 +26,8 @@ export interface LearningAnalysis {
   readingComprehensionNote: string;
   wrongQuestionNumbers: number[];
   honestyNote: string;
+  readinessStatus: ReadinessStatus;
+  readinessNote: string;
 }
 
 export interface ExamResultRecord {
@@ -34,6 +38,7 @@ export interface ExamResultRecord {
   subjectId: string;
   subjectName: string;
   mode: ExamMode;
+  attemptNumber: number;
   totalQuestions: number;
   correctCount: number;
   wrongCount: number;
@@ -52,7 +57,7 @@ export interface ExamResultRecord {
 }
 
 export interface TeacherConfigStore {
-  passcodeHash?: string; // "scrypt$saltHex$hashHex"
+  passcodeHash?: string;
   appsScriptUrl?: string;
   spreadsheetId?: string;
   spreadsheetName?: string;

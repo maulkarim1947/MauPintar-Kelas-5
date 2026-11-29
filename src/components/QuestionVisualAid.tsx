@@ -1,0 +1,361 @@
+import React from "react";
+
+interface QuestionVisualAidProps {
+  subjectId: string;
+  questionNumber: number;
+}
+
+interface VisualData {
+  title: string;
+  kind: "table" | "svg";
+  headers?: string[];
+  rows?: string[][];
+  svgType?:
+    | "triangle-equilateral"
+    | "square"
+    | "rectangle"
+    | "hexagon"
+    | "kite"
+    | "trapezoid"
+    | "compare-rects"
+    | "food-chain"
+    | "water-cycle"
+    | "rhythm-checker"
+    | "zigzag-run";
+}
+
+function getVisualForQuestion(subjectId: string, qNum: number): VisualData | null {
+  if (subjectId === "pancasila") {
+    if (qNum >= 1 && qNum <= 4) {
+      return {
+        title: "Tabel Ringkas Kronologi Bacaan Sidang BPUPKI",
+        kind: "table",
+        headers: ["Tanggal", "Peristiwa", "Tokoh / Panitia"],
+        rows: [
+          ["29 Mei 1945", "Usulan 5 asas dasar negara", "Mohammad Yamin"],
+          ["31 Mei 1945", "Usulan paham integralistik", "Prof. Dr. Soepomo"],
+          ["1 Juni 1945", "Pidato nama 'Pancasila'", "Ir. Soekarno"],
+          ["22 Juni 1945", "Rumusan Piagam Jakarta", "Panitia Sembilan"],
+          ["18 Agustus 1945", "Penetapan resmi dasar negara", "PPKI"],
+        ],
+      };
+    }
+    if (qNum >= 15 && qNum <= 20) {
+      return {
+        title: "Ilustrasi Klasifikasi Norma di Masyarakat",
+        kind: "table",
+        headers: ["Norma", "Sumber", "Bentuk Sanksi"],
+        rows: [
+          ["Agama", "Ajaran Tuhan / Kitab Suci", "Dosa (pahala & sanksi Tuhan)"],
+          ["Kesusilaan", "Hati nurani pribadi", "Rasa malu, menyesal, bersalah"],
+          ["Kesopanan", "Tata krama pergaulan", "Teguran & dicela warga"],
+          ["Hukum", "Peraturan tertulis negara", "Tegas: denda atau penjara"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "inggris") {
+    if (qNum >= 1 && qNum <= 4) {
+      return {
+        title: "Shopping List Illustration (Mrs. Rina)",
+        kind: "table",
+        headers: ["Item", "Quantity / Measure", "Detail"],
+        rows: [
+          ["Mangoes", "2 kilos", "Rp20.000 / kilo"],
+          ["Bananas", "1 bunch", "Fresh market fruit"],
+          ["Water", "1 glass", "Liquid (Uncountable)"],
+          ["Sugar", "2 spoons", "Sweetener (Uncountable)"],
+        ],
+      };
+    }
+    if (qNum >= 23 && qNum <= 26) {
+      return {
+        title: "Street & Object Position Reference",
+        kind: "table",
+        headers: ["Posisi Gambar", "Keterangan Lokasi"],
+        rows: [
+          ["[Bank] — [Mosque] — [School]", "Masjid berada di antara Bank & Sekolah"],
+          ["[Library]   || Jalan ||   [Market]", "Perpustakaan berhadapan seberang jalan dengan Pasar"],
+          ["[Cabinet ( Spoon )]", "Sendok berada di dalam lemari"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "ipas") {
+    if (qNum >= 1 && qNum <= 4) {
+      return {
+        title: "Tabel Alur Kegiatan Ekonomi Pesisir Sidoarjo",
+        kind: "table",
+        headers: ["Tahap", "Pelaku di Bacaan", "Aktivitas"],
+        rows: [
+          ["Tahap 1", "Petambak & Perajin Lokal", "Mengolah udang menjadi kerupuk udang"],
+          ["Tahap 2", "Pedagang", "Menyalurkan barang ke berbagai toko"],
+          ["Tahap 3", "Masyarakat", "Membeli dan memakan bandeng asap"],
+        ],
+      };
+    }
+    if (qNum === 17 || qNum === 18) {
+      return {
+        title: "Ilustrasi Rantai Makanan Ekosistem Sawah",
+        kind: "svg",
+        svgType: "food-chain",
+      };
+    }
+    if (qNum >= 25 && qNum <= 29) {
+      return {
+        title: "Diagram Alur 4 Tahap Siklus Air",
+        kind: "svg",
+        svgType: "water-cycle",
+      };
+    }
+  }
+
+  if (subjectId === "matematika") {
+    if (qNum >= 1 && qNum <= 4) {
+      return {
+        title: "Tabel Data Penjualan & Pita Koperasi 'Maju Jaya'",
+        kind: "table",
+        headers: ["Data Koperasi", "Nilai / Ukuran"],
+        rows: [
+          ["Pendapatan Bulan 1", "Rp47.850"],
+          ["Pendapatan Bulan 2", "Rp54.289"],
+          ["Panjang Pita Merah", "12 meter"],
+          ["Panjang Pita Biru", "18 meter"],
+        ],
+      };
+    }
+    if (qNum === 21) return { title: "Ilustrasi Segitiga Sama Sisi (s = 15 cm)", kind: "svg", svgType: "triangle-equilateral" };
+    if (qNum === 22) return { title: "Ilustrasi Taman Persegi (Keliling = 36 m)", kind: "svg", svgType: "square" };
+    if (qNum === 23) return { title: "Ilustrasi Persegi Panjang (p = 12 cm, l = 8 cm)", kind: "svg", svgType: "rectangle" };
+    if (qNum === 24) return { title: "Ilustrasi Segi Enam Beraturan (s = 7 cm)", kind: "svg", svgType: "hexagon" };
+    if (qNum === 27) return { title: "Ilustrasi Segitiga (alas = 10 cm, tinggi = 6 cm)", kind: "svg", svgType: "triangle-equilateral" };
+    if (qNum === 28) return { title: "Ilustrasi Layang-Layang (d1 = 8 cm, d2 = 12 cm)", kind: "svg", svgType: "kite" };
+    if (qNum === 29) return { title: "Ilustrasi Trapesium (a = 6 cm, b = 10 cm, t = 5 cm)", kind: "svg", svgType: "trapezoid" };
+    if (qNum === 30) return { title: "Ilustrasi Perbandingan 2 Bangun Berkeliling 16 cm", kind: "svg", svgType: "compare-rects" };
+  }
+
+  if (subjectId === "btq") {
+    if (qNum >= 5 && qNum <= 8) {
+      return {
+        title: "Tabel Peta Pertemuan Mim Sukun (مْ)",
+        kind: "table",
+        headers: ["Huruf Setelah مْ", "Cara Membaca"],
+        rows: [
+          ["ب (Ba)", "Samar di bibir disertai dengung 2 harakat"],
+          ["م (Mim)", "Melebur dengan huruf mim berikutnya + dengung"],
+          ["26 huruf selain م & ب", "Jelas di bibir tanpa dengung"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "pjok") {
+    if (qNum === 29 || qNum === 30) {
+      return {
+        title: "Ilustrasi Lintasan Lari Zigzag Melewati Kerucut Pembatas",
+        kind: "svg",
+        svgType: "zigzag-run",
+      };
+    }
+  }
+
+  if (subjectId === "senirupa") {
+    if (qNum === 19) {
+      return {
+        title: "Ilustrasi Pola Papan Catur Hitam-Putih",
+        kind: "svg",
+        svgType: "rhythm-checker",
+      };
+    }
+  }
+
+  return null;
+}
+
+export const QuestionVisualAid: React.FC<QuestionVisualAidProps> = ({
+  subjectId,
+  questionNumber,
+}) => {
+  const visual = getVisualForQuestion(subjectId, questionNumber);
+  if (!visual) return null;
+
+  return (
+    <div className="p-4 bg-[#F7EEDF] border-2 border-[#5C3A1E] space-y-3">
+      <p className="text-xs font-bold text-[#5C3A1E]">{visual.title}</p>
+
+      {visual.kind === "table" && visual.headers && visual.rows && (
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse bg-[#FFFDF8] border-2 border-[#2E2720] text-xs">
+            <thead>
+              <tr className="bg-[#E5E0D3] border-b-2 border-[#2E2720]">
+                {visual.headers.map((h, i) => (
+                  <th key={i} className="py-2 px-3 font-bold text-[#1E1B16] border-r border-[#C9BFA9] last:border-r-0">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {visual.rows.map((row, rIdx) => (
+                <tr key={rIdx} className="border-b border-[#E5E0D3] last:border-b-0">
+                  {row.map((cell, cIdx) => (
+                    <td key={cIdx} className="py-2 px-3 text-[#1E1B16] border-r border-[#E5E0D3] last:border-r-0">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {visual.kind === "svg" && (
+        <div className="bg-[#FFFDF8] border-2 border-[#2E2720] p-3 flex justify-center">
+          {visual.svgType === "triangle-equilateral" && (
+            <svg viewBox="0 0 260 140" className="w-60 h-32">
+              {questionNumber === 27 ? (
+                <>
+                  <polygon points="110,36 42,114 218,114" fill="#E9F7EE" stroke="#179E4C" strokeWidth="3" />
+                  <line x1="110" y1="36" x2="110" y2="114" stroke="#5C3A1E" strokeWidth="2" strokeDasharray="4 4" />
+                  <text x="130" y="131" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E1B16">
+                    alas = 10 cm
+                  </text>
+                  <text x="118" y="84" fontSize="11" fontWeight="700" fill="#5C3A1E">t = 6 cm</text>
+                </>
+              ) : (
+                <>
+                  <polygon points="130,18 55,118 205,118" fill="#E9F7EE" stroke="#179E4C" strokeWidth="3" />
+                  <line x1="130" y1="18" x2="130" y2="118" stroke="#5C3A1E" strokeWidth="2" strokeDasharray="4 4" />
+                  <text x="130" y="133" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E1B16">
+                    sisi = 15 cm
+                  </text>
+                </>
+              )}
+            </svg>
+          )}
+
+          {visual.svgType === "square" && (
+            <svg viewBox="0 0 220 130" className="w-52 h-32">
+              <rect x="65" y="16" width="90" height="90" fill="#E9F7EE" stroke="#179E4C" strokeWidth="3" />
+              <text x="110" y="65" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E1B16">K = 36 m</text>
+              <text x="110" y="122" textAnchor="middle" fontSize="11" fontWeight="700" fill="#5C3A1E">4 sisi sama panjang</text>
+            </svg>
+          )}
+
+          {visual.svgType === "rectangle" && (
+            <svg viewBox="0 0 260 130" className="w-60 h-32">
+              <rect x="45" y="24" width="170" height="75" fill="#FEF3C7" stroke="#D97706" strokeWidth="3" />
+              <text x="130" y="116" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E1B16">p = 12 cm</text>
+              <text x="225" y="65" fontSize="12" fontWeight="700" fill="#1E1B16">l = 8</text>
+            </svg>
+          )}
+
+          {visual.svgType === "hexagon" && (
+            <svg viewBox="0 0 220 130" className="w-52 h-32">
+              <polygon points="110,14 156,38 156,88 110,112 64,88 64,38" fill="#EEF2FF" stroke="#6366F1" strokeWidth="3" />
+              <text x="110" y="66" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E1B16">6 sisi × 7 cm</text>
+            </svg>
+          )}
+
+          {visual.svgType === "kite" && (
+            <svg viewBox="0 0 240 145" className="w-56 h-32">
+              <polygon points="120,10 158,48 120,126 82,48" fill="#E9F7EE" stroke="#179E4C" strokeWidth="3" />
+              <line x1="120" y1="10" x2="120" y2="126" stroke="#C83232" strokeWidth="2" strokeDasharray="4 4" />
+              <line x1="82" y1="48" x2="158" y2="48" stroke="#1B75BC" strokeWidth="2" strokeDasharray="4 4" />
+              <text x="165" y="52" fontSize="11" fontWeight="700" fill="#1B75BC">d1 = 8 cm</text>
+              <text x="126" y="102" fontSize="11" fontWeight="700" fill="#C83232">d2 = 12 cm</text>
+            </svg>
+          )}
+
+          {visual.svgType === "trapezoid" && (
+            <svg viewBox="0 0 260 135" className="w-60 h-32">
+              <polygon points="80,26 180,26 215,102 45,102" fill="#FEF3C7" stroke="#8C5A32" strokeWidth="3" />
+              <line x1="80" y1="26" x2="80" y2="102" stroke="#C83232" strokeWidth="2" strokeDasharray="4 4" />
+              <text x="130" y="19" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1E1B16">a = 6 cm</text>
+              <text x="130" y="120" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1E1B16">b = 10 cm</text>
+              <text x="88" y="68" fontSize="11" fontWeight="700" fill="#C83232">t = 5 cm</text>
+            </svg>
+          )}
+
+          {visual.svgType === "compare-rects" && (
+            <svg viewBox="0 0 320 120" className="w-72 h-28">
+              <rect x="20" y="34" width="120" height="40" fill="#FEF3C7" stroke="#D97706" strokeWidth="3" />
+              <text x="80" y="58" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1E1B16">6 cm × 2 cm</text>
+              <text x="80" y="96" textAnchor="middle" fontSize="10" fontWeight="700" fill="#5A5348">Keliling = 16 cm</text>
+
+              <rect x="195" y="18" width="76" height="76" fill="#E9F7EE" stroke="#179E4C" strokeWidth="3" />
+              <text x="233" y="60" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1E1B16">4 cm × 4 cm</text>
+              <text x="233" y="110" textAnchor="middle" fontSize="10" fontWeight="700" fill="#5A5348">Keliling = 16 cm</text>
+            </svg>
+          )}
+
+          {visual.svgType === "food-chain" && (
+            <svg viewBox="0 0 420 90" className="w-full max-w-md h-24">
+              {["Padi", "Tikus", "Ular", "Elang"].map((name, idx) => (
+                <g key={name}>
+                  <rect x={12 + idx * 104} y={24} width={78} height={40} fill="#E9F7EE" stroke="#179E4C" strokeWidth="2" />
+                  <text x={51 + idx * 104} y={48} textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E1B16">{name}</text>
+                  {idx < 3 && (
+                    <text x={96 + idx * 104} y={49} textAnchor="middle" fontSize="16" fontWeight="700" fill="#8C5A32">&rarr;</text>
+                  )}
+                </g>
+              ))}
+            </svg>
+          )}
+
+          {visual.svgType === "water-cycle" && (
+            <svg viewBox="0 0 420 90" className="w-full max-w-md h-24">
+              {["1. Uap Air", "2. Awan", "3. Hujan", "4. Resap Tanah"].map((step, idx) => (
+                <g key={step}>
+                  <rect x={6 + idx * 105} y={24} width={88} height={40} fill="#E0F2FE" stroke="#0284C7" strokeWidth="2" />
+                  <text x={50 + idx * 105} y={48} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#1E1B16">{step}</text>
+                  {idx < 3 && (
+                    <text x={99 + idx * 105} y={49} textAnchor="middle" fontSize="14" fontWeight="700" fill="#0284C7">&rarr;</text>
+                  )}
+                </g>
+              ))}
+            </svg>
+          )}
+
+          {visual.svgType === "rhythm-checker" && (
+            <svg viewBox="0 0 200 100" className="w-48 h-24">
+              {[0, 1, 2, 3, 4, 5].map((c) =>
+                [0, 1, 2].map((r) => (
+                  <rect
+                    key={`${c}-${r}`}
+                    x={20 + c * 26}
+                    y={12 + r * 26}
+                    width="26"
+                    height="26"
+                    fill={(c + r) % 2 === 0 ? "#1E1B16" : "#FFFDF8"}
+                    stroke="#2E2720"
+                    strokeWidth="1.5"
+                  />
+                ))
+              )}
+            </svg>
+          )}
+
+          {visual.svgType === "zigzag-run" && (
+            <svg viewBox="0 0 320 90" className="w-72 h-22">
+              <polyline points="20,65 80,25 140,65 200,25 260,65 300,35" fill="none" stroke="#179E4C" strokeWidth="3" strokeDasharray="6 4" />
+              {[80, 140, 200, 260].map((cx, i) => (
+                <polygon
+                  key={cx}
+                  points={`${cx},${i % 2 === 0 ? 45 : 35} ${cx - 8},${i % 2 === 0 ? 65 : 55} ${cx + 8},${i % 2 === 0 ? 65 : 55}`}
+                  fill="#EA580C"
+                  stroke="#1E1B16"
+                  strokeWidth="1.5"
+                />
+              ))}
+              <text x="160" y="84" textAnchor="middle" fontSize="10" fontWeight="700" fill="#5A5348">Lintasan zigzag melewati rintangan kerucut (cone)</text>
+            </svg>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

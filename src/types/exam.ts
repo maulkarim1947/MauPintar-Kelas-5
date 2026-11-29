@@ -1,9 +1,10 @@
-import type { ExamQuestion, OptionKey } from "../data/questionBank";
+import type { OptionKey } from "../data/questionBank";
 
 export type ExamMode = "simulasi" | "cepat";
 export type HonestyStatus = "Jujur Penuh" | "Perlu Perhatian" | "Pelanggaran Fokus";
 export type SyncStatus = "synced" | "pending" | "local-only";
-export type ActivePage = "home" | "exam" | "result" | "analytics" | "teacher";
+export type ActivePage = "home" | "materials" | "exam" | "result" | "analytics" | "teacher";
+export type ReadinessStatus = "Siap Ujian Besok" | "Harus Belajar Lagi";
 
 export interface ShuffledOption {
   displayLetter: OptionKey;
@@ -41,6 +42,8 @@ export interface LearningAnalysis {
   readingComprehensionNote: string;
   wrongQuestionNumbers: number[];
   honestyNote: string;
+  readinessStatus: ReadinessStatus;
+  readinessNote: string;
 }
 
 export interface ExamResultRecord {
@@ -51,6 +54,7 @@ export interface ExamResultRecord {
   subjectId: string;
   subjectName: string;
   mode: ExamMode;
+  attemptNumber: number;
   totalQuestions: number;
   correctCount: number;
   wrongCount: number;

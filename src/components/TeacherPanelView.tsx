@@ -1,17 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
+  BookOpen,
   CheckCircle2,
   CloudUpload,
   Copy,
   KeyRound,
   Lock,
   LogOut,
+  Map as MapIcon,
   RefreshCw,
+  Search,
   Server,
   ShieldAlert,
   Wifi,
 } from "lucide-react";
 import type { User } from "firebase/auth";
+import { SUBJECTS } from "../data/questionBank";
+import { getExplanation } from "../data/questionExplanations";
+import { QuestionVisualAid } from "./QuestionVisualAid";
 import { APPS_SCRIPT_TEMPLATE } from "../utils/appsScriptTemplate";
 import {
   checkDriveAndSheetsAccess,
@@ -71,6 +77,42 @@ export const TeacherPanelView: React.FC<TeacherPanelViewProps> = ({
   } | null>(null);
   const [createdSheetUrl, setCreatedSheetUrl] = useState("");
   const [showWriteConfirm, setShowWriteConfirm] = useState(false);
+
+  // Teacher panel tabs & mapped explanations state
+  const [teacherTab, setTeacherTab] = useState<"explanations" | "sync">("explanations");
+  const [mapSubjectId, setMapSubjectId] = useState<string>(SUBJECTS[0].id);
+  const [mapBabFilter, setMapBabFilter] = useState<string>("ALL");
+  const [mapSearch, setMapSearch] = useState<string>("");
+  const [focusedQuestionNum, setFocusedQuestionNum] = useState<number | null>(null);
+
+  const selectedMapSubject = useMemo(
+    () => SUBJECTS.find((s) => s.id === mapSubjectId) || SUBJECTS[0],
+    [mapSubjectId]
+  );
+
+  const availableBabs = useMemo(() => {
+    const babs = new Set<string>();
+    for (const q of selectedMapSubject.questions) {
+      babs.add(getExplanation(selectedMapSubject.id, q.number).bab);
+    }
+    return Array.from(babs);
+  }, [selectedMapSubject]);
+
+  const filteredQuestions = useMemo(() => {
+    const kw = mapSearch.trim().toLowerCase();
+    return selectedMapSubject.questions.filter((q) => {
+      const exp = getExplanation(selectedMapSubject.id, q.number);
+      if (mapBabFilter !== "ALL" && exp.bab !== mapBabFilter) return false;
+      if (focusedQuestionNum !== null && q.number !== focusedQuestionNum) return false;
+      if (!kw) return true;
+      return (
+        q.question.toLowerCase().includes(kw) ||
+        exp.pembahasan.toLowerCase().includes(kw) ||
+        exp.bab.toLowerCase().includes(kw) ||
+        String(q.number) === kw
+      );
+    });
+  }, [selectedMapSubject, mapBabFilter, mapSearch, focusedQuestionNum]);
 
   const loadAuthStatus = async () => {
     try {
@@ -533,8 +575,249 @@ export const TeacherPanelView: React.FC<TeacherPanelViewProps> = ({
         </button>
       </div>
 
-      {/* Section 1: 24/7 Google Apps Script Integration */}
-      <section className="mc-block p-6 bg-[#FFFDF8] space-y-5">
+      {/* Tab Switcher */}
+      <div className="mc-block p-3 bg-[#FFFDF8] flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          onClick={() => setTeacherTab("explanations")}
+          className={`mc-btn px-4 py-2.5 text-xs sm:text-sm ${
+            teacherTab === "explanations" ? "mc-btn-emerald" : "mc-btn-stone"
+          }`}
+        >
+          <MapIcon className="w-4 h-4" />
+          <span>Peta Soal &amp; Pembahasan Lengkap (300 Soal)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setTeacherTab("sync")}
+          className={`mc-btn px-4 py-2.5 text-xs sm:text-sm ${
+            teacherTab === "sync" ? "mc-btn-oak" : "mc-btn-stone"
+          }`}
+        >
+          <Server className="w-4 h-4" />
+          <span>Sinkronisasi Nilai Google Sheet &amp; Drive</span>
+        </button>
+      </div>
+
+      {/* TAB 1: Mapped Questions & Complete Explanations */}
+      {teacherTab === "explanations" && (
+        <section className="space-y-5">
+          <div className="mc-block p-5 bg-[#FFFDF8] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-pixel text-lg text-[#1E1B16] flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-[#179E4C]" />
+                  <span>Peta Pembahasan Soal — {selectedMapSubject.name}</span>
+                </h2>
+                <p className="text-xs text-[#5A5348]">
+                  Pilih mata pelajaran, filter per bab, atau klik nomor pada peta di bawah untuk melihat kunci jawaban dan pembahasan lengkapnya.
+                </p>
+              </div>
+              {focusedQuestionNum !== null && (
+                <button
+                  type="button"
+                  onClick={() => setFocusedQuestionNum(null)}
+                  className="mc-btn mc-btn-gold px-3 py-1.5 text-xs"
+                >
+                  Tampilkan Semua Soal ({selectedMapSubject.questions.length})
+                </button>
+              )}
+            </div>
+
+            {/* 10 Subjects Selector */}
+            <div className="flex flex-wrap gap-2">
+              {SUBJECTS.map((subj) => {
+                const active = subj.id === selectedMapSubject.id;
+                return (
+                  <button
+                    key={subj.id}
+                    type="button"
+                    onClick={() => {
+                      setMapSubjectId(subj.id);
+                      setMapBabFilter("ALL");
+                      setFocusedQuestionNum(null);
+                    }}
+                    className={`mc-btn px-3 py-1.5 text-xs ${
+                      active ? "mc-btn-emerald" : "mc-btn-stone"
+                    }`}
+                  >
+                    {subj.shortName}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Bab Filter + Search */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="bab-filter"
+                  className="block text-xs font-bold text-[#1E1B16] mb-1"
+                >
+                  Filter Bab Materi
+                </label>
+                <select
+                  id="bab-filter"
+                  value={mapBabFilter}
+                  onChange={(e) => {
+                    setMapBabFilter(e.target.value);
+                    setFocusedQuestionNum(null);
+                  }}
+                  className="w-full px-3 py-2 bg-white border-2 border-[#2E2720] text-xs sm:text-sm font-medium"
+                >
+                  <option value="ALL">Semua Bab (30 Soal)</option>
+                  {availableBabs.map((bab) => (
+                    <option key={bab} value={bab}>
+                      {bab}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="search-pembahasan"
+                  className="block text-xs font-bold text-[#1E1B16] mb-1"
+                >
+                  Cari Nomor / Kata Kunci / Pembahasan
+                </label>
+                <div className="relative">
+                  <Search className="w-4 h-4 text-[#5A5348] absolute left-3 top-2.5" />
+                  <input
+                    id="search-pembahasan"
+                    type="text"
+                    value={mapSearch}
+                    onChange={(e) => {
+                      setMapSearch(e.target.value);
+                      setFocusedQuestionNum(null);
+                    }}
+                    placeholder="Contoh: 12, BPUPKI, luas persegi..."
+                    className="w-full pl-9 pr-3 py-2 bg-white border-2 border-[#2E2720] text-xs sm:text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Visual 1-30 Question Map Grid */}
+            <div className="p-3.5 bg-[#F3EFE4] border-2 border-[#2E2720] space-y-2.5">
+              <p className="text-xs font-bold text-[#1E1B16]">
+                Peta Pemetaan Nomor Soal (Klik nomor untuk fokus 1 soal):
+              </p>
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                {selectedMapSubject.questions.map((q) => {
+                  const exp = getExplanation(selectedMapSubject.id, q.number);
+                  const babShort = exp.bab.split("·")[0].trim();
+                  const isFocused = focusedQuestionNum === q.number;
+                  const matchesBab = mapBabFilter === "ALL" || exp.bab === mapBabFilter;
+                  return (
+                    <button
+                      key={q.number}
+                      type="button"
+                      onClick={() =>
+                        setFocusedQuestionNum(isFocused ? null : q.number)
+                      }
+                      className={`p-1.5 border-2 text-center transition-colors cursor-pointer ${
+                        isFocused
+                          ? "bg-[#D99B16] text-[#1E1B16] border-[#1E1B16] shadow-[2px_2px_0_#1E1B16]"
+                          : matchesBab
+                          ? "bg-[#FFFDF8] text-[#1E1B16] border-[#2E2720] hover:bg-[#E9F7EE]"
+                          : "bg-[#E5E0D3] text-[#7A7164] border-[#ACA496] opacity-60"
+                      }`}
+                    >
+                      <span className="block font-mono-num text-xs font-bold">
+                        #{q.number}
+                      </span>
+                      <span className="block text-[10px] font-semibold truncate">
+                        {babShort}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Mapped Question + Explanation Cards */}
+          <div className="space-y-4">
+            {filteredQuestions.map((q) => {
+              const exp = getExplanation(selectedMapSubject.id, q.number);
+              return (
+                <article
+                  key={q.number}
+                  className="mc-block p-5 bg-[#FFFDF8] space-y-3.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-[#E5E0D3]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2.5 py-1 bg-[#1E1B16] text-[#FDE68A] font-mono-num text-xs font-bold">
+                        Soal #{q.number}
+                      </span>
+                      <span className="px-2.5 py-1 bg-[#F7EEDF] border border-[#5C3A1E] text-xs font-bold text-[#5C3A1E]">
+                        {exp.bab}
+                      </span>
+                    </div>
+                    <span className="px-2.5 py-1 bg-[#E9F7EE] border border-[#179E4C] text-xs font-bold text-[#0F6E34] font-mono-num">
+                      Kunci: {q.correctKey}
+                    </span>
+                  </div>
+
+                  {q.passageText && (
+                    <div className="p-3 bg-[#F3EFE4] border-2 border-[#2E2720] text-xs text-[#3F3A32] leading-relaxed">
+                      <strong className="block text-[#5C3A1E] mb-1">
+                        {q.passageTitle || "Teks Bacaan"}:
+                      </strong>
+                      {q.passageText}
+                    </div>
+                  )}
+
+                  <p className="text-sm sm:text-base font-semibold text-[#1E1B16] leading-relaxed whitespace-pre-line">
+                    {q.question}
+                  </p>
+
+                  <QuestionVisualAid
+                    subjectId={selectedMapSubject.id}
+                    questionNumber={q.number}
+                  />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {q.options.map((opt) => {
+                      const isCorrect = opt.key === q.correctKey;
+                      return (
+                        <div
+                          key={opt.key}
+                          className={`p-2.5 border-2 text-xs sm:text-sm flex items-start gap-2 ${
+                            isCorrect
+                              ? "bg-[#E9F7EE] border-[#179E4C] font-bold text-[#0F6E34]"
+                              : "bg-[#F3EFE4] border-[#2E2720] text-[#3F3A32]"
+                          }`}
+                        >
+                          <span className="font-mono-num shrink-0">{opt.key}.</span>
+                          <span className="flex-1">{opt.text}</span>
+                          {isCorrect && (
+                            <CheckCircle2 className="w-4 h-4 text-[#179E4C] shrink-0 mt-0.5" />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="p-3.5 bg-[#FEF3C7] border-2 border-[#D99B16] text-xs sm:text-sm text-[#1E1B16] leading-relaxed">
+                    <strong className="block text-[#92400E] mb-0.5">
+                      Pembahasan Lengkap:
+                    </strong>
+                    {exp.pembahasan}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* TAB 2: Sync Settings */}
+      {teacherTab === "sync" && (
+        <div className="space-y-6">
+          {/* Section 1: 24/7 Google Apps Script Integration */}
+          <section className="mc-block p-6 bg-[#FFFDF8] space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h2 className="font-pixel text-lg text-[#1E1B16] flex items-center gap-2">
@@ -791,6 +1074,8 @@ export const TeacherPanelView: React.FC<TeacherPanelViewProps> = ({
           </div>
         )}
       </section>
+        </div>
+      )}
 
       {/* Mandatory Confirmation Dialog before mutating/writing to Google Sheets */}
       {showWriteConfirm && (

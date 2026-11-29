@@ -183,6 +183,30 @@ export function createApp() {
         sanitizeText(body.sessionId, 64) ||
         `MP-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 
+      const existingResults = loadResults();
+      const normalizedStudent = studentName.toLowerCase();
+      const priorAttempts = existingResults.filter(
+        (r) =>
+          r.studentName.trim().toLowerCase() === normalizedStudent &&
+          r.subjectId === subjectId &&
+          r.sessionId !== sessionId
+      ).length;
+      const attemptNumber = Math.max(
+        priorAttempts + 1,
+        Number(body.attemptNumber) || 1
+      );
+
+      const readinessPassed = score >= 75 && honestyStatus !== "Pelanggaran Fokus";
+      const readinessStatus = readinessPassed
+        ? "Siap Ujian Besok"
+        : "Harus Belajar Lagi";
+      const readinessNote =
+        score >= 75 && honestyStatus === "Pelanggaran Fokus"
+          ? "Nilai mencapai KKM 75, namun tercatat banyak pelanggaran fokus. Ulangi latihan dengan jujur agar benar-benar siap ujian besok."
+          : score >= 75
+          ? `Nilai ${score} melampaui KKM 75 dengan status ${honestyStatus}. Kamu sudah siap menghadapi ujian besok!`
+          : `Nilai ${score} belum mencapai KKM 75. Pelajari kembali modul materi bab dan ulangi latihan agar siap ujian besok.`;
+
       const record: ExamResultRecord = {
         sessionId,
         submittedAt: body.submittedAt || new Date().toISOString(),
@@ -191,6 +215,7 @@ export function createApp() {
         subjectId,
         subjectName,
         mode: body.mode === "cepat" ? "cepat" : "simulasi",
+        attemptNumber,
         totalQuestions,
         correctCount,
         wrongCount,
@@ -212,6 +237,8 @@ export function createApp() {
           readingComprehensionNote,
           wrongQuestionNumbers,
           honestyNote,
+          readinessStatus,
+          readinessNote,
         },
         details,
         syncStatus: getActiveAppsScriptUrl() ? "pending" : "local-only",

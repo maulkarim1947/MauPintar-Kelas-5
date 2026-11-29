@@ -170,6 +170,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       "Kelas",
       "Mata Pelajaran",
       "Mode",
+      "Percobaan Ke-",
       "Nilai",
       "Benar",
       "Salah",
@@ -178,6 +179,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       "Pelanggaran Salin",
       "Total Kecurangan",
       "Status Kejujuran",
+      "Keterangan Kesiapan",
       "Ketuntasan KKM 75",
       "Analisis Bacaan",
       "Nomor Soal Salah",
@@ -194,6 +196,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       r.studentClass,
       r.subjectName,
       r.mode === "cepat" ? "Latihan Cepat" : "Simulasi Penuh",
+      r.attemptNumber || 1,
       r.score,
       r.correctCount,
       r.wrongCount,
@@ -202,6 +205,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       r.copyShortcutViolations,
       r.totalViolations,
       r.honestyStatus,
+      r.analysis.readinessStatus || (r.score >= 75 ? "Sudah Siap Ujian Besok" : "Harus Belajar Lagi"),
       r.analysis.kkmLabel,
       r.analysis.readingComprehensionNote,
       r.analysis.wrongQuestionNumbers.join(", "),
@@ -628,7 +632,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                             {r.subjectName}
                           </span>
                           <span className="text-xs text-[#5A5348]">
-                            {r.mode === "cepat" ? "Latihan Cepat (10)" : "Simulasi Penuh (30)"}
+                            {r.mode === "cepat" ? "Latihan Cepat (10)" : "Simulasi Penuh (30)"} · Percobaan ke-{r.attemptNumber || 1}
                           </span>
                         </td>
                         <td className="py-3 px-4">
@@ -640,7 +644,9 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                             {r.score}
                           </span>
                           <span className="text-xs text-[#5A5348] block">
-                            {r.correctCount}/{r.totalQuestions} benar
+                            {r.correctCount}/{r.totalQuestions} benar ·{" "}
+                            {r.analysis.readinessStatus ||
+                              (r.score >= 75 ? "Siap Ujian Besok" : "Belajar Lagi")}
                           </span>
                         </td>
                         <td className="py-3 px-4 text-xs">

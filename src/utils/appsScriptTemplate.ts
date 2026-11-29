@@ -1,21 +1,21 @@
 export const APPS_SCRIPT_TEMPLATE = `/**
  * Google Apps Script — Mau Pintar Bimbingan Belajar (SAS Kelas 5 SD)
- * Simpan otomatis 24 jam ke Google Spreadsheet tanpa login siswa.
+ * Menyimpan otomatis nilai siswa, percobaan ke-, kecurangan, dan keterangan kesiapan ujian
+ * langsung ke Google Spreadsheet akun Guru 24 jam tanpa login siswa.
  *
  * Cara Pasang:
  * 1. Buka Google Spreadsheet Anda di Google Drive.
  * 2. Klik menu Ekstensi -> Apps Script.
  * 3. Hapus semua kode bawaan, tempel seluruh kode ini, lalu simpan (Ctrl+S).
- * 4. Klik Terapkan (Deploy) -> Deployment baru (New deployment).
+ * 4. Klik Terapkan (Deploy) -> Deployment baru (New deployment) atau Manage deployments -> New version.
  * 5. Pilih jenis: Aplikasi Web (Web app).
  * 6. Execute as: Me (Saya) | Who has access: Anyone (Siapa saja).
  * 7. Klik Deploy, izinkan akses, lalu salin Web App URL (/exec) ke Panel Guru.
  */
 
 const REKAP_SHEET = "Rekap Nilai";
-const DETAIL_SHEET = "Detail Jawaban";
 
-function getOrCreateSheets() {
+function getOrCreateRekapSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
   let rekap = ss.getSheetByName(REKAP_SHEET);
@@ -28,45 +28,18 @@ function getOrCreateSheets() {
       "Kelas",
       "Mata Pelajaran",
       "Mode",
+      "Percobaan Ke-",
       "Nilai",
-      "Benar",
-      "Salah",
-      "Kosong",
-      "Total Soal",
-      "Durasi (Detik)",
-      "Pelanggaran Fokus",
-      "Pelanggaran Salin",
       "Total Kecurangan",
+      "Rincian Kecurangan",
       "Status Kejujuran",
-      "Ketuntasan KKM 75",
-      "Analisis Bacaan",
-      "Nomor Soal Salah",
-      "Ringkasan Jawaban",
+      "Keterangan Kesiapan",
       "JSON Payload"
     ]);
     rekap.setFrozenRows(1);
   }
 
-  let detail = ss.getSheetByName(DETAIL_SHEET);
-  if (!detail) {
-    detail = ss.insertSheet(DETAIL_SHEET);
-    detail.appendRow([
-      "ID Sesi",
-      "Waktu Kirim",
-      "Nama Siswa",
-      "Kelas",
-      "Mata Pelajaran",
-      "Nomor Soal",
-      "Jawaban Siswa",
-      "Kunci Benar",
-      "Status",
-      "Soal Bacaan",
-      "Cuplikan Soal"
-    ]);
-    detail.setFrozenRows(1);
-  }
-
-  return { rekap, detail };
+  return rekap;
 }
 
 function jsonOut(obj) {
@@ -87,15 +60,15 @@ function doGet(e) {
     }
 
     if (action === "list") {
-      const { rekap } = getOrCreateSheets();
+      const rekap = getOrCreateRekapSheet();
       const lastRow = rekap.getLastRow();
       if (lastRow <= 1) {
         return jsonOut({ ok: true, records: [] });
       }
-      const rows = rekap.getRange(2, 1, lastRow - 1, 21).getValues();
+      const rows = rekap.getRange(2, 1, lastRow - 1, 13).getValues();
       const records = [];
       for (let i = rows.length - 1; i >= 0; i--) {
-        const jsonStr = rows[i][20];
+        const jsonStr = rows[i][12];
         if (jsonStr) {
           try {
             records.push(JSON.parse(jsonStr));
@@ -122,7 +95,7 @@ function doPost(e) {
       return jsonOut({ ok: false, error: "sessionId wajib diisi" });
     }
 
-    const { rekap, detail } = getOrCreateSheets();
+    const rekap = getOrCreateRekapSheet();
 
     // Anti-duplikat berdasarkan ID Sesi di kolom A tab "Rekap Nilai"
     const lastRow = rekap.getLastRow();
@@ -134,6 +107,11 @@ function doPost(e) {
     }
 
     const analysis = data.analysis || {};
+    const fokus = Number(data.focusViolations || 0);
+    const salin = Number(data.copyShortcutViolations || 0);
+    const rincianKecurangan = "Pindah fokus/split-screen: " + fokus + "x, Salin/pintasan: " + salin + "x";
+    const keterangan = (analysis.readinessStatus || analysis.kkmLabel || "") + " — " + (analysis.readinessNote || "");
+
     rekap.appendRow([
       sessionId,
       data.submittedAt || new Date().toISOString(),
@@ -141,42 +119,14 @@ function doPost(e) {
       data.studentClass || "",
       data.subjectName || "",
       data.mode === "cepat" ? "Latihan Cepat" : "Simulasi Penuh",
+      "Ke-" + Number(data.attemptNumber || 1),
       Number(data.score || 0),
-      Number(data.correctCount || 0),
-      Number(data.wrongCount || 0),
-      Number(data.unansweredCount || 0),
-      Number(data.totalQuestions || 0),
-      Number(data.durationSeconds || 0),
-      Number(data.focusViolations || 0),
-      Number(data.copyShortcutViolations || 0),
       Number(data.totalViolations || 0),
+      rincianKecurangan,
       data.honestyStatus || "",
-      analysis.kkmLabel || "",
-      analysis.readingComprehensionNote || "",
-      Array.isArray(analysis.wrongQuestionNumbers) ? analysis.wrongQuestionNumbers.join(", ") : "",
-      data.answerSummary || "",
+      keterangan,
       JSON.stringify(data)
     ]);
-
-    const details = Array.isArray(data.details) ? data.details : [];
-    if (details.length > 0) {
-      const detailRows = details.map(function(d) {
-        return [
-          sessionId,
-          data.submittedAt || "",
-          data.studentName || "",
-          data.studentClass || "",
-          data.subjectName || "",
-          Number(d.questionNumber || 0),
-          d.selectedDisplayLetter || "-",
-          d.correctKey || "",
-          d.isCorrect ? "Benar" : "Salah",
-          d.isPassageQuestion ? "Ya" : "Tidak",
-          d.questionSnippet || ""
-        ];
-      });
-      detail.getRange(detail.getLastRow() + 1, 1, detailRows.length, 11).setValues(detailRows);
-    }
 
     return jsonOut({ ok: true, status: "saved", sessionId: sessionId });
   } catch (err) {

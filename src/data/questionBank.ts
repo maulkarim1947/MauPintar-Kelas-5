@@ -231,7 +231,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 9,
-        "question": "Berdoa sebelum memulai pelajaran di kelas dan menghormati teman yang berbeda agama merupakan pengamalan Pancasila sila ke- ....",
+        "question": "Berdoa sebelum memulai pelajaran di kelas dan menghormati teman yang berbeda agama merupakan pengamalan Pancasila sila ke-....",
         "options": [
           {
             "key": "A",
@@ -323,7 +323,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 13,
-        "question": "Sikap adil terhadap sesama, tidak bersikap boros, dan membantu tetangga yang membutuhkan sesuai dengan sila ke- ....",
+        "question": "Sikap adil terhadap sesama, tidak bersikap boros, dan membantu tetangga yang membutuhkan sesuai dengan sila ke-....",
         "options": [
           {
             "key": "A",
@@ -507,7 +507,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 21,
-        "question": "Sesuatu yang mutlak menjadi milik kita atau boleh kita terima setelah melaksanakan tanggung jawab disebut ....",
+        "question": "Segala sesuatu yang mutlak menjadi milik kita sejak lahir atau layak kita terima setelah melaksanakan kewajiban disebut ....",
         "options": [
           {
             "key": "A",
@@ -684,14 +684,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "pemilihan ketua OSIS di sekolah"
+            "text": "pemilihan ketua kelas di ruang belajar"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 29,
-        "question": "Sila Pancasila yang menjadi landasan utama dalam kegiatan musyawarah untuk mencapai mufakat adalah sila ke- ....",
+        "question": "Sila Pancasila yang menjadi landasan utama dalam kegiatan musyawarah untuk mencapai mufakat adalah sila ke-....",
         "options": [
           {
             "key": "A",
@@ -770,11 +770,11 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "B",
         "passageTitle": "Reading Text for Questions 1–4",
-        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mango is twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
+        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
       {
         "number": 2,
-        "question": "How much is a kilo of mango?",
+        "question": "How much is a kilo of mangoes?",
         "options": [
           {
             "key": "A",
@@ -795,7 +795,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "C",
         "passageTitle": "Reading Text for Questions 1–4",
-        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mango is twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
+        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
       {
         "number": 3,
@@ -820,7 +820,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "C",
         "passageTitle": "Reading Text for Questions 1–4",
-        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mango is twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
+        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
       {
         "number": 4,
@@ -845,7 +845,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "C",
         "passageTitle": "Reading Text for Questions 1–4",
-        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mango is twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
+        "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
       {
         "number": 5,
@@ -1079,7 +1079,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 15,
-        "question": "\"Boil the water in the kettle.\" The underlined word \"Boil\" means ....",
+        "question": "\"Boil the water in the kettle.\" The word \"Boil\" in that sentence means ....",
         "options": [
           {
             "key": "A",
@@ -1651,23 +1651,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 9,
-        "question": "Ukara \"Aku lunga menyang Pulo Lusi\" yen diowahi dadi basa krama alus yaiku ....",
+        "question": "Ukara \"Bapak lunga menyang Pulo Lusi\" yen diowahi dadi basa krama alus yaiku ....",
         "options": [
           {
             "key": "A",
-            "text": "Kula tindak dhateng Pulo Lusi."
+            "text": "Bapak tindak dhateng Pulo Lusi."
           },
           {
             "key": "B",
-            "text": "Sampeyan kesah teng Pulo Lusi."
+            "text": "Bapak kesah teng Pulo Lusi."
           },
           {
             "key": "C",
-            "text": "Aku budhal menyang Pulo Lusi."
+            "text": "Bapak budhal menyang Pulo Lusi."
           },
           {
             "key": "D",
-            "text": "Kula lunga dhateng Pulo Lusi."
+            "text": "Bapak lunga dhateng Pulo Lusi."
           }
         ],
         "correctKey": "A"
@@ -1724,7 +1724,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kedadeyane nyata lan ana buktine, dudu hoaks"
+            "text": "kedadeyane nyata lan ana buktine, dudu kabar apus-apus (hoaks)"
           },
           {
             "key": "B",
@@ -2637,7 +2637,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 21,
-        "question": "Bentuk kalimat tidak langsung dari kalimat: Ayah berpesan, \"Jangan lupa merapikan buku setelah belajar.\" adalah ....",
+        "question": "Perhatikan kalimat berikut! Ayah berpesan, \"Jangan lupa merapikan buku setelah belajar.\" Bentuk kalimat tidak langsung dari kalimat tersebut adalah ....",
         "options": [
           {
             "key": "A",
@@ -2775,7 +2775,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 27,
-        "question": "Imbuhan akhiran -kan dan -lah pada kalimat \"Guntinglah kertas sesuai pola!\" berfungsi untuk membentuk kalimat ....",
+        "question": "Akhiran -kan dan partikel -lah pada kata kerja (seperti \"Siapkan bahan!\" dan \"Guntinglah kertas sesuai pola!\") berfungsi untuk membentuk kalimat ....",
         "options": [
           {
             "key": "A",
@@ -2900,7 +2900,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun menjelang wafatnya Rasulullah saw. saat peristiwa Haji Wada'."
+        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun berkaitan dengan kemenangan umat Islam saat menaklukkan Kota Mekah (Fathu Makkah) serta menjadi isyarat mendekatnya wafat Rasulullah saw. pada peristiwa Haji Wada'."
       },
       {
         "number": 2,
@@ -2925,7 +2925,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun menjelang wafatnya Rasulullah saw. saat peristiwa Haji Wada'."
+        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun berkaitan dengan kemenangan umat Islam saat menaklukkan Kota Mekah (Fathu Makkah) serta menjadi isyarat mendekatnya wafat Rasulullah saw. pada peristiwa Haji Wada'."
       },
       {
         "number": 3,
@@ -2950,7 +2950,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun menjelang wafatnya Rasulullah saw. saat peristiwa Haji Wada'."
+        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun berkaitan dengan kemenangan umat Islam saat menaklukkan Kota Mekah (Fathu Makkah) serta menjadi isyarat mendekatnya wafat Rasulullah saw. pada peristiwa Haji Wada'."
       },
       {
         "number": 4,
@@ -2975,7 +2975,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun menjelang wafatnya Rasulullah saw. saat peristiwa Haji Wada'."
+        "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun berkaitan dengan kemenangan umat Islam saat menaklukkan Kota Mekah (Fathu Makkah) serta menjadi isyarat mendekatnya wafat Rasulullah saw. pada peristiwa Haji Wada'."
       },
       {
         "number": 5,
@@ -3098,7 +3098,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "أ (Hamzah)"
+            "text": "آ / أ (Hamzah)"
           },
           {
             "key": "B",
@@ -3294,7 +3294,7 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "خَبِيْرٌ"
+            "text": "كَرِيْمٍ"
           }
         ],
         "correctKey": "A"
@@ -3554,7 +3554,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 30,
-        "question": "Asmaulhusna yang terdapat pada akhir ayat ke-3 Surah An-Nasr (تَوَّابًا) artinya Allah Maha ....",
+        "question": "Lafaz تَوَّابًا pada akhir ayat ke-3 Surah An-Nasr merujuk pada Asmaulhusna At-Tawwab yang artinya Allah Maha ....",
         "options": [
           {
             "key": "A",
@@ -3589,7 +3589,7 @@ export const SUBJECTS: ExamSubject[] = [
     "questions": [
       {
         "number": 1,
-        "question": "Mata pencaharian penduduk Sidoarjo sebagai petambak ikan bandeng dan udang mencerminkan karakteristik Indonesia sebagai negara ....",
+        "question": "Mata pencarian penduduk Sidoarjo sebagai petambak ikan bandeng dan udang mencerminkan karakteristik Indonesia sebagai negara ....",
         "options": [
           {
             "key": "A",
@@ -3610,11 +3610,11 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencaharian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh pengrajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
+        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencarian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh perajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
       },
       {
         "number": 2,
-        "question": "Kegiatan pengrajin lokal mengolah udang menjadi kerupuk udang termasuk kegiatan ekonomi ....",
+        "question": "Kegiatan perajin lokal mengolah udang menjadi kerupuk udang termasuk kegiatan ekonomi ....",
         "options": [
           {
             "key": "A",
@@ -3635,11 +3635,11 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencaharian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh pengrajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
+        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencarian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh perajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
       },
       {
         "number": 3,
-        "question": "Pedagang yang menyalurkan kerupuk udang dari pengrajin ke berbagai toko berperan sebagai ....",
+        "question": "Pedagang yang menyalurkan kerupuk udang dari perajin ke berbagai toko berperan sebagai ....",
         "options": [
           {
             "key": "A",
@@ -3660,7 +3660,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencaharian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh pengrajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
+        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencarian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh perajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
       },
       {
         "number": 4,
@@ -3685,7 +3685,7 @@ export const SUBJECTS: ExamSubject[] = [
         ],
         "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
-        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencaharian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh pengrajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
+        "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencarian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh perajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
       },
       {
         "number": 5,
@@ -3889,14 +3889,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "menolak produk buatan pengrajin lokal"
+            "text": "menolak produk buatan perajin lokal"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 14,
-        "question": "Hubungan timbal balik antara makhluk hidup dengan lingkungan alamnya disebut ....",
+        "question": "Hubungan timbal balik antara makhluk hidup dan lingkungan alamnya disebut ....",
         "options": [
           {
             "key": "A",
@@ -4514,7 +4514,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 10,
-        "question": "Hasil dari 12.500 x 4 adalah ....",
+        "question": "Hasil dari 12.500 × 4 adalah ....",
         "options": [
           {
             "key": "A",
@@ -4587,19 +4587,19 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "2^2 x 3"
+            "text": "2² × 3"
           },
           {
             "key": "B",
-            "text": "2^3 x 3"
+            "text": "2³ × 3"
           },
           {
             "key": "C",
-            "text": "2 x 3^2"
+            "text": "2 × 3²"
           },
           {
             "key": "D",
-            "text": "2^3 x 5"
+            "text": "2³ × 5"
           }
         ],
         "correctKey": "B"
@@ -4974,7 +4974,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 30,
-        "question": "Persegi panjang berukuran 6 cm x 2 cm memiliki keliling yang sama dengan persegi berukuran 4 cm x 4 cm, yaitu 16 cm. Pernyataan yang benar mengenai luas kedua bangun tersebut adalah ....",
+        "question": "Persegi panjang berukuran 6 cm × 2 cm memiliki keliling yang sama dengan persegi berukuran 4 cm × 4 cm, yaitu 16 cm. Pernyataan yang benar mengenai luas kedua bangun tersebut adalah ....",
         "options": [
           {
             "key": "A",
@@ -5071,7 +5071,7 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "su'uzan"
+            "text": "suuzan"
           },
           {
             "key": "D",
@@ -5224,7 +5224,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 10,
-        "question": "Anak yang ditinggal wafat oleh ayahnya sejak kecil disebut anak ....",
+        "question": "Anak yang ditinggal wafat oleh ayahnya sebelum usia balig (sejak kecil) disebut anak ....",
         "options": [
           {
             "key": "A",
@@ -5443,7 +5443,7 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "Hari Raya Idulfitri (1 Syawal) dan Hari Tasyrik"
+            "text": "Hari Raya Idulfitri, Iduladha, dan Hari Tasyrik"
           },
           {
             "key": "D",
@@ -6375,7 +6375,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "zig-zag"
+            "text": "zigzag"
           },
           {
             "key": "B",
@@ -6394,7 +6394,7 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 30,
-        "question": "Apabila seorang pemain melakukan gerakan lari zig-zag melewati rintangan kun (kerucut), ia sedang melatih kombinasi gerak lokomotor dan ....",
+        "question": "Apabila seorang pemain melakukan gerakan lari zigzag melewati rintangan kerucut pembatas (cone), ia sedang melatih kombinasi gerak lokomotor dan ....",
         "options": [
           {
             "key": "A",

@@ -22,6 +22,8 @@ interface SubjectGridProps {
   selectedMode: ExamMode;
   onChangeMode: (mode: ExamMode) => void;
   onSelectSubject: (subject: ExamSubject) => void;
+  onOpenMaterial: (subject: ExamSubject) => void;
+  onOpenAllMaterials: () => void;
   studentName: string;
   studentClass: string;
   onChangeStudentName: (val: string) => void;
@@ -61,6 +63,8 @@ export const SubjectGrid: React.FC<SubjectGridProps> = ({
   selectedMode,
   onChangeMode,
   onSelectSubject,
+  onOpenMaterial,
+  onOpenAllMaterials,
   studentName,
   studentClass,
   onChangeStudentName,
@@ -147,6 +151,14 @@ export const SubjectGrid: React.FC<SubjectGridProps> = ({
                   <Clock className="w-4 h-4" />
                   <span>Latihan Cepat (10 Soal · 15 Menit)</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={onOpenAllMaterials}
+                  className="mc-btn mc-btn-oak px-4 py-2 text-xs sm:text-sm"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Modul Materi Per Bab</span>
+                </button>
               </div>
             </div>
           </div>
@@ -223,7 +235,7 @@ export const SubjectGrid: React.FC<SubjectGridProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 pt-0">
+              <div className="p-4 pt-0 space-y-2">
                 <button
                   type="button"
                   onClick={() => onSelectSubject(subj)}
@@ -231,6 +243,14 @@ export const SubjectGrid: React.FC<SubjectGridProps> = ({
                 >
                   <Play className="w-3.5 h-3.5" />
                   <span>Mulai Latihan</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenMaterial(subj)}
+                  className="mc-btn mc-btn-stone w-full py-2 px-3 text-xs"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Pelajari Materi Bab</span>
                 </button>
               </div>
             </div>
