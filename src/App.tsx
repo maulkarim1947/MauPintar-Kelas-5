@@ -9,6 +9,7 @@ import { ResultView } from "./components/ResultView";
 import { AnalyticsView } from "./components/AnalyticsView";
 import { TeacherPanelView } from "./components/TeacherPanelView";
 import { StudyMaterialView } from "./components/StudyMaterialView";
+import { PrintMaterialModal } from "./components/PrintMaterialModal";
 import {
   autoDownloadScoreCard,
   generateScoreCardBlob,
@@ -78,6 +79,7 @@ export default function App() {
   } | null>(null);
   const [latestResult, setLatestResult] = useState<ExamResultRecord | null>(null);
   const [materialSubjectId, setMaterialSubjectId] = useState<string>(SUBJECTS[0].id);
+  const [showPrintModal, setShowPrintModal] = useState(false);
   const [scoreCardBackup, setScoreCardBackup] = useState<{
     dataUrl: string;
     filename: string;
@@ -513,6 +515,15 @@ export default function App() {
         />
       )}
 
+      <PrintMaterialModal
+        isOpen={showPrintModal}
+        onClose={() => {
+          playBlockClick(voiceSettings.sfxMuted);
+          setShowPrintModal(false);
+        }}
+        activeSubjectId={materialSubjectId}
+      />
+
       {/* Top Bar Contract: 3 zones separated by gap-8 */}
       <header className="bg-[#FFFDF8] border-b-2 border-[#2E2720] sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-8">
@@ -553,6 +564,16 @@ export default function App() {
                 }`}
               >
                 Materi Bab
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playBlockClick(voiceSettings.sfxMuted);
+                  setShowPrintModal(true);
+                }}
+                className="whitespace-nowrap shrink-0 cursor-pointer hover:text-[#1E1B16] hover:underline underline-offset-4"
+              >
+                Print Materi
               </button>
               <button
                 type="button"
@@ -602,7 +623,7 @@ export default function App() {
 
         {/* Mobile Nav Row when not in exam */}
         {activePage !== "exam" && (
-          <div className="flex md:hidden border-t border-[#E5E0D3] px-4 py-2 gap-4 text-xs font-semibold justify-center bg-[#F3EFE4]">
+          <div className="flex md:hidden border-t border-[#E5E0D3] px-3 py-2 gap-3 text-xs font-semibold justify-center flex-wrap bg-[#F3EFE4]">
             <button
               type="button"
               onClick={() => navigateTo("home")}
@@ -616,6 +637,16 @@ export default function App() {
               className={activePage === "materials" ? "text-[#179E4C] font-bold underline" : "text-[#4A4338]"}
             >
               Materi Bab
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playBlockClick(voiceSettings.sfxMuted);
+                setShowPrintModal(true);
+              }}
+              className="text-[#4A4338] hover:text-[#179E4C]"
+            >
+              Print Materi
             </button>
             <button
               type="button"
@@ -696,6 +727,10 @@ export default function App() {
               playBlockClick(voiceSettings.sfxMuted);
               navigateTo("materials");
             }}
+            onOpenPrintMaterials={() => {
+              playBlockClick(voiceSettings.sfxMuted);
+              setShowPrintModal(true);
+            }}
             studentName={studentName}
             studentClass={studentClass}
             onChangeStudentName={setStudentName}
@@ -708,6 +743,11 @@ export default function App() {
             initialSubjectId={materialSubjectId}
             onSpeak={(text, lang) => runSpeak(text, lang, true)}
             onStartPractice={(subj) => handleSelectSubject(subj)}
+            onOpenPrintMaterials={(subjId) => {
+              playBlockClick(voiceSettings.sfxMuted);
+              if (subjId) setMaterialSubjectId(subjId);
+              setShowPrintModal(true);
+            }}
             onBackHome={() => navigateTo("home")}
           />
         )}

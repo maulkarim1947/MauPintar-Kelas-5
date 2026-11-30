@@ -13,6 +13,7 @@ import {
   Play,
   Clock,
   Layers,
+  Printer,
 } from "lucide-react";
 import type { ExamSubject } from "../data/questionBank";
 import type { ExamMode } from "../types/exam";
@@ -24,6 +25,7 @@ interface SubjectGridProps {
   onSelectSubject: (subject: ExamSubject) => void;
   onOpenMaterial: (subject: ExamSubject) => void;
   onOpenAllMaterials: () => void;
+  onOpenPrintMaterials: () => void;
   studentName: string;
   studentClass: string;
   onChangeStudentName: (val: string) => void;
@@ -65,6 +67,7 @@ export const SubjectGrid: React.FC<SubjectGridProps> = ({
   onSelectSubject,
   onOpenMaterial,
   onOpenAllMaterials,
+  onOpenPrintMaterials,
   studentName,
   studentClass,
   onChangeStudentName,
@@ -158,6 +161,14 @@ export const SubjectGrid: React.FC<SubjectGridProps> = ({
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Modul Materi Per Bab</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenPrintMaterials}
+                  className="mc-btn mc-btn-stone px-4 py-2 text-xs sm:text-sm"
+                >
+                  <Printer className="w-4 h-4 text-[#179E4C]" />
+                  <span>Print Out Materi (PDF)</span>
                 </button>
               </div>
             </div>

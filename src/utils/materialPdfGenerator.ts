@@ -1,410 +1,845 @@
 import { jsPDF } from "jspdf";
-import { STUDY_MODULES, type SubjectStudyModule, type StudyTable } from "../data/studyMaterials";
+import mauPintarLogoUrl from "../assets/images/logo_mau_pintar_1795694419073.jpg";
+import {
+  STUDY_MODULES,
+  type StudyChapter,
+  type StudyTable,
+  type SubjectStudyModule,
+} from "../data/studyMaterials";
 
-// Standard A4 dimensions in mm
-const PAGE_W = 210;
-const PAGE_H = 297;
-const MARGIN_X = 10;
-const MARGIN_TOP = 10;
-const MARGIN_BOTTOM = 10;
-const CONTENT_W = PAGE_W - MARGIN_X * 2; // 190mm
-const FOOTER_Y = PAGE_H - 7;
+// A4 at ~150 DPI (exact 210:297 ratio)
+const PAGE_W_PX = 1240;
+const PAGE_H_PX = 1754;
+const MARGIN_X = 48;
+const CONTENT_W = PAGE_W_PX - MARGIN_X * 2; // 1144px
+const BODY_TOP_Y = 176;
+const FOOTER_TOP_Y = 1694;
 
-// Colors
-const COLOR_EMERALD = [23, 158, 76] as const; // #179E4C
-const COLOR_DARK = [30, 27, 22] as const; // #1E1B16
-const COLOR_GOLD = [217, 155, 22] as const; // #D99B16
-const COLOR_OAK_BG = [247, 238, 223] as const; // #F7EEDF
-const COLOR_MUTED = [90, 83, 72] as const; // #5A5348
-const COLOR_LIGHT_MINT = [233, 247, 238] as const; // #E9F7EE
-const COLOR_LIGHT_YELLOW = [254, 243, 199] as const; // #FEF3C7
+const COLOR_EMERALD = "#179E4C";
+const COLOR_EMERALD_DARK = "#0F6E34";
+const COLOR_EMERALD_SOFT = "#EDF9F1";
+const COLOR_DARK = "#1E1B16";
+const COLOR_MUTED = "#4A4338";
+const COLOR_GOLD = "#D99B16";
+const COLOR_AMBER_DARK = "#92400E";
+const COLOR_AMBER_SOFT = "#FEF7DC";
+const COLOR_OAK = "#8C5A32";
+const COLOR_OAK_SOFT = "#F9F3E8";
+const COLOR_BORDER = "#2E2720";
+const COLOR_TABLE_HEAD = "#EBE4D5";
+const COLOR_TABLE_ALT = "#FAF7F0";
 
-function sanitizePdfText(text: string): string {
-  // Convert any non-Latin or unsupported characters for jsPDF default fonts into clean transliterated forms
-  return text
-    .replace(/[“”]/g, '"')
-    .replace(/[‘’]/g, "'")
-    .replace(/[–—]/g, "-")
-    .replace(/[•]/g, "*")
-    .replace(/\s+/g, " ")
-    .trim();
+let cachedLogoImg: HTMLImageElement | null = null;
+let logoPromise: Promise<HTMLImageElement | null> | null = null;
+
+function loadLogoSafe(): Promise<HTMLImageElement | null> {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (cachedLogoImg && cachedLogoImg.complete && cachedLogoImg.naturalWidth > 0) {
+    return Promise.resolve(cachedLogoImg);
+  }
+  if (!logoPromise) {
+    logoPromise = new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        cachedLogoImg = img;
+        resolve(img);
+      };
+      img.onerror = () => resolve(null);
+      img.src = mauPintarLogoUrl;
+    });
+  }
+  return logoPromise;
 }
 
-function drawPageHeader(
-  doc: jsPDF,
+async function ensureFontsReady(): Promise<void> {
+  if (typeof document === "undefined" || !("fonts" in document)) return;
+  try {
+    await Promise.race([
+      Promise.all([
+        document.fonts.ready,
+        document.fonts.load('600 16px "Plus Jakarta Sans"').catch(() => undefined),
+        document.fonts.load('700 16px "Plus Jakarta Sans"').catch(() => undefined),
+        document.fonts.load('400 18px "Amiri"').catch(() => undefined),
+      ]),
+      new Promise((resolve) => setTimeout(resolve, 1800)),
+    ]);
+  } catch {
+    // Fallback to system fonts if font API rejects
+  }
+}
+
+function fontStr(weight: number | string, sizePx: number, mono = false): string {
+  if (mono) {
+    return `${weight} ${sizePx}px "IBM Plex Mono", monospace`;
+  }
+  return `${weight} ${sizePx}px "Plus Jakarta Sans", "Amiri", "Noto Naskh Arabic", system-ui, sans-serif`;
+}
+
+function wrapTextLines(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number
+): string[] {
+  const cleaned = text.replace(/\s+/g, " ").trim();
+  if (!cleaned) return [];
+  const words = cleaned.split(" ");
+  const lines: string[] = [];
+  let current = "";
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (ctx.measureText(candidate).width <= maxWidth) {
+      current = candidate;
+    } else {
+      if (current) {
+        lines.push(current);
+        current = word;
+      } else {
+        // Hard-break an overly long single token
+        let chunk = "";
+        for (const ch of word) {
+          if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+            lines.push(chunk);
+            chunk = ch;
+          } else {
+            chunk += ch;
+          }
+        }
+        current = chunk;
+      }
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function drawRoundedOrBox(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  fill?: string,
+  stroke?: string,
+  lineWidth = 1.5
+) {
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, y, w, h);
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lineWidth;
+    ctx.strokeRect(x, y, w, h);
+  }
+}
+
+function drawPageChrome(
+  ctx: CanvasRenderingContext2D,
+  logoImg: HTMLImageElement | null,
   mod: SubjectStudyModule,
   pageInSubject: 1 | 2,
-  overallPageNumber: number,
+  overallPage: number,
   totalPages: number
 ) {
-  // Top Emerald Brand Bar
-  doc.setFillColor(...COLOR_EMERALD);
-  doc.rect(MARGIN_X, MARGIN_TOP, CONTENT_W, 11, "F");
+  // Pure white print-friendly page
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, PAGE_W_PX, PAGE_H_PX);
 
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10.5);
-  doc.setTextColor(255, 255, 255);
-  doc.text(
-    "MAU PINTAR BIMBINGAN BELAJAR - BUKU SAKU MATERI RESMI SAS KELAS 5 SD",
-    MARGIN_X + 3,
-    MARGIN_TOP + 4.8
-  );
+  // Top Emerald Header Bar
+  const headerY = 32;
+  const headerH = 68;
+  drawRoundedOrBox(ctx, MARGIN_X, headerY, CONTENT_W, headerH, COLOR_EMERALD, COLOR_DARK, 2);
 
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(7.5);
-  doc.setTextColor(253, 230, 138); // Pale gold
-  doc.text(
-    "Kurikulum Merdeka Kemendikbudristek & Modul KKG SD Kabupaten Sidoarjo - Terintegrasi 30 Soal Ujian",
-    MARGIN_X + 3,
-    MARGIN_TOP + 8.8
-  );
-
-  // Subject Title & Page Subtitle Strip
-  const titleY = MARGIN_TOP + 12;
-  doc.setFillColor(...COLOR_OAK_BG);
-  doc.setDrawColor(...COLOR_GOLD);
-  doc.setLineWidth(0.4);
-  doc.rect(MARGIN_X, titleY, CONTENT_W, 9.5, "FD");
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.setTextColor(...COLOR_DARK);
-  doc.text(
-    `${mod.subjectName.toUpperCase()} - HALAMAN ${pageInSubject} DARI 2`,
-    MARGIN_X + 3,
-    titleY + 4.5
-  );
-
-  const subLabel =
-    pageInSubject === 1
-      ? "Bagian 1: Rangkuman Konsep Inti, Teori Baku & Tabel Pembelajaran"
-      : "Bagian 2: Kaidah Khusus, Rumus & Panduan Strategis Tuntas 30 Soal SAS";
-  doc.setFont("helvetica", "italic");
-  doc.setFontSize(7.5);
-  doc.setTextColor(...COLOR_MUTED);
-  doc.text(subLabel, MARGIN_X + 3, titleY + 8);
-
-  // Page counter badge in header
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(8.5);
-  doc.setTextColor(...COLOR_EMERALD);
-  const pageBadge = `Hal. ${overallPageNumber} dari ${totalPages}`;
-  const badgeW = doc.getTextWidth(pageBadge);
-  doc.text(pageBadge, MARGIN_X + CONTENT_W - badgeW - 3, titleY + 6);
-}
-
-function drawPageFooter(
-  doc: jsPDF,
-  mod: SubjectStudyModule,
-  overallPageNumber: number,
-  totalPages: number
-) {
-  doc.setDrawColor(200, 190, 175);
-  doc.setLineWidth(0.3);
-  doc.line(MARGIN_X, FOOTER_Y - 3, MARGIN_X + CONTENT_W, FOOTER_Y - 3);
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(7.5);
-  doc.setTextColor(...COLOR_MUTED);
-  doc.text(
-    "Mau Pintar Bimbingan Belajar - Materi Terintegrasi Menjawab 30 Soal Ujian SAS Kelas 5 SD - Bebas Diedit/Dicetak untuk Belajar",
-    MARGIN_X,
-    FOOTER_Y
-  );
-
-  const rightText = `${mod.subjectName} - Hal. ${overallPageNumber}/${totalPages}`;
-  const rightW = doc.getTextWidth(rightText);
-  doc.text(rightText, MARGIN_X + CONTENT_W - rightW, FOOTER_Y);
-}
-
-function drawReferencesBox(doc: jsPDF, references: string[], startY: number): number {
-  doc.setFillColor(...COLOR_LIGHT_MINT);
-  doc.setDrawColor(...COLOR_EMERALD);
-  doc.setLineWidth(0.3);
-
-  const cleanRefs = references.map((r) => sanitizePdfText(r));
-  const height = 5 + cleanRefs.length * 3.4;
-  doc.rect(MARGIN_X, startY, CONTENT_W, height, "FD");
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(7.5);
-  doc.setTextColor(...COLOR_EMERALD);
-  doc.text("SUMBER RUJUKAN RESMI:", MARGIN_X + 2.5, startY + 3.8);
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(6.8);
-  doc.setTextColor(...COLOR_DARK);
-  cleanRefs.forEach((ref, idx) => {
-    doc.text(`* ${ref}`, MARGIN_X + 38, startY + 3.8 + idx * 3.4);
-  });
-
-  return startY + height + 2;
-}
-
-function drawSectionHeading(
-  doc: jsPDF,
-  title: string,
-  startY: number,
-  badgeText?: string
-): number {
-  doc.setFillColor(...COLOR_EMERALD);
-  doc.rect(MARGIN_X, startY, 2.5, 5, "F");
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(8.8);
-  doc.setTextColor(...COLOR_DARK);
-  doc.text(sanitizePdfText(title), MARGIN_X + 4.5, startY + 3.8);
-
-  if (badgeText) {
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(7.2);
-    doc.setTextColor(...COLOR_GOLD);
-    const badgeW = doc.getTextWidth(badgeText);
-    doc.text(badgeText, MARGIN_X + CONTENT_W - badgeW, startY + 3.8);
-  }
-
-  return startY + 6.2;
-}
-
-function drawBulletPoints(
-  doc: jsPDF,
-  points: string[],
-  startY: number,
-  maxPoints = 6
-): number {
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(7.5);
-  doc.setTextColor(...COLOR_DARK);
-
-  let currentY = startY;
-  const items = points.slice(0, maxPoints);
-
-  for (let i = 0; i < items.length; i++) {
-    const rawPoint = sanitizePdfText(items[i]);
-    const bulletPrefix = `${i + 1}. `;
-    const prefixW = doc.getTextWidth(bulletPrefix);
-    const wrapped = doc.splitTextToSize(rawPoint, CONTENT_W - prefixW - 4);
-
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(...COLOR_EMERALD);
-    doc.text(bulletPrefix, MARGIN_X + 1.5, currentY);
-
-    doc.setFont("helvetica", "normal");
-    doc.setTextColor(...COLOR_DARK);
-    for (let lineIdx = 0; lineIdx < wrapped.length; lineIdx++) {
-      doc.text(wrapped[lineIdx], MARGIN_X + 1.5 + prefixW, currentY);
-      currentY += 3.3;
-    }
-    currentY += 0.8;
-  }
-
-  return currentY;
-}
-
-function drawTableBox(doc: jsPDF, table: StudyTable, startY: number): number {
-  const cleanTitle = sanitizePdfText(table.title);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(7.8);
-  doc.setTextColor(...COLOR_DARK);
-  doc.text(cleanTitle, MARGIN_X + 1, startY + 3.2);
-
-  let tableY = startY + 4.5;
-  const numCols = table.headers.length;
-  if (numCols === 0) return tableY;
-
-  // Compute column widths
-  const colWidths: number[] = [];
-  if (numCols === 3) {
-    colWidths.push(CONTENT_W * 0.28, CONTENT_W * 0.36, CONTENT_W * 0.36);
-  } else if (numCols === 4) {
-    colWidths.push(
-      CONTENT_W * 0.22,
-      CONTENT_W * 0.26,
-      CONTENT_W * 0.26,
-      CONTENT_W * 0.26
-    );
+  // Logo thumbnail inside header
+  const logoSize = 52;
+  const logoX = MARGIN_X + 10;
+  const logoY = headerY + 8;
+  drawRoundedOrBox(ctx, logoX, logoY, logoSize, logoSize, "#0F3D24", "#FFFFFF", 1.5);
+  if (logoImg) {
+    ctx.drawImage(logoImg, logoX + 1, logoY + 1, logoSize - 2, logoSize - 2);
   } else {
-    const eqW = CONTENT_W / numCols;
-    for (let c = 0; c < numCols; c++) colWidths.push(eqW);
+    ctx.fillStyle = "#FDE68A";
+    ctx.font = fontStr(800, 18);
+    ctx.fillText("MP", logoX + 12, logoY + 33);
   }
 
-  // Draw header row
-  const headerH = 5.2;
-  doc.setFillColor(229, 224, 211); // #E5E0D3
-  doc.setDrawColor(...COLOR_DARK);
-  doc.setLineWidth(0.3);
-  doc.rect(MARGIN_X, tableY, CONTENT_W, headerH, "FD");
-
-  let colX = MARGIN_X;
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(6.8);
-  doc.setTextColor(...COLOR_DARK);
-  for (let c = 0; c < numCols; c++) {
-    const headerText = sanitizePdfText(table.headers[c]);
-    doc.text(headerText, colX + 1.5, tableY + 3.6);
-    if (c > 0) {
-      doc.line(colX, tableY, colX, tableY + headerH);
-    }
-    colX += colWidths[c];
-  }
-  tableY += headerH;
-
-  // Draw rows (max 6 rows to fit strictly)
-  const rows = table.rows.slice(0, 6);
-  for (let r = 0; r < rows.length; r++) {
-    const rowData = rows[r];
-    // Calculate required height based on wrapped lines in cells
-    let maxLines = 1;
-    const cellLinesList: string[][] = [];
-    for (let c = 0; c < numCols; c++) {
-      const cellText = sanitizePdfText(rowData[c] || "");
-      const lines = doc.splitTextToSize(cellText, colWidths[c] - 2.5);
-      cellLinesList.push(lines);
-      if (lines.length > maxLines) maxLines = lines.length;
-    }
-
-    const rowH = Math.max(4.2, maxLines * 3 + 1.2);
-    // Alternating row background
-    if (r % 2 === 1) {
-      doc.setFillColor(250, 248, 242);
-      doc.rect(MARGIN_X, tableY, CONTENT_W, rowH, "F");
-    }
-    doc.rect(MARGIN_X, tableY, CONTENT_W, rowH, "S");
-
-    let cellX = MARGIN_X;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(6.5);
-    doc.setTextColor(...COLOR_DARK);
-    for (let c = 0; c < numCols; c++) {
-      const lines = cellLinesList[c];
-      for (let l = 0; l < lines.length; l++) {
-        doc.text(lines[l], cellX + 1.2, tableY + 2.8 + l * 2.8);
-      }
-      if (c > 0) {
-        doc.line(cellX, tableY, cellX, tableY + rowH);
-      }
-      cellX += colWidths[c];
-    }
-    tableY += rowH;
-  }
-
-  return tableY + 2;
-}
-
-function drawExamTipBox(doc: jsPDF, tip: string, startY: number): number {
-  doc.setFillColor(...COLOR_LIGHT_YELLOW);
-  doc.setDrawColor(...COLOR_GOLD);
-  doc.setLineWidth(0.4);
-
-  const cleanTip = sanitizePdfText(tip);
-  const prefix = "TIPS MENJAWAB SOAL: ";
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(7.2);
-  const prefixW = doc.getTextWidth(prefix);
-  const wrapped = doc.splitTextToSize(cleanTip, CONTENT_W - prefixW - 4);
-  const boxH = Math.max(5.5, wrapped.length * 3.2 + 2.8);
-
-  doc.rect(MARGIN_X, startY, CONTENT_W, boxH, "FD");
-
-  doc.setTextColor(146, 64, 14); // Dark Amber
-  doc.text(prefix, MARGIN_X + 2, startY + 3.8);
-
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(...COLOR_DARK);
-  for (let i = 0; i < wrapped.length; i++) {
-    doc.text(wrapped[i], MARGIN_X + 2 + prefixW, startY + 3.8 + i * 3.2);
-  }
-
-  return startY + boxH + 2;
-}
-
-function drawQuestionMappingsSection(
-  doc: jsPDF,
-  mod: SubjectStudyModule,
-  startY: number
-): number {
-  let y = drawSectionHeading(
-    doc,
-    "PANDUAN STRATEGIS TUNTAS 30 SOAL SAS (PEMETAAN KUNCI JAWABAN)",
-    startY,
-    "Bank Soal Terintegrasi"
+  // Brand titles
+  const textStartX = logoX + logoSize + 14;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = fontStr(800, 19);
+  ctx.fillText(
+    "MAU PINTAR BIMBINGAN BELAJAR · BUKU SAKU MATERI SAS KELAS 5 SD",
+    textStartX,
+    headerY + 29
   );
 
-  doc.setFillColor(252, 250, 246);
-  doc.setDrawColor(...COLOR_EMERALD);
-  doc.setLineWidth(0.3);
+  ctx.fillStyle = "#FEF08A";
+  ctx.font = fontStr(600, 13.5);
+  ctx.fillText(
+    "Kurikulum Merdeka Kemendikbudristek & Modul KKG SD Sidoarjo · Terintegrasi 30 Soal Ujian",
+    textStartX,
+    headerY + 52
+  );
 
-  const mappings = mod.questionMappings.slice(0, 6);
-  const boxH = Math.min(68, mappings.length * 10 + 4);
-  doc.rect(MARGIN_X, y, CONTENT_W, boxH, "FD");
+  // Subject Strip below header
+  const stripY = headerY + headerH + 8;
+  const stripH = 54;
+  drawRoundedOrBox(ctx, MARGIN_X, stripY, CONTENT_W, stripH, COLOR_OAK_SOFT, COLOR_GOLD, 2);
 
-  let itemY = y + 3.8;
-  for (let i = 0; i < mappings.length; i++) {
-    const m = mappings[i];
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(7.2);
-    doc.setTextColor(...COLOR_EMERALD);
-    doc.text(`[${m.questionRange}]`, MARGIN_X + 2.5, itemY);
+  ctx.fillStyle = COLOR_DARK;
+  ctx.font = fontStr(800, 18);
+  ctx.fillText(
+    `${mod.subjectName.toUpperCase()} — HALAMAN ${pageInSubject} DARI 2`,
+    MARGIN_X + 14,
+    stripY + 24
+  );
 
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(...COLOR_DARK);
-    doc.text(sanitizePdfText(m.topic), MARGIN_X + 24, itemY);
+  ctx.fillStyle = COLOR_MUTED;
+  ctx.font = fontStr(600, 13);
+  const subNote =
+    pageInSubject === 1
+      ? "Bagian 1: Rujukan Resmi, Konsep Inti & Tabel Pembelajaran (Bab Awal – Menengah)"
+      : "Bagian 2: Materi Lanjutan, Pemetaan Strategis 30 Soal SAS & Catatan Anti-Miskonsepsi";
+  ctx.fillText(subNote, MARGIN_X + 14, stripY + 44);
 
-    const ruleText = sanitizePdfText(m.keyRule);
-    const wrappedRule = doc.splitTextToSize(ruleText, CONTENT_W - 27);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(6.8);
-    doc.setTextColor(...COLOR_MUTED);
-    for (let r = 0; r < Math.min(2, wrappedRule.length); r++) {
-      doc.text(wrappedRule[r], MARGIN_X + 24, itemY + 3.1 + r * 2.8);
-    }
+  // Page pill box on right of strip
+  const pageTag = `Hal. ${overallPage} / ${totalPages}`;
+  ctx.font = fontStr(700, 14, true);
+  const tagW = ctx.measureText(pageTag).width + 24;
+  const tagX = MARGIN_X + CONTENT_W - tagW - 12;
+  drawRoundedOrBox(ctx, tagX, stripY + 12, tagW, 30, "#FFFFFF", COLOR_EMERALD, 1.5);
+  ctx.fillStyle = COLOR_EMERALD_DARK;
+  ctx.fillText(pageTag, tagX + 12, stripY + 32);
 
-    itemY += Math.max(8.5, (wrappedRule.length > 1 ? 2 : 1) * 2.8 + 5.5);
-    if (i < mappings.length - 1) {
-      doc.setDrawColor(235, 230, 220);
-      doc.setLineWidth(0.2);
-      doc.line(MARGIN_X + 2, itemY - 1.8, MARGIN_X + CONTENT_W - 2, itemY - 1.8);
-    }
-  }
+  // Footer
+  ctx.strokeStyle = "#C9BFA9";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(MARGIN_X, FOOTER_TOP_Y);
+  ctx.lineTo(MARGIN_X + CONTENT_W, FOOTER_TOP_Y);
+  ctx.stroke();
 
-  return y + boxH + 2.5;
+  ctx.fillStyle = COLOR_MUTED;
+  ctx.font = fontStr(600, 12.5);
+  ctx.fillText(
+    "Mau Pintar Bimbingan Belajar · Materi Resmi Terintegrasi 30 Soal SAS Kelas 5 SD · Siap Cetak A4",
+    MARGIN_X,
+    FOOTER_TOP_Y + 26
+  );
+
+  const rightFooter = `${mod.subjectName} (${pageInSubject}/2) · Hal. ${overallPage} dari ${totalPages}`;
+  ctx.font = fontStr(700, 12.5, true);
+  const rfW = ctx.measureText(rightFooter).width;
+  ctx.fillText(rightFooter, MARGIN_X + CONTENT_W - rfW, FOOTER_TOP_Y + 26);
 }
 
-function drawAntiMisconceptionSection(
-  doc: jsPDF,
-  mod: SubjectStudyModule,
-  startY: number
+interface LayoutScale {
+  bodySize: number;
+  bodyLH: number;
+  pointGap: number;
+  headingSize: number;
+  summarySize: number;
+  summaryLH: number;
+  tableSize: number;
+  tableLH: number;
+  tablePadY: number;
+  tipSize: number;
+  tipLH: number;
+  refSize: number;
+  refLH: number;
+  sectionGap: number;
+  mapSize: number;
+  mapLH: number;
+}
+
+const LAYOUT_PRESETS: LayoutScale[] = [
+  {
+    bodySize: 15.2,
+    bodyLH: 20.5,
+    pointGap: 5,
+    headingSize: 17,
+    summarySize: 13.5,
+    summaryLH: 18,
+    tableSize: 13.5,
+    tableLH: 17.5,
+    tablePadY: 5,
+    tipSize: 13.8,
+    tipLH: 18,
+    refSize: 12.8,
+    refLH: 17,
+    sectionGap: 14,
+    mapSize: 13.5,
+    mapLH: 17.5,
+  },
+  {
+    bodySize: 14.2,
+    bodyLH: 18.8,
+    pointGap: 4,
+    headingSize: 16,
+    summarySize: 12.8,
+    summaryLH: 16.5,
+    tableSize: 12.8,
+    tableLH: 16.2,
+    tablePadY: 4,
+    tipSize: 13,
+    tipLH: 17,
+    refSize: 12.2,
+    refLH: 16,
+    sectionGap: 11,
+    mapSize: 12.8,
+    mapLH: 16.2,
+  },
+  {
+    bodySize: 13.4,
+    bodyLH: 17.5,
+    pointGap: 3,
+    headingSize: 15,
+    summarySize: 12.2,
+    summaryLH: 15.5,
+    tableSize: 12.2,
+    tableLH: 15.2,
+    tablePadY: 3.5,
+    tipSize: 12.4,
+    tipLH: 16,
+    refSize: 11.8,
+    refLH: 15,
+    sectionGap: 9,
+    mapSize: 12.2,
+    mapLH: 15.2,
+  },
+  {
+    bodySize: 12.6,
+    bodyLH: 16.2,
+    pointGap: 2.5,
+    headingSize: 14.5,
+    summarySize: 11.6,
+    summaryLH: 14.5,
+    tableSize: 11.5,
+    tableLH: 14.2,
+    tablePadY: 3,
+    tipSize: 11.8,
+    tipLH: 15,
+    refSize: 11.2,
+    refLH: 14.2,
+    sectionGap: 8,
+    mapSize: 11.6,
+    mapLH: 14.4,
+  },
+  {
+    bodySize: 11.8,
+    bodyLH: 15,
+    pointGap: 2,
+    headingSize: 13.8,
+    summarySize: 11,
+    summaryLH: 13.8,
+    tableSize: 10.8,
+    tableLH: 13.2,
+    tablePadY: 2.5,
+    tipSize: 11.2,
+    tipLH: 14,
+    refSize: 10.8,
+    refLH: 13.5,
+    sectionGap: 6,
+    mapSize: 11,
+    mapLH: 13.5,
+  },
+];
+
+function drawReferencesBlock(
+  ctx: CanvasRenderingContext2D,
+  references: string[],
+  y: number,
+  s: LayoutScale,
+  measureOnly: boolean
 ): number {
-  doc.setFillColor(...COLOR_OAK_BG);
-  doc.setDrawColor(...COLOR_GOLD);
-  doc.setLineWidth(0.4);
+  ctx.font = fontStr(500, s.refSize);
+  const labelW = 205;
+  const wrappedRefs = references.map((ref) =>
+    wrapTextLines(ctx, `• ${ref}`, CONTENT_W - labelW - 24)
+  );
+  const totalLines = wrappedRefs.reduce((acc, lines) => acc + Math.max(1, lines.length), 0);
+  const boxH = 14 + totalLines * s.refLH;
 
-  const tips = mod.antiMisconceptionTips.slice(0, 2);
-  const height = 15;
-  doc.rect(MARGIN_X, startY, CONTENT_W, height, "FD");
+  if (!measureOnly) {
+    drawRoundedOrBox(ctx, MARGIN_X, y, CONTENT_W, boxH, COLOR_EMERALD_SOFT, COLOR_EMERALD, 1.5);
+    ctx.fillStyle = COLOR_EMERALD_DARK;
+    ctx.font = fontStr(800, s.refSize);
+    ctx.fillText("SUMBER RUJUKAN RESMI:", MARGIN_X + 12, y + 20);
 
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(7.4);
-  doc.setTextColor(146, 64, 14); // Dark Amber
-  doc.text("CATATAN EMAS GURU - HINDARI KESALAHAN UMUM SISWA:", MARGIN_X + 2.5, startY + 4);
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(6.8);
-  doc.setTextColor(...COLOR_DARK);
-
-  let tipY = startY + 7.5;
-  for (const tip of tips) {
-    const wrapped = doc.splitTextToSize(`* ${sanitizePdfText(tip)}`, CONTENT_W - 5);
-    for (let l = 0; l < Math.min(2, wrapped.length); l++) {
-      doc.text(wrapped[l], MARGIN_X + 3, tipY);
-      tipY += 3;
+    ctx.fillStyle = COLOR_DARK;
+    ctx.font = fontStr(500, s.refSize);
+    let ry = y + 20;
+    for (const lines of wrappedRefs) {
+      for (const line of lines) {
+        ctx.fillText(line, MARGIN_X + labelW, ry);
+        ry += s.refLH;
+      }
     }
   }
 
-  return startY + height + 2;
+  return y + boxH + s.sectionGap;
 }
 
-export function generateCompleteStudyMaterialsPdf(): jsPDF {
+function drawTableBlock(
+  ctx: CanvasRenderingContext2D,
+  table: StudyTable,
+  y: number,
+  s: LayoutScale,
+  measureOnly: boolean
+): number {
+  let cursor = y;
+
+  // Table Title
+  ctx.font = fontStr(800, s.tableSize + 0.8);
+  if (!measureOnly) {
+    ctx.fillStyle = COLOR_OAK;
+    ctx.fillText(`Tabel: ${table.title}`, MARGIN_X + 2, cursor + s.tableSize + 2);
+  }
+  cursor += s.tableSize + 8;
+
+  const numCols = table.headers.length;
+  if (numCols === 0) return cursor;
+
+  const colWidths: number[] = [];
+  if (numCols === 2) {
+    colWidths.push(CONTENT_W * 0.34, CONTENT_W * 0.66);
+  } else if (numCols === 3) {
+    colWidths.push(CONTENT_W * 0.24, CONTENT_W * 0.34, CONTENT_W * 0.42);
+  } else if (numCols === 4) {
+    colWidths.push(CONTENT_W * 0.2, CONTENT_W * 0.26, CONTENT_W * 0.27, CONTENT_W * 0.27);
+  } else {
+    const eq = CONTENT_W / numCols;
+    for (let i = 0; i < numCols; i++) colWidths.push(eq);
+  }
+
+  // Header row
+  ctx.font = fontStr(700, s.tableSize);
+  const headerWrapped = table.headers.map((h, i) =>
+    wrapTextLines(ctx, h, colWidths[i] - 16)
+  );
+  const headerLines = Math.max(1, ...headerWrapped.map((l) => l.length));
+  const headerH = headerLines * s.tableLH + s.tablePadY * 2;
+
+  if (!measureOnly) {
+    drawRoundedOrBox(ctx, MARGIN_X, cursor, CONTENT_W, headerH, COLOR_TABLE_HEAD, COLOR_BORDER, 1.4);
+    ctx.fillStyle = COLOR_DARK;
+    let cx = MARGIN_X;
+    for (let c = 0; c < numCols; c++) {
+      const lines = headerWrapped[c];
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, cx + 8, cursor + s.tablePadY + s.tableSize + idx * s.tableLH);
+      });
+      if (c > 0) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cursor);
+        ctx.lineTo(cx, cursor + headerH);
+        ctx.strokeStyle = COLOR_BORDER;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      cx += colWidths[c];
+    }
+  }
+  cursor += headerH;
+
+  // Data rows (ALL rows included, no truncation)
+  ctx.font = fontStr(500, s.tableSize);
+  for (let r = 0; r < table.rows.length; r++) {
+    const row = table.rows[r];
+    const cellWrapped = Array.from({ length: numCols }, (_, c) =>
+      wrapTextLines(ctx, row[c] || "", colWidths[c] - 16)
+    );
+    const maxLines = Math.max(1, ...cellWrapped.map((l) => l.length));
+    const rowH = maxLines * s.tableLH + s.tablePadY * 2;
+
+    if (!measureOnly) {
+      drawRoundedOrBox(
+        ctx,
+        MARGIN_X,
+        cursor,
+        CONTENT_W,
+        rowH,
+        r % 2 === 1 ? COLOR_TABLE_ALT : "#FFFFFF",
+        "#B9AE99",
+        1
+      );
+      let cx = MARGIN_X;
+      for (let c = 0; c < numCols; c++) {
+        ctx.fillStyle = c === 0 ? COLOR_DARK : "#2B2620";
+        ctx.font = fontStr(c === 0 ? 700 : 500, s.tableSize);
+        const lines = cellWrapped[c];
+        lines.forEach((line, idx) => {
+          ctx.fillText(line, cx + 8, cursor + s.tablePadY + s.tableSize + idx * s.tableLH);
+        });
+        if (c > 0) {
+          ctx.beginPath();
+          ctx.moveTo(cx, cursor);
+          ctx.lineTo(cx, cursor + rowH);
+          ctx.strokeStyle = "#D8D0C0";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        cx += colWidths[c];
+      }
+    }
+    cursor += rowH;
+  }
+
+  return cursor + s.sectionGap * 0.8;
+}
+
+function drawChapterBlock(
+  ctx: CanvasRenderingContext2D,
+  chap: StudyChapter,
+  y: number,
+  s: LayoutScale,
+  measureOnly: boolean
+): number {
+  let cursor = y;
+
+  // Chapter Header Bar
+  const headingText = `${chap.chapterNumber}: ${chap.title}`;
+  ctx.font = fontStr(800, s.headingSize);
+  const headingLines = wrapTextLines(ctx, headingText, CONTENT_W - 26);
+  const headH = Math.max(30, headingLines.length * (s.headingSize + 4) + 10);
+
+  if (!measureOnly) {
+    drawRoundedOrBox(ctx, MARGIN_X, cursor, CONTENT_W, headH, "#F3EFE4", COLOR_BORDER, 1.4);
+    drawRoundedOrBox(ctx, MARGIN_X, cursor, 8, headH, COLOR_EMERALD);
+    ctx.fillStyle = COLOR_DARK;
+    ctx.font = fontStr(800, s.headingSize);
+    headingLines.forEach((line, idx) => {
+      ctx.fillText(line, MARGIN_X + 16, cursor + s.headingSize + 4 + idx * (s.headingSize + 4));
+    });
+  }
+  cursor += headH + 6;
+
+  // Summary line
+  ctx.font = `italic 500 ${s.summarySize}px "Plus Jakarta Sans", "Amiri", sans-serif`;
+  const summaryLines = wrapTextLines(ctx, chap.summary, CONTENT_W - 8);
+  if (!measureOnly) {
+    ctx.fillStyle = COLOR_MUTED;
+    summaryLines.forEach((line, idx) => {
+      ctx.fillText(line, MARGIN_X + 4, cursor + s.summarySize + idx * s.summaryLH);
+    });
+  }
+  cursor += summaryLines.length * s.summaryLH + 6;
+
+  // ALL Key Points (numbered cleanly)
+  for (let i = 0; i < chap.keyPoints.length; i++) {
+    const numStr = `${i + 1}.`;
+    ctx.font = fontStr(800, s.bodySize);
+    const numColW = 28;
+    ctx.font = fontStr(500, s.bodySize);
+    const ptLines = wrapTextLines(ctx, chap.keyPoints[i], CONTENT_W - numColW - 8);
+
+    if (!measureOnly) {
+      ctx.fillStyle = COLOR_EMERALD_DARK;
+      ctx.font = fontStr(800, s.bodySize);
+      ctx.fillText(numStr, MARGIN_X + 4, cursor + s.bodySize);
+
+      ctx.fillStyle = COLOR_DARK;
+      ctx.font = fontStr(500, s.bodySize);
+      ptLines.forEach((line, lIdx) => {
+        ctx.fillText(line, MARGIN_X + numColW, cursor + s.bodySize + lIdx * s.bodyLH);
+      });
+    }
+    cursor += Math.max(1, ptLines.length) * s.bodyLH + s.pointGap;
+  }
+
+  cursor += 4;
+
+  // Table if present
+  if (chap.table) {
+    cursor = drawTableBlock(ctx, chap.table, cursor, s, measureOnly);
+  }
+
+  // Exam Tip Box
+  ctx.font = fontStr(700, s.tipSize);
+  const tipPrefix = "TIPS MENJAWAB SOAL: ";
+  const fullTipLines = wrapTextLines(ctx, `${tipPrefix}${chap.examTip}`, CONTENT_W - 24);
+  const tipH = fullTipLines.length * s.tipLH + 14;
+  if (!measureOnly) {
+    drawRoundedOrBox(ctx, MARGIN_X, cursor, CONTENT_W, tipH, COLOR_AMBER_SOFT, COLOR_GOLD, 1.5);
+    fullTipLines.forEach((line, idx) => {
+      if (idx === 0 && line.startsWith(tipPrefix)) {
+        ctx.fillStyle = COLOR_AMBER_DARK;
+        ctx.font = fontStr(800, s.tipSize);
+        ctx.fillText(tipPrefix, MARGIN_X + 12, cursor + s.tipSize + 5);
+        const pw = ctx.measureText(tipPrefix).width;
+        ctx.fillStyle = COLOR_DARK;
+        ctx.font = fontStr(600, s.tipSize);
+        ctx.fillText(line.slice(tipPrefix.length), MARGIN_X + 12 + pw, cursor + s.tipSize + 5);
+      } else {
+        ctx.fillStyle = COLOR_DARK;
+        ctx.font = fontStr(600, s.tipSize);
+        ctx.fillText(line, MARGIN_X + 12, cursor + s.tipSize + 5 + idx * s.tipLH);
+      }
+    });
+  }
+
+  return cursor + tipH + s.sectionGap;
+}
+
+function drawQuestionMappingsBlock(
+  ctx: CanvasRenderingContext2D,
+  mod: SubjectStudyModule,
+  y: number,
+  s: LayoutScale,
+  measureOnly: boolean
+): number {
+  let cursor = y;
+
+  // Section header
+  const headH = 30;
+  if (!measureOnly) {
+    drawRoundedOrBox(ctx, MARGIN_X, cursor, CONTENT_W, headH, COLOR_EMERALD_DARK, COLOR_DARK, 1.4);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = fontStr(800, s.headingSize - 1);
+    ctx.fillText(
+      "PANDUAN STRATEGIS TUNTAS 30 SOAL SAS (PEMETAAN KUNCI KONSEP)",
+      MARGIN_X + 12,
+      cursor + 21
+    );
+  }
+  cursor += headH;
+
+  // Use 2-column grid if 6+ mappings to keep vertical footprint compact & super scannable
+  const useTwoCols = mod.questionMappings.length >= 6;
+  const rows: number[][] = [];
+  if (useTwoCols) {
+    for (let i = 0; i < mod.questionMappings.length; i += 2) {
+      rows.push(i + 1 < mod.questionMappings.length ? [i, i + 1] : [i]);
+    }
+  } else {
+    for (let i = 0; i < mod.questionMappings.length; i++) {
+      rows.push([i]);
+    }
+  }
+
+  const colW = useTwoCols ? CONTENT_W / 2 : CONTENT_W;
+  const padX = 10;
+  const padY = 6;
+
+  for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+    const pair = rows[rIdx];
+    const heights = pair.map((mIdx) => {
+      const m = mod.questionMappings[mIdx];
+      ctx.font = fontStr(800, s.mapSize);
+      const titleLines = wrapTextLines(ctx, `[${m.questionRange}] ${m.topic}`, colW - padX * 2);
+      ctx.font = fontStr(500, s.mapSize - 0.5);
+      const ruleLines = wrapTextLines(ctx, m.keyRule, colW - padX * 2);
+      return (titleLines.length + ruleLines.length) * s.mapLH + padY * 2;
+    });
+
+    const rowH = Math.max(...heights);
+
+    if (!measureOnly) {
+      drawRoundedOrBox(
+        ctx,
+        MARGIN_X,
+        cursor,
+        CONTENT_W,
+        rowH,
+        rIdx % 2 === 1 ? COLOR_TABLE_ALT : "#FFFFFF",
+        "#B9AE99",
+        1
+      );
+      if (useTwoCols) {
+        ctx.beginPath();
+        ctx.moveTo(MARGIN_X + colW, cursor);
+        ctx.lineTo(MARGIN_X + colW, cursor + rowH);
+        ctx.strokeStyle = "#D8D0C0";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      pair.forEach((mIdx, cPos) => {
+        const m = mod.questionMappings[mIdx];
+        const cellX = MARGIN_X + cPos * colW;
+        let ty = cursor + padY + s.mapSize;
+
+        ctx.font = fontStr(800, s.mapSize);
+        const badge = `[${m.questionRange}] `;
+        const bw = ctx.measureText(badge).width;
+        const titleLines = wrapTextLines(ctx, `${badge}${m.topic}`, colW - padX * 2);
+        titleLines.forEach((line, lIdx) => {
+          if (lIdx === 0 && line.startsWith(badge)) {
+            ctx.fillStyle = COLOR_EMERALD_DARK;
+            ctx.fillText(badge, cellX + padX, ty);
+            ctx.fillStyle = COLOR_DARK;
+            ctx.fillText(line.slice(badge.length), cellX + padX + bw, ty);
+          } else {
+            ctx.fillStyle = COLOR_DARK;
+            ctx.fillText(line, cellX + padX, ty);
+          }
+          ty += s.mapLH;
+        });
+
+        ctx.font = fontStr(500, s.mapSize - 0.5);
+        ctx.fillStyle = COLOR_MUTED;
+        const ruleLines = wrapTextLines(ctx, m.keyRule, colW - padX * 2);
+        ruleLines.forEach((line) => {
+          ctx.fillText(line, cellX + padX, ty);
+          ty += s.mapLH;
+        });
+      });
+    }
+
+    cursor += rowH;
+  }
+
+  return cursor + s.sectionGap;
+}
+
+function drawAntiMisconceptionBlock(
+  ctx: CanvasRenderingContext2D,
+  tips: string[],
+  y: number,
+  s: LayoutScale,
+  measureOnly: boolean
+): number {
+  ctx.font = fontStr(600, s.tipSize);
+  const tipLinesList = tips.map((t) => wrapTextLines(ctx, `• ${t}`, CONTENT_W - 28));
+  const totalLines = tipLinesList.reduce((acc, l) => acc + l.length, 0);
+  const boxH = 34 + totalLines * s.tipLH + 10;
+
+  if (!measureOnly) {
+    drawRoundedOrBox(ctx, MARGIN_X, y, CONTENT_W, boxH, COLOR_OAK_SOFT, COLOR_GOLD, 1.8);
+    ctx.fillStyle = COLOR_AMBER_DARK;
+    ctx.font = fontStr(800, s.tipSize + 0.5);
+    ctx.fillText(
+      "CATATAN EMAS GURU — HINDARI MISKONSEPSI UMUM SAAT UJIAN:",
+      MARGIN_X + 12,
+      y + 22
+    );
+
+    ctx.fillStyle = COLOR_DARK;
+    ctx.font = fontStr(600, s.tipSize);
+    let ty = y + 22 + s.tipLH + 4;
+    for (const lines of tipLinesList) {
+      for (const line of lines) {
+        ctx.fillText(line, MARGIN_X + 14, ty);
+        ty += s.tipLH;
+      }
+    }
+  }
+
+  return y + boxH + s.sectionGap;
+}
+
+function renderSubjectPage1(
+  ctx: CanvasRenderingContext2D,
+  logoImg: HTMLImageElement | null,
+  mod: SubjectStudyModule,
+  overallPage: number,
+  totalPages: number
+) {
+  const drawBody = (s: LayoutScale, measureOnly: boolean): number => {
+    let y = BODY_TOP_Y;
+    y = drawReferencesBlock(ctx, mod.officialReferences, y, s, measureOnly);
+    if (mod.chapters[0]) {
+      y = drawChapterBlock(ctx, mod.chapters[0], y, s, measureOnly);
+    }
+    if (mod.chapters[1]) {
+      y = drawChapterBlock(ctx, mod.chapters[1], y, s, measureOnly);
+    }
+    return y;
+  };
+
+  let chosenScale = LAYOUT_PRESETS[LAYOUT_PRESETS.length - 1];
+  for (const preset of LAYOUT_PRESETS) {
+    const endY = drawBody(preset, true);
+    if (endY <= FOOTER_TOP_Y - 10) {
+      chosenScale = preset;
+      break;
+    }
+  }
+
+  drawPageChrome(ctx, logoImg, mod, 1, overallPage, totalPages);
+  drawBody(chosenScale, false);
+}
+
+function renderSubjectPage2(
+  ctx: CanvasRenderingContext2D,
+  logoImg: HTMLImageElement | null,
+  mod: SubjectStudyModule,
+  overallPage: number,
+  totalPages: number
+) {
+  const drawBody = (s: LayoutScale, measureOnly: boolean): number => {
+    let y = BODY_TOP_Y;
+    const remainingChapters = mod.chapters.slice(2);
+    for (const chap of remainingChapters) {
+      y = drawChapterBlock(ctx, chap, y, s, measureOnly);
+    }
+    y = drawQuestionMappingsBlock(ctx, mod, y, s, measureOnly);
+    if (mod.antiMisconceptionTips.length > 0) {
+      y = drawAntiMisconceptionBlock(ctx, mod.antiMisconceptionTips, y, s, measureOnly);
+    }
+    return y;
+  };
+
+  let chosenScale = LAYOUT_PRESETS[LAYOUT_PRESETS.length - 1];
+  for (const preset of LAYOUT_PRESETS) {
+    const endY = drawBody(preset, true);
+    if (endY <= FOOTER_TOP_Y - 10) {
+      chosenScale = preset;
+      break;
+    }
+  }
+
+  drawPageChrome(ctx, logoImg, mod, 2, overallPage, totalPages);
+  drawBody(chosenScale, false);
+}
+
+function triggerPdfBlobDownload(blob: Blob, filename: string): boolean {
+  try {
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = filename;
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    // Keep object URL alive for 60s so slower mobile download managers can finish reading
+    window.setTimeout(() => {
+      try {
+        URL.revokeObjectURL(blobUrl);
+      } catch {
+        // Ignore cleanup errors
+      }
+    }, 60000);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export interface PdfGenerationProgress {
+  currentPage: number;
+  totalPages: number;
+  subjectName: string;
+}
+
+export async function generateCompleteStudyMaterialsPdfBlob(
+  onProgress?: (progress: PdfGenerationProgress) => void
+): Promise<{ blob: Blob; filename: string; totalPages: number }> {
+  await ensureFontsReady();
+  const logoImg = await loadLogoSafe();
+
+  const canvas = document.createElement("canvas");
+  canvas.width = PAGE_W_PX;
+  canvas.height = PAGE_H_PX;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("Browser tidak mendukung pembuatan kanvas PDF.");
+  }
+
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -412,100 +847,58 @@ export function generateCompleteStudyMaterialsPdf(): jsPDF {
     compress: true,
   });
 
-  const totalModules = STUDY_MODULES.length; // 10 subjects
-  const totalPages = totalModules * 2; // Exactly 20 pages!
+  const totalPages = STUDY_MODULES.length * 2; // Strictly 2 pages per subject (20 pages total)
 
-  STUDY_MODULES.forEach((mod, subjIdx) => {
-    const pageNum1 = subjIdx * 2 + 1;
-    const pageNum2 = subjIdx * 2 + 2;
+  for (let idx = 0; idx < STUDY_MODULES.length; idx++) {
+    const mod = STUDY_MODULES[idx];
+    const page1 = idx * 2 + 1;
+    const page2 = idx * 2 + 2;
 
-    if (subjIdx > 0) {
+    if (idx > 0) {
       doc.addPage("a4", "portrait");
     }
 
-    // ============================================================
-    // PAGE 1: Rangkuman Konsep Inti, Teori Baku & Tabel Pembelajaran
-    // ============================================================
-    drawPageHeader(doc, mod, 1, pageNum1, totalPages);
-    let y = MARGIN_TOP + 23;
+    onProgress?.({ currentPage: page1, totalPages, subjectName: mod.subjectName });
+    renderSubjectPage1(ctx, logoImg, mod, page1, totalPages);
+    const imgData1 = canvas.toDataURL("image/jpeg", 0.9);
+    doc.addImage(imgData1, "JPEG", 0, 0, 210, 297, undefined, "FAST");
 
-    // References Box
-    y = drawReferencesBox(doc, mod.officialReferences, y);
+    // Yield briefly so mobile browser UI remains responsive
+    await new Promise((r) => setTimeout(r, 0));
 
-    // Chapter 1
-    const chap1 = mod.chapters[0];
-    if (chap1) {
-      y = drawSectionHeading(doc, `${chap1.chapterNumber}: ${chap1.title}`, y);
-      y = drawBulletPoints(doc, chap1.keyPoints, y, 5);
-
-      if (chap1.table) {
-        y = drawTableBox(doc, chap1.table, y);
-      }
-      y = drawExamTipBox(doc, chap1.examTip, y);
-    }
-
-    // Chapter 2 (or second chapter on page 1)
-    const chap2 = mod.chapters[1];
-    if (chap2 && y < 225) {
-      y = drawSectionHeading(doc, `${chap2.chapterNumber}: ${chap2.title}`, y);
-      y = drawBulletPoints(doc, chap2.keyPoints, y, 4);
-
-      if (chap2.table && y < 235) {
-        y = drawTableBox(doc, chap2.table, y);
-      }
-    }
-
-    drawPageFooter(doc, mod, pageNum1, totalPages);
-
-    // ============================================================
-    // PAGE 2: Kaidah Khusus, Rumus & Panduan Strategis Tuntas 30 Soal
-    // ============================================================
+    onProgress?.({ currentPage: page2, totalPages, subjectName: mod.subjectName });
     doc.addPage("a4", "portrait");
-    drawPageHeader(doc, mod, 2, pageNum2, totalPages);
-    let y2 = MARGIN_TOP + 23;
+    renderSubjectPage2(ctx, logoImg, mod, page2, totalPages);
+    const imgData2 = canvas.toDataURL("image/jpeg", 0.9);
+    doc.addImage(imgData2, "JPEG", 0, 0, 210, 297, undefined, "FAST");
 
-    // Remaining Chapter(s) (Chapter 3 / Bab Lanjutan)
-    const chap3 = mod.chapters[2] || mod.chapters[1];
-    if (chap3 && chap3 !== chap1) {
-      y2 = drawSectionHeading(doc, `${chap3.chapterNumber}: ${chap3.title}`, y2);
-      y2 = drawBulletPoints(doc, chap3.keyPoints, y2, 4);
+    await new Promise((r) => setTimeout(r, 0));
+  }
 
-      if (chap3.table && y2 < 125) {
-        y2 = drawTableBox(doc, chap3.table, y2);
-      } else if (chap2 && chap2.table && !chap1.table && y2 < 125) {
-        y2 = drawTableBox(doc, chap2.table, y2);
-      }
-
-      y2 = drawExamTipBox(doc, chap3.examTip, y2);
-    }
-
-    // Question Mappings Section (Explicit breakdown of all 30 questions)
-    y2 = drawQuestionMappingsSection(doc, mod, y2);
-
-    // Anti-misconception / Golden Teacher Tips
-    if (y2 < 265) {
-      drawAntiMisconceptionSection(doc, mod, y2);
-    }
-
-    drawPageFooter(doc, mod, pageNum2, totalPages);
-  });
-
-  return doc;
-}
-
-export function downloadCompleteMaterialsPdf(): string {
-  const doc = generateCompleteStudyMaterialsPdf();
+  const blob = doc.output("blob");
   const filename = "Buku-Materi-Lengkap-SAS-Kelas-5-SD-Mau-Pintar.pdf";
-  doc.save(filename);
-  return filename;
+  return { blob, filename, totalPages };
 }
 
-export function downloadSingleSubjectPdf(subjectId: string): string {
+export async function generateSingleSubjectPdfBlob(
+  subjectId: string
+): Promise<{ blob: Blob; filename: string; totalPages: number }> {
   const mod = STUDY_MODULES.find((m) => m.subjectId === subjectId);
   if (!mod) {
     throw new Error(`Modul mata pelajaran ${subjectId} tidak ditemukan.`);
   }
 
+  await ensureFontsReady();
+  const logoImg = await loadLogoSafe();
+
+  const canvas = document.createElement("canvas");
+  canvas.width = PAGE_W_PX;
+  canvas.height = PAGE_H_PX;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("Browser tidak mendukung pembuatan kanvas PDF.");
+  }
+
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -513,55 +906,29 @@ export function downloadSingleSubjectPdf(subjectId: string): string {
     compress: true,
   });
 
-  const totalPages = 2; // Exactly 2 pages for single subject!
+  const totalPages = 2; // Strictly 2 pages per subject
+  renderSubjectPage1(ctx, logoImg, mod, 1, totalPages);
+  doc.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");
 
-  // Page 1
-  drawPageHeader(doc, mod, 1, 1, totalPages);
-  let y = MARGIN_TOP + 23;
-  y = drawReferencesBox(doc, mod.officialReferences, y);
-
-  const chap1 = mod.chapters[0];
-  if (chap1) {
-    y = drawSectionHeading(doc, `${chap1.chapterNumber}: ${chap1.title}`, y);
-    y = drawBulletPoints(doc, chap1.keyPoints, y, 5);
-    if (chap1.table) {
-      y = drawTableBox(doc, chap1.table, y);
-    }
-    y = drawExamTipBox(doc, chap1.examTip, y);
-  }
-
-  const chap2 = mod.chapters[1];
-  if (chap2 && y < 225) {
-    y = drawSectionHeading(doc, `${chap2.chapterNumber}: ${chap2.title}`, y);
-    y = drawBulletPoints(doc, chap2.keyPoints, y, 4);
-    if (chap2.table && y < 235) {
-      y = drawTableBox(doc, chap2.table, y);
-    }
-  }
-  drawPageFooter(doc, mod, 1, totalPages);
-
-  // Page 2
   doc.addPage("a4", "portrait");
-  drawPageHeader(doc, mod, 2, 2, totalPages);
-  let y2 = MARGIN_TOP + 23;
+  renderSubjectPage2(ctx, logoImg, mod, 2, totalPages);
+  doc.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");
 
-  const chap3 = mod.chapters[2] || mod.chapters[1];
-  if (chap3 && chap3 !== chap1) {
-    y2 = drawSectionHeading(doc, `${chap3.chapterNumber}: ${chap3.title}`, y2);
-    y2 = drawBulletPoints(doc, chap3.keyPoints, y2, 4);
-    if (chap3.table && y2 < 125) {
-      y2 = drawTableBox(doc, chap3.table, y2);
-    }
-    y2 = drawExamTipBox(doc, chap3.examTip, y2);
-  }
-
-  y2 = drawQuestionMappingsSection(doc, mod, y2);
-  if (y2 < 265) {
-    drawAntiMisconceptionSection(doc, mod, y2);
-  }
-  drawPageFooter(doc, mod, 2, totalPages);
-
+  const blob = doc.output("blob");
   const filename = `Materi-SAS-Kelas-5-${mod.subjectId}-Mau-Pintar.pdf`;
-  doc.save(filename);
+  return { blob, filename, totalPages };
+}
+
+export async function downloadCompleteMaterialsPdf(
+  onProgress?: (progress: PdfGenerationProgress) => void
+): Promise<string> {
+  const { blob, filename } = await generateCompleteStudyMaterialsPdfBlob(onProgress);
+  triggerPdfBlobDownload(blob, filename);
+  return filename;
+}
+
+export async function downloadSingleSubjectPdf(subjectId: string): Promise<string> {
+  const { blob, filename } = await generateSingleSubjectPdfBlob(subjectId);
+  triggerPdfBlobDownload(blob, filename);
   return filename;
 }
