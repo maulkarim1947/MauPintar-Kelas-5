@@ -345,6 +345,60 @@ const LAYOUT_PRESETS: LayoutScale[] = [
     mapSize: 11,
     mapLH: 13.5,
   },
+  {
+    bodySize: 10.8,
+    bodyLH: 13.8,
+    pointGap: 1.5,
+    headingSize: 12.8,
+    summarySize: 10.4,
+    summaryLH: 13,
+    tableSize: 10.2,
+    tableLH: 12.5,
+    tablePadY: 2,
+    tipSize: 10.6,
+    tipLH: 13.2,
+    refSize: 10.2,
+    refLH: 12.8,
+    sectionGap: 5,
+    mapSize: 10.4,
+    mapLH: 12.8,
+  },
+  {
+    bodySize: 10.0,
+    bodyLH: 12.6,
+    pointGap: 1.2,
+    headingSize: 12.2,
+    summarySize: 9.8,
+    summaryLH: 12.2,
+    tableSize: 9.6,
+    tableLH: 11.8,
+    tablePadY: 1.8,
+    tipSize: 10.0,
+    tipLH: 12.4,
+    refSize: 9.8,
+    refLH: 12.0,
+    sectionGap: 4,
+    mapSize: 9.8,
+    mapLH: 12.0,
+  },
+  {
+    bodySize: 9.2,
+    bodyLH: 11.6,
+    pointGap: 1,
+    headingSize: 11.4,
+    summarySize: 9.2,
+    summaryLH: 11.4,
+    tableSize: 9.0,
+    tableLH: 11.0,
+    tablePadY: 1.5,
+    tipSize: 9.2,
+    tipLH: 11.5,
+    refSize: 9.0,
+    refLH: 11.2,
+    sectionGap: 3.5,
+    mapSize: 9.2,
+    mapLH: 11.2,
+  },
 ];
 
 function drawReferencesBlock(
@@ -730,6 +784,74 @@ function drawAntiMisconceptionBlock(
   return y + boxH + s.sectionGap;
 }
 
+function buildPage1Body(
+  ctx: CanvasRenderingContext2D,
+  mod: SubjectStudyModule,
+  splitIdx: number,
+  s: LayoutScale,
+  measureOnly: boolean
+): number {
+  let y = BODY_TOP_Y;
+  y = drawReferencesBlock(ctx, mod.officialReferences, y, s, measureOnly);
+  for (let i = 0; i < splitIdx && i < mod.chapters.length; i++) {
+    y = drawChapterBlock(ctx, mod.chapters[i], y, s, measureOnly);
+  }
+  return y;
+}
+
+function buildPage2Body(
+  ctx: CanvasRenderingContext2D,
+  mod: SubjectStudyModule,
+  splitIdx: number,
+  s: LayoutScale,
+  measureOnly: boolean
+): number {
+  let y = BODY_TOP_Y;
+  const remainingChapters = mod.chapters.slice(splitIdx);
+  for (const chap of remainingChapters) {
+    y = drawChapterBlock(ctx, chap, y, s, measureOnly);
+  }
+  y = drawQuestionMappingsBlock(ctx, mod, y, s, measureOnly);
+  if (mod.antiMisconceptionTips.length > 0) {
+    y = drawAntiMisconceptionBlock(ctx, mod.antiMisconceptionTips, y, s, measureOnly);
+  }
+  return y;
+}
+
+function chooseBalancedSplit(ctx: CanvasRenderingContext2D, mod: SubjectStudyModule): number {
+  const defaultSplit = Math.min(mod.chapters.length, 2);
+  if (mod.chapters.length <= 2) return mod.chapters.length;
+
+  const candidateSplits = Array.from(
+    new Set([defaultSplit, Math.min(mod.chapters.length, defaultSplit + 1), Math.max(1, defaultSplit - 1)])
+  );
+
+  let bestSplit = defaultSplit;
+  let bestScore = -1;
+
+  for (const split of candidateSplits) {
+    let p1Idx = -1;
+    let p2Idx = -1;
+    for (let i = 0; i < LAYOUT_PRESETS.length; i++) {
+      if (p1Idx === -1 && buildPage1Body(ctx, mod, split, LAYOUT_PRESETS[i], true) <= FOOTER_TOP_Y - 10) {
+        p1Idx = i;
+      }
+      if (p2Idx === -1 && buildPage2Body(ctx, mod, split, LAYOUT_PRESETS[i], true) <= FOOTER_TOP_Y - 10) {
+        p2Idx = i;
+      }
+    }
+    const bothFit = p1Idx !== -1 && p2Idx !== -1;
+    const score = bothFit
+      ? 1000 - Math.max(p1Idx, p2Idx) * 10 - Math.abs(p1Idx - p2Idx)
+      : (p1Idx !== -1 ? 100 : 0) + (p2Idx !== -1 ? 100 : 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestSplit = split;
+    }
+  }
+  return bestSplit;
+}
+
 function renderSubjectPage1(
   ctx: CanvasRenderingContext2D,
   logoImg: HTMLImageElement | null,
@@ -737,29 +859,17 @@ function renderSubjectPage1(
   overallPage: number,
   totalPages: number
 ) {
-  const drawBody = (s: LayoutScale, measureOnly: boolean): number => {
-    let y = BODY_TOP_Y;
-    y = drawReferencesBlock(ctx, mod.officialReferences, y, s, measureOnly);
-    if (mod.chapters[0]) {
-      y = drawChapterBlock(ctx, mod.chapters[0], y, s, measureOnly);
-    }
-    if (mod.chapters[1]) {
-      y = drawChapterBlock(ctx, mod.chapters[1], y, s, measureOnly);
-    }
-    return y;
-  };
-
+  const splitIdx = chooseBalancedSplit(ctx, mod);
   let chosenScale = LAYOUT_PRESETS[LAYOUT_PRESETS.length - 1];
   for (const preset of LAYOUT_PRESETS) {
-    const endY = drawBody(preset, true);
-    if (endY <= FOOTER_TOP_Y - 10) {
+    if (buildPage1Body(ctx, mod, splitIdx, preset, true) <= FOOTER_TOP_Y - 10) {
       chosenScale = preset;
       break;
     }
   }
 
   drawPageChrome(ctx, logoImg, mod, 1, overallPage, totalPages);
-  drawBody(chosenScale, false);
+  buildPage1Body(ctx, mod, splitIdx, chosenScale, false);
 }
 
 function renderSubjectPage2(
@@ -769,30 +879,17 @@ function renderSubjectPage2(
   overallPage: number,
   totalPages: number
 ) {
-  const drawBody = (s: LayoutScale, measureOnly: boolean): number => {
-    let y = BODY_TOP_Y;
-    const remainingChapters = mod.chapters.slice(2);
-    for (const chap of remainingChapters) {
-      y = drawChapterBlock(ctx, chap, y, s, measureOnly);
-    }
-    y = drawQuestionMappingsBlock(ctx, mod, y, s, measureOnly);
-    if (mod.antiMisconceptionTips.length > 0) {
-      y = drawAntiMisconceptionBlock(ctx, mod.antiMisconceptionTips, y, s, measureOnly);
-    }
-    return y;
-  };
-
+  const splitIdx = chooseBalancedSplit(ctx, mod);
   let chosenScale = LAYOUT_PRESETS[LAYOUT_PRESETS.length - 1];
   for (const preset of LAYOUT_PRESETS) {
-    const endY = drawBody(preset, true);
-    if (endY <= FOOTER_TOP_Y - 10) {
+    if (buildPage2Body(ctx, mod, splitIdx, preset, true) <= FOOTER_TOP_Y - 10) {
       chosenScale = preset;
       break;
     }
   }
 
   drawPageChrome(ctx, logoImg, mod, 2, overallPage, totalPages);
-  drawBody(chosenScale, false);
+  buildPage2Body(ctx, mod, splitIdx, chosenScale, false);
 }
 
 function triggerPdfBlobDownload(blob: Blob, filename: string): boolean {
@@ -847,7 +944,7 @@ export async function generateCompleteStudyMaterialsPdfBlob(
     compress: true,
   });
 
-  const totalPages = STUDY_MODULES.length * 2; // Strictly 2 pages per subject (20 pages total)
+  const totalPages = STUDY_MODULES.length * 2; // Strictly 2 pages per subject (28 pages total for 14 subjects)
 
   for (let idx = 0; idx < STUDY_MODULES.length; idx++) {
     const mod = STUDY_MODULES[idx];

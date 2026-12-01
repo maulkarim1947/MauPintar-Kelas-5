@@ -161,12 +161,208 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
     }
   }
 
+  if (subjectId === "jawa") {
+    if (qNum >= 14 && qNum <= 17) {
+      return {
+        title: "Tabel Unsur Pawarta 5W + 1H (Basa Jawa)",
+        kind: "table",
+        headers: ["Unsur 5W + 1H", "Tembung Pitakon Jawa", "Isi Kang Digoleki"],
+        rows: [
+          ["What", "Apa", "Prastawa apa kang lagi dumadi"],
+          ["Who", "Sapa", "Paraga kang melu ing kedadeyan"],
+          ["Where", "Ing ngendi", "Papan panggonan kedadeyane prastawa"],
+          ["How", "Kepriye", "Urutan lan proses dumadine kedadeyan"],
+        ],
+      };
+    }
+    if (qNum === 9 || qNum === 10) {
+      return {
+        title: "Tabel Tuladha Undha-Usuk Basa Jawa (Ngoko — Krama Alus)",
+        kind: "table",
+        headers: ["Basa Ngoko", "Basa Krama Lugu", "Basa Krama Alus"],
+        rows: [
+          ["mangan", "nedha", "dhahar"],
+          ["teka", "dugi", "rawuh"],
+          ["omah", "griya", "dalem"],
+          ["ngombe", "nginum", "ngunjuk"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "indonesia") {
+    if (qNum >= 15 && qNum <= 17) {
+      return {
+        title: "Tabel Peran Tim Pembuat & Bagian Buku (Bab 2 Kemendikbud)",
+        kind: "table",
+        headers: ["Pihak / Bagian Buku", "Peran / Fungsi Baku"],
+        rows: [
+          ["Penulis", "Menulis dan merangkai naskah isi cerita atau materi"],
+          ["Penerbit", "Menerbitkan, mencetak, dan mendistribusikan buku"],
+          ["Daftar Isi", "Memuat urutan judul bab beserta nomor halamannya"],
+          ["Glosarium", "Daftar istilah penting beserta definisi ringkasnya"],
+        ],
+      };
+    }
+    if (qNum >= 24 && qNum <= 26) {
+      return {
+        title: "Tabel Pola Kaidah Awalan me- pada Kata Dasar Lain (EYD V)",
+        kind: "table",
+        headers: ["Kata Dasar", "Kaidah Awalan me-", "Hasil Bentukan"],
+        rows: [
+          ["kunci (k + vokal)", "Huruf k luluh menjadi ng-", "mengunci"],
+          ["tari (t + vokal)", "Huruf t luluh menjadi n-", "menari"],
+          ["sirna (s + vokal)", "Huruf s luluh menjadi ny-", "menyirna"],
+          ["bom (1 suku kata)", "Awalan me- menjadi menge-", "mengebom"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "pai") {
+    if (qNum >= 5 && qNum <= 7) {
+      return {
+        title: "Tabel Ringkasan Surah Al-Ma'un (Ayat 1, 3, dan 4)",
+        kind: "table",
+        headers: ["Ayat", "Lafaz Arab", "Pokok Kandungan"],
+        rows: [
+          ["Ayat 1", "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ", "Tahukah kamu orang yang mendustakan agama?"],
+          ["Ayat 3", "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", "Tidak menganjurkan memberi makan orang miskin"],
+          ["Ayat 4", "فَوَيْلٌ لِّلْمُصَلِّينَ", "Maka celakalah bagi orang-orang yang salat"],
+        ],
+      };
+    }
+    if (qNum >= 20 && qNum <= 23) {
+      return {
+        title: "Tabel Contoh Puasa Sunah dalam Ajaran Islam",
+        kind: "table",
+        headers: ["Nama Puasa Sunah", "Waktu Pelaksanaan"],
+        rows: [
+          ["Puasa Senin dan Kamis", "Setiap hari Senin dan Kamis dalam sepekan"],
+          ["Puasa Asyura", "Setiap tanggal 10 bulan Muharam Hijriah"],
+          ["Puasa Tasu'a", "Setiap tanggal 9 bulan Muharam Hijriah"],
+        ],
+      };
+    }
+  }
+
   if (subjectId === "senirupa") {
     if (qNum === 19) {
       return {
         title: "Ilustrasi Pola Papan Catur Hitam-Putih",
         kind: "svg",
         svgType: "rhythm-checker",
+      };
+    }
+  }
+
+  if (subjectId === "senimusik") {
+    if (qNum >= 5 && qNum <= 8) {
+      return {
+        title: "Tabel Pembagian Jenis Suara Manusia Dewasa",
+        kind: "table",
+        headers: ["Kelompok Penyanyi", "Wilayah Suara", "Sebutan Suara"],
+        rows: [
+          ["Wanita Dewasa", "Sedang", "Mezosopran"],
+          ["Pria Dewasa", "Sedang", "Bariton"],
+          ["Pria Dewasa", "Rendah", "Bas"],
+        ],
+      };
+    }
+    if (qNum === 15 || qNum === 16) {
+      return {
+        title: "Tabel Nilai Ketukan Notasi Balok pada Birama 4/4",
+        kind: "table",
+        headers: ["Jenis Not Balok", "Nilai Ketukan", "Perbandingan Panjang"],
+        rows: [
+          ["Not Penuh (Whole)", "4 ketukan", "Mengisi 1 birama 4/4 penuh"],
+          ["Not Setengah (Half)", "2 ketukan", "Setengah dari durasi not penuh"],
+          ["Not Seperempat (Quarter)", "1 ketukan", "Seperempat dari durasi not penuh"],
+          ["Not Seperdelapan (Eighth)", "1/2 ketukan", "Memiliki 1 bendera di tangkai not"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "senitari") {
+    if (qNum >= 6 && qNum <= 8) {
+      return {
+        title: "Tabel Unsur Pendukung Pementasan Tari Tradisi",
+        kind: "table",
+        headers: ["Unsur Pendukung", "Peran Utama di Panggung"],
+        rows: [
+          ["Musik Iringan", "Mengatur tempo gerak, ritme, dan suasana tari"],
+          ["Properti Tari", "Benda yang dimainkan penari (kipas, sampur, piring)"],
+          ["Tata Rias & Busana", "Memperjelas ekspresi karakter & estetika budaya"],
+        ],
+      };
+    }
+    if (qNum >= 16 && qNum <= 18) {
+      return {
+        title: "Tabel Bentuk Desain Kelompok dalam Tari Tradisi",
+        kind: "table",
+        headers: ["Nama Desain Kelompok", "Pola Gerak & Posisi Penari"],
+        rows: [
+          ["Serempak (Unison)", "Gerakan sama persis pada hitungan bersamaan"],
+          ["Berimbang (Balanced)", "Bobot jumlah penari kanan-kiri seimbang"],
+          ["Selang-seling (Alternate/Canon)", "Gerakan dilakukan bergantian susul-menyusul"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "seniteater") {
+    if (qNum === 6 || qNum === 7) {
+      return {
+        title: "Tabel Aktivitas Latihan Dasar Seni Teater Kelas 5 SD",
+        kind: "table",
+        headers: ["Aktivitas Latihan", "Kegiatan Utama Siswa"],
+        rows: [
+          ["Cermin Ajaib", "Menirukan mimik dan gerak pasangan dengan cermat"],
+          ["Kelompok Binatang", "Menirukan gerak dan suara aneka hewan"],
+          ["Modifikasi Permainan", "Mengubah dan menyepakati aturan main tradisional"],
+        ],
+      };
+    }
+    if (qNum >= 21 && qNum <= 24) {
+      return {
+        title: "Tabel Penokohan & Bagian Awal-Akhir Naskah Drama",
+        kind: "table",
+        headers: ["Istilah Naskah / Tokoh", "Keterangan Baku"],
+        rows: [
+          ["Protagonis", "Tokoh utama berwatak baik dan teladan"],
+          ["Antagonis", "Tokoh penentang yang memicu konflik"],
+          ["Tritagonis", "Tokoh penengah yang mendamaikan masalah"],
+          ["Prolog / Epilog", "Pengantar pembuka cerita / penutup pesan moral"],
+        ],
+      };
+    }
+  }
+
+  if (subjectId === "koding") {
+    if (qNum === 7 || qNum === 8) {
+      return {
+        title: "Tabel 4 Pilar Berpikir Komputasional (Computational Thinking)",
+        kind: "table",
+        headers: ["Pilar", "Penjelasan Singkat"],
+        rows: [
+          ["Dekomposisi", "Memecah masalah besar menjadi bagian kecil"],
+          ["Pengenalan Pola", "Menemukan kesamaan ciri atau kejadian berulang"],
+          ["Abstraksi", "Menyaring informasi inti dan mengabaikan detail tak perlu"],
+          ["Algoritma", "Menyusun langkah penyelesaian secara runtut"],
+        ],
+      };
+    }
+    if (qNum >= 17 && qNum <= 19) {
+      return {
+        title: "Tabel Perbandingan Contoh Kata Sandi Digital",
+        kind: "table",
+        headers: ["Contoh Kata Sandi", "Komposisi Karakter", "Tingkat Keamanan"],
+        rows: [
+          ["12345678", "Hanya angka berurutan", "Sangat Lemah"],
+          ["bimakelas5", "Huruf kecil & angka umum", "Lemah"],
+          ["Bima#Sda5!92", "Huruf besar-kecil, angka, simbol", "Kuat & Aman"],
+        ],
       };
     }
   }

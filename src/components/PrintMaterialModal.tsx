@@ -51,18 +51,22 @@ export const PrintMaterialModal: React.FC<PrintMaterialModalProps> = ({
 
   if (!isOpen) return null;
 
+  const totalModules = STUDY_MODULES.length;
+  const totalPages = totalModules * 2;
+  const totalQuestions = totalModules * 30;
+
   const activeModule =
     STUDY_MODULES.find((m) => m.subjectId === selectedSubjId) || STUDY_MODULES[0];
 
   const handleDownloadComplete = async () => {
     setIsGenerating(true);
     setStatusMessage(null);
-    setProgress({ currentPage: 1, totalPages: 20, subjectName: STUDY_MODULES[0].subjectName });
+    setProgress({ currentPage: 1, totalPages, subjectName: STUDY_MODULES[0].subjectName });
     try {
       const filename = await downloadCompleteMaterialsPdf((p) => setProgress(p));
       setStatusMessage({
         type: "success",
-        text: `Berhasil! File "${filename}" (20 Halaman, tepat 2 halaman per mapel untuk 10 mapel) sudah mulai terunduh di perangkat Anda.`,
+        text: `Berhasil! File "${filename}" (${totalPages} Halaman, tepat 2 halaman per mapel untuk ${totalModules} mapel) sudah mulai terunduh di perangkat Anda.`,
       });
     } catch (err) {
       setStatusMessage({
@@ -78,7 +82,7 @@ export const PrintMaterialModal: React.FC<PrintMaterialModalProps> = ({
   const handleShareComplete = async () => {
     setIsGenerating(true);
     setStatusMessage(null);
-    setProgress({ currentPage: 1, totalPages: 20, subjectName: STUDY_MODULES[0].subjectName });
+    setProgress({ currentPage: 1, totalPages, subjectName: STUDY_MODULES[0].subjectName });
     try {
       const { blob, filename } = await generateCompleteStudyMaterialsPdfBlob((p) =>
         setProgress(p)
@@ -88,7 +92,7 @@ export const PrintMaterialModal: React.FC<PrintMaterialModalProps> = ({
         if (!navigator.canShare || navigator.canShare({ files: [file] })) {
           await navigator.share({
             title: "Buku Saku Materi SAS Kelas 5 SD — Mau Pintar",
-            text: "Materi lengkap 10 mata pelajaran (20 halaman, maks. 2 halaman per mapel) terintegrasi 30 soal SAS.",
+            text: `Materi lengkap ${totalModules} mata pelajaran (${totalPages} halaman, maks. 2 halaman per mapel) terintegrasi 30 soal SAS.`,
             files: [file],
           });
           setStatusMessage({
@@ -187,10 +191,10 @@ export const PrintMaterialModal: React.FC<PrintMaterialModalProps> = ({
           <div className="p-3 bg-[#E9F7EE] border-2 border-[#179E4C] space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-[#0F6E34]">
               <FileText className="w-4 h-4 shrink-0" />
-              <span>1 File Terpadu (20 Hal)</span>
+              <span>1 File Terpadu ({totalPages} Hal)</span>
             </div>
             <p className="text-[#3F3A32]">
-              Satu kali klik langsung mengunduh 1 file PDF lengkap mencakup seluruh 10 mata pelajaran.
+              Satu kali klik langsung mengunduh 1 file PDF lengkap mencakup seluruh {totalModules} mata pelajaran.
             </p>
           </div>
 
@@ -254,10 +258,10 @@ export const PrintMaterialModal: React.FC<PrintMaterialModalProps> = ({
           <div className="space-y-1">
             <p className="text-sm font-bold text-[#1E1B16] flex items-center gap-1.5">
               <BookOpen className="w-4 h-4 text-[#8C5A32]" />
-              <span>Unduh Seluruh Materi 10 Mata Pelajaran (1 File PDF)</span>
+              <span>Unduh Seluruh Materi {totalModules} Mata Pelajaran (1 File PDF)</span>
             </p>
             <p className="text-xs text-[#4A4338]">
-              Buku-Materi-Lengkap-SAS-Kelas-5-SD-Mau-Pintar.pdf · 20 Halaman A4 Siap Cetak
+              Buku-Materi-Lengkap-SAS-Kelas-5-SD-Mau-Pintar.pdf · {totalPages} Halaman A4 Siap Cetak
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -330,7 +334,7 @@ export const PrintMaterialModal: React.FC<PrintMaterialModalProps> = ({
           </div>
 
           <p className="text-xs text-[#5A5348]">
-            Seluruh rangkuman sudah diselaraskan dengan Buku Paket Kemendikbudristek, Modul KKG SD Sidoarjo, dan 300 soal ujian SAS di aplikasi ini.
+            Seluruh rangkuman sudah diselaraskan dengan Buku Paket Kemendikbudristek, Modul KKG SD Sidoarjo, dan {totalQuestions} soal ujian SAS di aplikasi ini.
           </p>
         </div>
 

@@ -1,3 +1,5 @@
+import { EXTRA_STUDY_MODULES } from "./extraStudyMaterials";
+
 export interface StudyTable {
   title: string;
   headers: string[];
@@ -39,9 +41,9 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek Kelas V & Modul KKG Sidoarjo · Bab 1 Pancasila dalam Kehidupanku & Bab 2 Norma dalam Kehidupanku",
     officialReferences: [
-      "Buku Siswa & Panduan Guru Pendidikan Pancasila Kelas V SD (Kemendikbudristek Kurikulum Merdeka 2023)",
+      "Buku Siswa & Panduan Guru Pendidikan Pancasila Kelas V SD (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
       "Modul Ajar Pembelajaran Pendidikan Pancasila KKG SD Kabupaten Sidoarjo",
-      "Naskah UUD NRI Tahun 1945 & Risalah Sidang BPUPKI/PPKI 1945",
+      "Naskah UUD NRI Tahun 1945, Risalah Sidang BPUPKI/PPKI & Latihan Pusmendik (pusmendik.kemdikbud.go.id)",
     ],
     chapters: [
       {
@@ -168,9 +170,9 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek 'My Next Words Grade 5' (Units 1–5) & Modul KKG Sidoarjo · Tropical Fruits, Quantities, Kitchen Recipes, Public Places & Prepositions",
     officialReferences: [
-      "Buku Siswa 'My Next Words Grade 5 - Student's Book for Elementary School' (Kemendikbudristek 2023)",
+      "Buku Siswa 'My Next Words Grade 5 - Student's Book' (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
       "Modul Pembelajaran Bahasa Inggris Kelas V KKG SD Kabupaten Sidoarjo",
-      "Oxford Primary English Grammar & Vocabulary Reference",
+      "Oxford Primary English Grammar & Latihan Asesmen Pusmendik (pusmendik.kemdikbud.go.id)",
     ],
     chapters: [
       {
@@ -294,7 +296,7 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     officialReferences: [
       "Buku Paket Muatan Lokal Jawa Timur 'Tantri Basa Kelas V SD' (Dinas Pendidikan Provinsi Jawa Timur)",
       "Modul Pembelajaran Bahasa Daerah KKG Basa Jawa SD Kabupaten Sidoarjo",
-      "Kamus Basa Jawa Pepak & Paramasastra Jawa Gagrag Anyar",
+      "Kamus Basa Jawa Pepak, Paramasastra Jawa & Portal Sastra Daerah Kemendikdasmen",
     ],
     chapters: [
       {
@@ -420,22 +422,22 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek 'Bergerak Bersama Kelas V' (Bab 1–4) · Teks Fiksi/Nonfiksi, Kosakata, Majas, Imbuhan me- (KTSP), Prosedur & Surat",
     officialReferences: [
-      "Buku Siswa & Guru Bahasa Indonesia 'Bergerak Bersama' Kelas V SD (Kemendikbudristek 2023)",
-      "Pedoman Umum Ejaan Bahasa Indonesia yang Disempurnakan (EYD Edisi V)",
-      "Kamus Besar Bahasa Indonesia (KBBI Daring Edisi V / Badan Bahasa Kemendikbud)",
+      "Buku Siswa & Panduan Guru Bahasa Indonesia 'Bergerak Bersama' Kelas V SD (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
+      "Modul Pendamping KKG SD Kabupaten Sidoarjo & Latihan Asesmen Pusmendik (pusmendik.kemdikbud.go.id)",
+      "Kamus Besar Bahasa Indonesia (kbbi.kemdikbud.go.id) & EYD Edisi V Badan Bahasa Kemendikbudristek",
     ],
     chapters: [
       {
         chapterNumber: "Bab 1",
-        title: "Aku yang Unik (Kata Sifat, Sinonim-Antonim, KBBI, Majemuk Setara & Akrostik)",
+        title: "Aku yang Unik (Rana & Rani, Kata Sifat, Sinonim-Antonim, KBBI & Akrostik)",
         summary:
-          "Mempelajari kata sifat berimbuhan pe-, sinonim dan antonim kata, teknik mencari kata dasar dalam KBBI V, kalimat majemuk setara, serta puisi akrostik.",
+          "Mempelajari keunikan ciri & watak tokoh (seperti teks asli 'Rana dan Rani'), kata sifat berimbuhan pe-, sinonim-antonim, pencarian lema KBBI V, kalimat majemuk setara, dan puisi akrostik.",
         keyPoints: [
-          "Kata sifat menerangkan sifat, keadaan batin, atau perangai seseorang. Kata sifat dapat dibentuk dengan imbuhan pe- (contoh: penyabar, pendiam, pemaaf, pemarah).",
-          "Sinonim adalah kata dengan arti sama/mirip (ramah = supel; pandai = pintar). Antonim adalah kata yang berlawanan arti (optimis berantonim dengan pesimis; hemat berantonim dengan boros).",
-          "Cara mencari makna kata berimbuhan dalam Kamus Besar Bahasa Indonesia (KBBI) ialah membuang seluruh imbuhannya terlebih dahulu untuk mencari kata dasarnya (contoh: mencari arti kata 'menghargai' harus membuka lema kata dasar 'harga').",
-          "Puisi akrostik adalah puisi yang huruf awal dari setiap barisnya jika dibaca menurun membentuk suatu kata atau nama orang.",
-          "Kalimat majemuk setara menghubungkan dua klausa sederajat dengan konjungsi: 'dan' (penjumlahan/kelanjutan), 'tetapi' atau 'sedangkan' (pertentangan, contoh: 'Riko anak yang cerdas, tetapi ia tidak sombong.'), dan 'atau' (pilihan).",
+          "Teks asli Bab 1 Kemendikbud 'Rana dan Rani' mengajarkan bahwa dua saudara kembar identik pun memiliki sifat, hobi, dan cita-cita berbeda yang harus saling dihargai.",
+          "Kata sifat menerangkan sifat atau watak seseorang (misalnya dengan imbuhan pe-: penyabar, pendiam, pemaaf, pemarah).",
+          "Sinonim adalah persamaan makna kata (ramah = supel; pandai = pintar). Antonim adalah lawan kata (optimis × pesimis; hemat × boros).",
+          "Cara mencari makna kata berimbuhan di KBBI Daring ialah mencari KATA DASAR-nya terlebih dahulu (contoh: mencari arti 'menghargai' harus membuka lema 'harga').",
+          "Puisi akrostik menyusun huruf awal tiap baris secara vertikal membentuk nama/kata. Kalimat majemuk setara menghubungkan dua klausa dengan konjungsi 'dan' (penjumlahan), 'tetapi'/'sedangkan' (pertentangan), dan 'atau' (pilihan).",
         ],
         table: {
           title: "Tabel Pasangan Sinonim, Antonim, dan Pencarian Kata Dasar di KBBI",
@@ -456,6 +458,7 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
         summary:
           "Memahami unsur intrinsik pembangun cerita, 3 macam majas (metafora, personifikasi, hiperbola), teks fiksi vs nonfiksi, serta tanda baca kalimat langsung.",
         keyPoints: [
+          "Teks autentik Bab 2 Kemendikbud 'Kelinci Kecil dan Burung Pipit' melatih siswa mengenali bagian buku (kover, daftar isi, isi, indeks) serta membedakan kisah fiksi dengan informasi nyata.",
           "Unsur intrinsik cerita: Tema (gagasan dasar), Tokoh Protagonis (berwatak baik) dan Antagonis (berwatak jahat/penentang), Sudut pandang orang pertama (menggunakan kata ganti 'aku'/'saya'), Latar (waktu, tempat, suasana), Alur (rangkaian peristiwa), dan Amanat (pesan moral cerita).",
           "Majas Metafora: gaya bahasa kiasan perbandingan langsung tanpa kata pembanding (contoh: 'Nadia adalah anak yang kutu buku'; 'Buku adalah jendela dunia').",
           "Majas Personifikasi: gaya bahasa yang mengumpamakan benda mati berprilaku seolah hidup seperti manusia (contoh: 'Pena menari-nari di atas buku tulisnya'; 'Angin malam berbisik lembut').",
@@ -486,6 +489,7 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
           "Akhiran -kan (contoh: 'Siapkan alat dan bahan!') dan partikel -lah (contoh: 'Guntinglah kertas sesuai pola!') pada kata kerja berfungsi membentuk kalimat perintah atau petunjuk kerja.",
           "Struktur teks prosedur: Tujuan – Alat dan Bahan – Langkah-langkah kerja yang tersusun runtut.",
           "Struktur surat pribadi: Tempat dan tanggal surat, Alamat tujuan, Salam Pembuka (contoh sapaan hangat: 'Halo Sahabatku,'), Isi surat, Salam Penutup, dan Tanda tangan/nama pengirim.",
+          "Teks inspiratif Bab 4 Kemendikbud 'Dari Pedagang Asongan hingga Pemilik Perusahaan' (kisah Nadya Hersa) mengajarkan sikap tekun, ide pokok paragraf, dan wawancara wirausaha.",
           "Paragraf deduktif adalah paragraf yang kalimat utamanya berada di AWAL (depan) paragraf, bergerak dari gagasan umum menuju perincian khusus.",
           "Infografik adalah cara penyajian data atau informasi yang menggabungkan teks ringkas dengan ilustrasi visual menarik (gambar, diagram, bagan warna) agar mudah dipahami secara cepat.",
         ],
@@ -552,7 +556,7 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     officialReferences: [
       "Buku Modul Muatan Lokal BTQ Kelas 5 SD/MI KKG Kabupaten Sidoarjo",
       "Kaidah Tajwid Praktis (Tuhfatul Athfal & Hidayatus Shibyan)",
-      "Mushaf Al-Qur'an Standar Indonesia (Lajnah Pentashihan Mushaf Al-Qur'an Kemenag RI)",
+      "Mushaf Al-Qur'an Standar Indonesia (quran.kemenag.go.id — Lajnah Pentashihan Mushaf Kemenag RI)",
     ],
     chapters: [
       {
@@ -694,8 +698,8 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek 'IPAS Kelas V' & Modul KKG Sidoarjo · Cahaya, Bunyi, Magnet, Listrik, Ekosistem, Siklus Air, Geografi & Ekonomi",
     officialReferences: [
-      "Buku Siswa & Guru IPAS Kelas V SD (Kemendikbudristek Kurikulum Merdeka 2023)",
-      "Modul Pembelajaran Tematik IPAS KKG SD Kabupaten Sidoarjo",
+      "Buku Siswa & Guru IPAS Kelas V SD (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
+      "Modul Pembelajaran Tematik IPAS KKG SD Kabupaten Sidoarjo & Latihan Asesmen Pusmendik (pusmendik.kemdikbud.go.id)",
       "Katalog Geografi dan Sumber Daya Alam Pesisir Kabupaten Sidoarjo",
     ],
     chapters: [
@@ -825,9 +829,9 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek 'Matematika Kelas V' (Bab 1–5) · Bilangan Cacah s.d. 100.000, KPK & FPB, Pecahan, Keliling & Luas Bangun Datar",
     officialReferences: [
-      "Buku Siswa & Guru Matematika Kelas V SD (Kemendikbudristek Kurikulum Merdeka 2022)",
+      "Buku Siswa & Guru Matematika Kelas V SD (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
       "Modul Berhitung & Pemecahan Masalah Matematika KKG SD Kabupaten Sidoarjo",
-      "Pedoman Geometri Datar dan Pengukuran Sekolah Dasar",
+      "Pedoman Geometri Datar & Soal Numerasi AKM Pusmendik (pusmendik.kemdikbud.go.id)",
     ],
     chapters: [
       {
@@ -950,9 +954,9 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek 'PAI dan Budi Pekerti Kelas V' (Bab 1–5) · Surah Al-Ma'un, 5 Asmaulhusna, Berdoa & Berbagi, Puasa Sunah, Fathu Makkah & Haji Wada'",
     officialReferences: [
-      "Buku Siswa & Guru PAI dan Budi Pekerti Kelas V SD (Kemendikbudristek Kurikulum Merdeka 2023)",
+      "Buku Siswa & Guru PAI dan Budi Pekerti Kelas V SD (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
       "Modul Ajar Pembelajaran PAI & Budi Pekerti KKG PAI SD Kabupaten Sidoarjo",
-      "Tafsir Al-Qur'an Tematik Kementerian Agama RI & Kitab Sirah Nabawiyah",
+      "Tafsir Al-Qur'an Kemenag RI (quran.kemenag.go.id) & Kitab Sirah Nabawiyah",
     ],
     chapters: [
       {
@@ -1089,9 +1093,9 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek 'PJOK Kelas V' · Gerak Lokomotor-Nonlokomotor-Manipulatif, Kesadaran Gerak, Permainan Invasi/Net & Renang Gaya Bebas",
     officialReferences: [
-      "Buku Siswa & Guru PJOK Kelas V SD (Kemendikbudristek Kurikulum Merdeka 2023)",
+      "Buku Siswa & Guru PJOK Kelas V SD (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
       "Modul Pembelajaran PJOK Sekolah Dasar KKG SD Kabupaten Sidoarjo",
-      "Pedoman Kebugaran Jasmani dan Permainan Modifikasi Inklusif Kemendikbud",
+      "Pedoman Kebugaran Jasmani & Permainan Modifikasi Inklusif Portal Rumah Pendidikan Kemendikdasmen",
     ],
     chapters: [
       {
@@ -1222,9 +1226,9 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
     moduleSubtitle:
       "Buku Paket Kemendikbudristek 'Seni Rupa Kelas V' & Modul KKG Sidoarjo · Unsur & Prinsip Seni Rupa, Ritme, Proporsi Rasio Emas, Komposisi & Sketsa",
     officialReferences: [
-      "Buku Siswa & Guru Seni Rupa Kelas V SD (Kemendikbudristek Kurikulum Merdeka 2022)",
+      "Buku Siswa & Guru Seni Rupa Kelas V SD (Kemendikbudristek / SIBI: buku.kemdikbud.go.id)",
       "Modul Pembelajaran Seni Rupa Sekolah Dasar KKG SD Kabupaten Sidoarjo",
-      "Kajian Prinsip Desain Seni Rupa dan Proporsi Estetika Visual Anak",
+      "Kajian Prinsip Desain Seni Rupa & Portal Rumah Pendidikan Kemendikdasmen",
     ],
     chapters: [
       {
@@ -1341,6 +1345,7 @@ export const STUDY_MODULES: SubjectStudyModule[] = [
       "Bidang adalah bangun datar 2D (panjang & lebar), sedangkan Bentuk adalah wujud benda 3D yang memiliki ruang atau volume.",
     ],
   },
+  ...EXTRA_STUDY_MODULES,
 ];
 
 export function getStudyModuleBySubjectId(id: string): SubjectStudyModule | undefined {

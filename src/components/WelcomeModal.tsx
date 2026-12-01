@@ -1,5 +1,6 @@
 import React from "react";
 import { Volume2, VolumeX, Trophy } from "lucide-react";
+import { SUBJECTS } from "../data/questionBank";
 
 interface WelcomeModalProps {
   onStartWithVoice: () => void;
@@ -75,8 +76,10 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-[#3F3A32] bg-[#F3EFE4] p-3.5 border-2 border-[#C9BFA9]">
             <div>
-              <span className="font-bold text-[#1E1B16] block">10 Mata Pelajaran</span>
-              <span className="text-xs text-[#5A5348]">300 soal resmi lengkap dengan bacaan</span>
+              <span className="font-bold text-[#1E1B16] block">{SUBJECTS.length} Mata Pelajaran</span>
+              <span className="text-xs text-[#5A5348]">
+                {SUBJECTS.reduce((sum, s) => sum + s.questions.length, 0)} soal resmi lengkap dengan bacaan
+              </span>
             </div>
             <div>
               <span className="font-bold text-[#1E1B16] block">Tanpa Login Siswa</span>

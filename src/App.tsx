@@ -821,7 +821,7 @@ export default function App() {
       <footer className="bg-[#FFFDF8] border-t-2 border-[#2E2720] mt-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#5A5348]">
           <span>Mau Pintar Bimbingan Belajar · Persiapan Ujian SAS Kelas 5 SD</span>
-          <span>10 Mata Pelajaran · Target Ketuntasan KKM 75</span>
+          <span>{SUBJECTS.length} Mata Pelajaran · Target Ketuntasan KKM 75</span>
         </div>
       </footer>
     </div>

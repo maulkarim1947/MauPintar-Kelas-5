@@ -1,3 +1,5 @@
+import { EXTRA_SUBJECTS } from "./extraSubjects";
+
 export type OptionKey = "A" | "B" | "C" | "D";
 
 export interface QuestionOption {
@@ -47,18 +49,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Prof. Dr. Soepomo"
+            "text": "Ir. Soekarno"
           },
           {
             "key": "C",
-            "text": "Ir. Soekarno"
+            "text": "Prof. Dr. Soepomo"
           },
           {
             "key": "D",
             "text": "Dr. Radjiman Wedyodiningrat"
           }
         ],
-        "correctKey": "C",
+        "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada sidang pertama BPUPKI, para tokoh bangsa berdiskusi untuk merumuskan dasar negara Indonesia merdeka. Pada tanggal 29 Mei 1945, Mohammad Yamin menyampaikan lima asas dasar negara. Kemudian pada 31 Mei 1945, Prof. Dr. Soepomo mengusulkan paham integralistik. Pada tanggal 1 Juni 1945, Ir. Soekarno berpidato mengusulkan lima dasar negara yang diberi nama Pancasila. Selanjutnya, Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945, hingga akhirnya Pancasila resmi ditetapkan sebagai dasar negara pada 18 Agustus 1945."
       },
@@ -68,22 +70,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Sumpah Pemuda"
-          },
-          {
-            "key": "B",
-            "text": "Piagam Jakarta"
-          },
-          {
-            "key": "C",
             "text": "Proklamasi Kemerdekaan"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Dekrit Presiden"
+          },
+          {
+            "key": "C",
+            "text": "Sumpah Pemuda"
+          },
+          {
+            "key": "D",
+            "text": "Piagam Jakarta"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada sidang pertama BPUPKI, para tokoh bangsa berdiskusi untuk merumuskan dasar negara Indonesia merdeka. Pada tanggal 29 Mei 1945, Mohammad Yamin menyampaikan lima asas dasar negara. Kemudian pada 31 Mei 1945, Prof. Dr. Soepomo mengusulkan paham integralistik. Pada tanggal 1 Juni 1945, Ir. Soekarno berpidato mengusulkan lima dasar negara yang diberi nama Pancasila. Selanjutnya, Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945, hingga akhirnya Pancasila resmi ditetapkan sebagai dasar negara pada 18 Agustus 1945."
       },
@@ -93,22 +95,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "29 April 1945"
+            "text": "18 Agustus 1945"
           },
           {
             "key": "B",
-            "text": "29 Mei 1945"
-          },
-          {
-            "key": "C",
             "text": "1 Juni 1945"
           },
           {
+            "key": "C",
+            "text": "29 April 1945"
+          },
+          {
             "key": "D",
-            "text": "18 Agustus 1945"
+            "text": "29 Mei 1945"
           }
         ],
-        "correctKey": "D",
+        "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada sidang pertama BPUPKI, para tokoh bangsa berdiskusi untuk merumuskan dasar negara Indonesia merdeka. Pada tanggal 29 Mei 1945, Mohammad Yamin menyampaikan lima asas dasar negara. Kemudian pada 31 Mei 1945, Prof. Dr. Soepomo mengusulkan paham integralistik. Pada tanggal 1 Juni 1945, Ir. Soekarno berpidato mengusulkan lima dasar negara yang diberi nama Pancasila. Selanjutnya, Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945, hingga akhirnya Pancasila resmi ditetapkan sebagai dasar negara pada 18 Agustus 1945."
       },
@@ -122,18 +124,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Prof. Dr. Soepomo"
+            "text": "H. Agus Salim"
           },
           {
             "key": "C",
-            "text": "H. Agus Salim"
+            "text": "Prof. Dr. Soepomo"
           },
           {
             "key": "D",
             "text": "Achmad Soebardjo"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada sidang pertama BPUPKI, para tokoh bangsa berdiskusi untuk merumuskan dasar negara Indonesia merdeka. Pada tanggal 29 Mei 1945, Mohammad Yamin menyampaikan lima asas dasar negara. Kemudian pada 31 Mei 1945, Prof. Dr. Soepomo mengusulkan paham integralistik. Pada tanggal 1 Juni 1945, Ir. Soekarno berpidato mengusulkan lima dasar negara yang diberi nama Pancasila. Selanjutnya, Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945, hingga akhirnya Pancasila resmi ditetapkan sebagai dasar negara pada 18 Agustus 1945."
       },
@@ -143,22 +145,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Ir. Soekarno"
-          },
-          {
-            "key": "B",
-            "text": "Dr. Radjiman Wedyodiningrat"
-          },
-          {
-            "key": "C",
             "text": "Drs. Mohammad Hatta"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Mohammad Yamin"
+          },
+          {
+            "key": "C",
+            "text": "Ir. Soekarno"
+          },
+          {
+            "key": "D",
+            "text": "Dr. Radjiman Wedyodiningrat"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 6,
@@ -166,7 +168,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Kebangkitan Nasional"
+            "text": "Pahlawan Nasional"
           },
           {
             "key": "B",
@@ -174,11 +176,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "Kesaktian Pancasila"
+            "text": "Kebangkitan Nasional"
           },
           {
             "key": "D",
-            "text": "Pahlawan Nasional"
+            "text": "Kesaktian Pancasila"
           }
         ],
         "correctKey": "B"
@@ -212,22 +214,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "K.H. Wahid Hasyim dan H. Agus Salim"
-          },
-          {
-            "key": "B",
-            "text": "Jenderal Soedirman dan Bung Tomo"
-          },
-          {
-            "key": "C",
             "text": "Ki Hajar Dewantara dan R.A. Kartini"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Pangeran Diponegoro dan Pattimura"
+          },
+          {
+            "key": "C",
+            "text": "K.H. Wahid Hasyim dan H. Agus Salim"
+          },
+          {
+            "key": "D",
+            "text": "Jenderal Soedirman dan Bung Tomo"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 9,
@@ -235,22 +237,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "pertama"
+            "text": "keempat"
           },
           {
             "key": "B",
-            "text": "kedua"
+            "text": "pertama"
           },
           {
             "key": "C",
-            "text": "ketiga"
+            "text": "kedua"
           },
           {
             "key": "D",
-            "text": "keempat"
+            "text": "ketiga"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 10,
@@ -262,18 +264,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Kemanusiaan yang Adil dan Beradab"
-          },
-          {
-            "key": "C",
             "text": "Persatuan Indonesia"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+          },
+          {
+            "key": "D",
+            "text": "Kemanusiaan yang Adil dan Beradab"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 11,
@@ -281,11 +283,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "melaksanakan ibadah sesuai keyakinan masing-masing"
+            "text": "melakukan pemilihan ketua kelas secara musyawarah"
           },
           {
             "key": "B",
-            "text": "melakukan pemilihan ketua kelas secara musyawarah"
+            "text": "berbagi bekal makanan kepada teman yang tidak membawa bekal"
           },
           {
             "key": "C",
@@ -293,7 +295,7 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "berbagi bekal makanan kepada teman yang tidak membawa bekal"
+            "text": "melaksanakan ibadah sesuai keyakinan masing-masing"
           }
         ],
         "correctKey": "C"
@@ -304,22 +306,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "bintang emas"
+            "text": "kepala banteng"
           },
           {
             "key": "B",
-            "text": "rantai emas"
-          },
-          {
-            "key": "C",
             "text": "pohon beringin"
           },
           {
+            "key": "C",
+            "text": "bintang emas"
+          },
+          {
             "key": "D",
-            "text": "kepala banteng"
+            "text": "rantai emas"
           }
         ],
-        "correctKey": "D"
+        "correctKey": "A"
       },
       {
         "number": 13,
@@ -350,22 +352,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mematuhi rambu-rambu lalu lintas di jalan raya"
-          },
-          {
-            "key": "B",
             "text": "ikut serta dalam kegiatan kerja bakti membersihkan selokan desa"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "menghormati orang tua dan membantu pekerjaan rumah"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "datang ke sekolah tepat waktu sebelum bel berbunyi"
+          },
+          {
+            "key": "D",
+            "text": "mematuhi rambu-rambu lalu lintas di jalan raya"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 15,
@@ -373,22 +375,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "sanksi"
-          },
-          {
-            "key": "B",
             "text": "norma"
           },
           {
+            "key": "B",
+            "text": "sejarah"
+          },
+          {
             "key": "C",
-            "text": "hak"
+            "text": "sanksi"
           },
           {
             "key": "D",
-            "text": "sejarah"
+            "text": "hak"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 16,
@@ -396,22 +398,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "agama"
-          },
-          {
-            "key": "B",
             "text": "kesusilaan"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "kesopanan"
+          },
+          {
+            "key": "C",
+            "text": "agama"
           },
           {
             "key": "D",
             "text": "hukum"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 17,
@@ -419,22 +421,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "hukuman penjara dan denda uang"
-          },
-          {
-            "key": "B",
             "text": "dikucilkan dan dicela oleh warga sekitar"
           },
           {
+            "key": "B",
+            "text": "mendapat surat tilang dari petugas kepolisian"
+          },
+          {
             "key": "C",
-            "text": "rasa menyesal, malu, dan bersalah di dalam hati"
+            "text": "hukuman penjara dan denda uang"
           },
           {
             "key": "D",
-            "text": "mendapat surat tilang dari petugas kepolisian"
+            "text": "rasa menyesal, malu, dan bersalah di dalam hati"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 18,
@@ -442,22 +444,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "hukum"
+            "text": "kesusilaan"
           },
           {
             "key": "B",
-            "text": "agama"
-          },
-          {
-            "key": "C",
             "text": "kesopanan"
           },
           {
+            "key": "C",
+            "text": "hukum"
+          },
+          {
             "key": "D",
-            "text": "kesusilaan"
+            "text": "agama"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 19,
@@ -473,14 +475,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "agama"
+            "text": "hukum"
           },
           {
             "key": "D",
-            "text": "hukum"
+            "text": "agama"
           }
         ],
-        "correctKey": "D"
+        "correctKey": "C"
       },
       {
         "number": 20,
@@ -492,15 +494,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "mencium tangan orang tua sebelum berangkat sekolah"
-          },
-          {
-            "key": "C",
             "text": "berdoa sebelum dan sesudah makan bersama keluarga"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "tidak menyontek saat mengerjakan ulangan harian"
+          },
+          {
+            "key": "D",
+            "text": "mencium tangan orang tua sebelum berangkat sekolah"
           }
         ],
         "correctKey": "A"
@@ -511,7 +513,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kewajiban"
+            "text": "sanksi"
           },
           {
             "key": "B",
@@ -519,11 +521,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "norma"
+            "text": "kewajiban"
           },
           {
             "key": "D",
-            "text": "sanksi"
+            "text": "norma"
           }
         ],
         "correctKey": "B"
@@ -557,22 +559,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mendapatkan kasih sayang dan perlindungan dari orang tua"
-          },
-          {
-            "key": "B",
             "text": "memperoleh makanan bergizi dan pakaian yang layak"
           },
           {
+            "key": "B",
+            "text": "mendapatkan waktu bermain dan istirahat yang cukup"
+          },
+          {
             "key": "C",
-            "text": "menghormati orang tua dan membantu merapikan rumah"
+            "text": "mendapatkan kasih sayang dan perlindungan dari orang tua"
           },
           {
             "key": "D",
-            "text": "mendapatkan waktu bermain dan istirahat yang cukup"
+            "text": "menghormati orang tua dan membantu merapikan rumah"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 24,
@@ -580,22 +582,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mendahulukan hak daripada kewajiban"
-          },
-          {
-            "key": "B",
             "text": "seimbang antara hak dan kewajiban"
           },
           {
+            "key": "B",
+            "text": "menjalankan kewajiban jika ada imbalan"
+          },
+          {
             "key": "C",
-            "text": "menuntut hak tanpa melakukan kewajiban"
+            "text": "mendahulukan hak daripada kewajiban"
           },
           {
             "key": "D",
-            "text": "menjalankan kewajiban jika ada imbalan"
+            "text": "menuntut hak tanpa melakukan kewajiban"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 25,
@@ -607,18 +609,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "debat"
+            "text": "musyawarah"
           },
           {
             "key": "C",
-            "text": "musyawarah"
+            "text": "debat"
           },
           {
             "key": "D",
             "text": "kampanye"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 26,
@@ -626,22 +628,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "keputusan hanya menguntungkan ketua kelompok"
-          },
-          {
-            "key": "B",
-            "text": "mencegah terjadinya konflik dan perpecahan antaranggota"
-          },
-          {
-            "key": "C",
             "text": "memaksakan kehendak pribadi kepada orang lain"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "mempercepat pertengkaran antarteman"
+          },
+          {
+            "key": "C",
+            "text": "keputusan hanya menguntungkan ketua kelompok"
+          },
+          {
+            "key": "D",
+            "text": "mencegah terjadinya konflik dan perpecahan antaranggota"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 27,
@@ -649,22 +651,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "meninggalkan ruang kelas dengan marah"
+            "text": "menyalahkan ketua kelas saat rapat berakhir"
           },
           {
             "key": "B",
-            "text": "menerima hasil keputusan dengan lapang dada dan melaksanakannya"
+            "text": "meninggalkan ruang kelas dengan wajah kesal"
           },
           {
             "key": "C",
-            "text": "mengajak teman lain untuk menolak keputusan tersebut"
+            "text": "menerima hasil keputusan dan melaksanakannya"
           },
           {
             "key": "D",
-            "text": "menyalahkan pemimpin musyawarah"
+            "text": "mengajak teman untuk menolak keputusan kelas"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 28,
@@ -672,11 +674,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "menentukan jadwal piket kebersihan kelas"
+            "text": "rapat RT/RW untuk merencanakan kerja bakti kampung"
           },
           {
             "key": "B",
-            "text": "rapat RT/RW untuk merencanakan kerja bakti kampung"
+            "text": "menentukan jadwal piket kebersihan kelas"
           },
           {
             "key": "C",
@@ -687,7 +689,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "pemilihan ketua kelas di ruang belajar"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 29,
@@ -695,15 +697,15 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "1"
-          },
-          {
-            "key": "B",
             "text": "2"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "3"
+          },
+          {
+            "key": "C",
+            "text": "1"
           },
           {
             "key": "D",
@@ -718,22 +720,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kesusilaan dan aturan sekolah"
+            "text": "perdagangan antarnegara"
           },
           {
             "key": "B",
-            "text": "lalu lintas di jalan raya"
+            "text": "kesusilaan dan aturan sekolah"
           },
           {
             "key": "C",
-            "text": "adat istiadat daerah lain"
+            "text": "lalu lintas di jalan raya"
           },
           {
             "key": "D",
-            "text": "perdagangan antarnegara"
+            "text": "adat istiadat daerah lain"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       }
     ]
   },
@@ -753,22 +755,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "One kilo"
-          },
-          {
-            "key": "B",
-            "text": "Two kilos"
-          },
-          {
-            "key": "C",
             "text": "Three kilos"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Four kilos"
+          },
+          {
+            "key": "C",
+            "text": "Two kilos"
+          },
+          {
+            "key": "D",
+            "text": "One kilo"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "C",
         "passageTitle": "Reading Text for Questions 1–4",
         "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
@@ -778,22 +780,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Ten thousand rupiah"
+            "text": "Twenty-five thousand rupiah"
           },
           {
             "key": "B",
-            "text": "Fifteen thousand rupiah"
+            "text": "Ten thousand rupiah"
           },
           {
             "key": "C",
-            "text": "Twenty thousand rupiah"
+            "text": "Fifteen thousand rupiah"
           },
           {
             "key": "D",
-            "text": "Twenty-five thousand rupiah"
+            "text": "Twenty thousand rupiah"
           }
         ],
-        "correctKey": "C",
+        "correctKey": "D",
         "passageTitle": "Reading Text for Questions 1–4",
         "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
@@ -807,18 +809,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "A gas stove"
+            "text": "A blender"
           },
           {
             "key": "C",
-            "text": "A blender"
+            "text": "A gas stove"
           },
           {
             "key": "D",
             "text": "A cutting board"
           }
         ],
-        "correctKey": "C",
+        "correctKey": "B",
         "passageTitle": "Reading Text for Questions 1–4",
         "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
@@ -828,7 +830,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Mangoes"
+            "text": "Sugar"
           },
           {
             "key": "B",
@@ -836,14 +838,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "Sugar"
+            "text": "Glasses"
           },
           {
             "key": "D",
-            "text": "Glasses"
+            "text": "Mangoes"
           }
         ],
-        "correctKey": "C",
+        "correctKey": "A",
         "passageTitle": "Reading Text for Questions 1–4",
         "passageText": "Today is Sunday. Mrs. Rina goes to the traditional market near her house. She wants to buy two kilos of mangoes and a bunch of bananas. One kilo of mangoes costs twenty thousand rupiah. After shopping at the market, she goes back to the kitchen to make mango juice using a blender. She puts the sliced mangoes, a glass of water, and two spoons of sugar into the blender."
       },
@@ -853,22 +855,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "pineapple"
+            "text": "jackfruit"
           },
           {
             "key": "B",
-            "text": "starfruit"
+            "text": "pineapple"
           },
           {
             "key": "C",
-            "text": "snake fruit"
+            "text": "starfruit"
           },
           {
             "key": "D",
-            "text": "jackfruit"
+            "text": "snake fruit"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 6,
@@ -880,18 +882,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "pomegranate"
+            "text": "snake fruit"
           },
           {
             "key": "C",
-            "text": "snake fruit"
+            "text": "pomegranate"
           },
           {
             "key": "D",
             "text": "avocado"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 7,
@@ -899,22 +901,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "much"
-          },
-          {
-            "key": "B",
-            "text": "many"
-          },
-          {
-            "key": "C",
             "text": "old"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "price"
+          },
+          {
+            "key": "C",
+            "text": "much"
+          },
+          {
+            "key": "D",
+            "text": "many"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 8,
@@ -922,11 +924,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "many"
+            "text": "tall"
           },
           {
             "key": "B",
-            "text": "long"
+            "text": "many"
           },
           {
             "key": "C",
@@ -934,7 +936,7 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "tall"
+            "text": "long"
           }
         ],
         "correctKey": "C"
@@ -945,22 +947,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Milk"
+            "text": "Carrot"
           },
           {
             "key": "B",
-            "text": "Flour"
+            "text": "Milk"
           },
           {
             "key": "C",
-            "text": "Carrot"
+            "text": "Flour"
           },
           {
             "key": "D",
             "text": "Oil"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       },
       {
         "number": 10,
@@ -968,22 +970,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "bunch"
-          },
-          {
-            "key": "B",
-            "text": "glass"
-          },
-          {
-            "key": "C",
             "text": "basket"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "slice"
+          },
+          {
+            "key": "C",
+            "text": "bunch"
+          },
+          {
+            "key": "D",
+            "text": "glass"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 11,
@@ -991,22 +993,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "frying pan"
+            "text": "spoon"
           },
           {
             "key": "B",
-            "text": "kettle"
+            "text": "frying pan"
           },
           {
             "key": "C",
-            "text": "grater"
+            "text": "kettle"
           },
           {
             "key": "D",
-            "text": "spoon"
+            "text": "grater"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 12,
@@ -1014,11 +1016,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "cup"
+            "text": "cutting board"
           },
           {
             "key": "B",
-            "text": "cutting board"
+            "text": "cup"
           },
           {
             "key": "C",
@@ -1029,7 +1031,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "bowl"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 13,
@@ -1037,22 +1039,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "I'm sorry, I can't"
-          },
-          {
-            "key": "B",
-            "text": "Sure"
-          },
-          {
-            "key": "C",
             "text": "No, thank you"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "You're welcome"
+          },
+          {
+            "key": "C",
+            "text": "Sure"
+          },
+          {
+            "key": "D",
+            "text": "I'm sorry, I can't"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 14,
@@ -1060,7 +1062,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mengupas"
+            "text": "mengaduk"
           },
           {
             "key": "B",
@@ -1072,10 +1074,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "mengaduk"
+            "text": "mengupas"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 15,
@@ -1087,18 +1089,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "memanggang"
+            "text": "merebus"
           },
           {
             "key": "C",
-            "text": "merebus"
+            "text": "memanggang"
           },
           {
             "key": "D",
             "text": "memarut"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 16,
@@ -1106,22 +1108,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Finally ... First"
-          },
-          {
-            "key": "B",
-            "text": "First ... Finally"
-          },
-          {
-            "key": "C",
             "text": "Next ... First"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Then ... Second"
+          },
+          {
+            "key": "C",
+            "text": "First ... Finally"
+          },
+          {
+            "key": "D",
+            "text": "Finally ... First"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 17,
@@ -1129,22 +1131,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Finally"
-          },
-          {
-            "key": "B",
             "text": "First"
           },
           {
+            "key": "B",
+            "text": "Last"
+          },
+          {
             "key": "C",
-            "text": "After that"
+            "text": "Finally"
           },
           {
             "key": "D",
-            "text": "Last"
+            "text": "After that"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 18,
@@ -1175,11 +1177,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "harbor"
+            "text": "railway station"
           },
           {
             "key": "B",
-            "text": "railway station"
+            "text": "airport"
           },
           {
             "key": "C",
@@ -1187,7 +1189,7 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "airport"
+            "text": "harbor"
           }
         ],
         "correctKey": "C"
@@ -1198,7 +1200,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "drugstore"
+            "text": "swimming pool"
           },
           {
             "key": "B",
@@ -1210,10 +1212,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "swimming pool"
+            "text": "drugstore"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 21,
@@ -1221,22 +1223,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "jalan lurus"
+            "text": "belok kiri"
           },
           {
             "key": "B",
-            "text": "belok kanan"
+            "text": "jalan lurus"
           },
           {
             "key": "C",
-            "text": "belok kiri"
+            "text": "belok kanan"
           },
           {
             "key": "D",
             "text": "putar balik"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       },
       {
         "number": 22,
@@ -1244,7 +1246,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "pertigaan"
+            "text": "gang sempit"
           },
           {
             "key": "B",
@@ -1252,11 +1254,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "gang sempit"
+            "text": "jalan buntu"
           },
           {
             "key": "D",
-            "text": "jalan buntu"
+            "text": "pertigaan"
           }
         ],
         "correctKey": "B"
@@ -1267,22 +1269,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "under"
+            "text": "behind"
           },
           {
             "key": "B",
-            "text": "inside"
+            "text": "under"
           },
           {
             "key": "C",
-            "text": "between"
+            "text": "inside"
           },
           {
             "key": "D",
-            "text": "behind"
+            "text": "between"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 24,
@@ -1290,22 +1292,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "across from"
-          },
-          {
-            "key": "B",
             "text": "under"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "in"
+          },
+          {
+            "key": "C",
+            "text": "across from"
           },
           {
             "key": "D",
             "text": "on"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 25,
@@ -1313,22 +1315,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "behind"
-          },
-          {
-            "key": "B",
             "text": "inside"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "in front of"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "across from"
+          },
+          {
+            "key": "D",
+            "text": "behind"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 26,
@@ -1336,22 +1338,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "beside"
+            "text": "next to"
           },
           {
             "key": "B",
-            "text": "between"
+            "text": "beside"
           },
           {
             "key": "C",
-            "text": "behind"
+            "text": "between"
           },
           {
             "key": "D",
-            "text": "next to"
+            "text": "behind"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 27,
@@ -1382,22 +1384,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "grater"
-          },
-          {
-            "key": "B",
-            "text": "spatula"
-          },
-          {
-            "key": "C",
             "text": "plate"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "grater"
+          },
+          {
+            "key": "C",
             "text": "tray"
+          },
+          {
+            "key": "D",
+            "text": "spatula"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 29,
@@ -1405,11 +1407,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Ada sepuluh buah mangga dalam sekilo."
+            "text": "Saya ingin membeli sepuluh kilo salak."
           },
           {
             "key": "B",
-            "text": "Ada sepuluh buah salak dalam sekilo."
+            "text": "Ada sepuluh buah mangga dalam sekilo."
           },
           {
             "key": "C",
@@ -1417,10 +1419,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "Saya ingin membeli sepuluh kilo salak."
+            "text": "Ada sepuluh buah salak dalam sekilo."
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 30,
@@ -1428,22 +1430,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "bus station"
+            "text": "railway station"
           },
           {
             "key": "B",
-            "text": "airport"
+            "text": "bus station"
           },
           {
             "key": "C",
-            "text": "railway station"
+            "text": "airport"
           },
           {
             "key": "D",
             "text": "harbor"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       }
     ]
   },
@@ -1463,22 +1465,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "pawarta"
-          },
-          {
-            "key": "B",
             "text": "dheskripsi"
           },
           {
+            "key": "B",
+            "text": "geguritan"
+          },
+          {
             "key": "C",
-            "text": "pacelathon"
+            "text": "pawarta"
           },
           {
             "key": "D",
-            "text": "geguritan"
+            "text": "pacelathon"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "A",
         "passageTitle": "Wacan kanggo Soal Nomer 1–4",
         "passageText": "Ing Kabupaten Sidoarjo ana papan wisata sejarah kang misuwur yaiku Candi Pari. Candi iki mapan ing Desa Candi Pari, Kecamatan Porong. Wangunane digawe saka bata abang kanthi arsitektur kang endah lan asri. Ing sakiwa tengene candi ana tanduran ijo royo-royo sing gawe swasana dadi ayem lan nengsemake para wisatawan sing padha plesiran."
       },
@@ -1492,18 +1494,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Candi Pari"
+            "text": "Pantai Kepetingan"
           },
           {
             "key": "C",
-            "text": "Pantai Kepetingan"
+            "text": "Candi Pari"
           },
           {
             "key": "D",
             "text": "Museum Mpu Tantular"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "C",
         "passageTitle": "Wacan kanggo Soal Nomer 1–4",
         "passageText": "Ing Kabupaten Sidoarjo ana papan wisata sejarah kang misuwur yaiku Candi Pari. Candi iki mapan ing Desa Candi Pari, Kecamatan Porong. Wangunane digawe saka bata abang kanthi arsitektur kang endah lan asri. Ing sakiwa tengene candi ana tanduran ijo royo-royo sing gawe swasana dadi ayem lan nengsemake para wisatawan sing padha plesiran."
       },
@@ -1513,22 +1515,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "wisata utawa piknik"
-          },
-          {
-            "key": "B",
-            "text": "nyambut gawe"
-          },
-          {
-            "key": "C",
             "text": "sinau ing sekolah"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "wisata utawa piknik"
+          },
+          {
+            "key": "C",
             "text": "tuku panganan"
+          },
+          {
+            "key": "D",
+            "text": "nyambut gawe"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "B",
         "passageTitle": "Wacan kanggo Soal Nomer 1–4",
         "passageText": "Ing Kabupaten Sidoarjo ana papan wisata sejarah kang misuwur yaiku Candi Pari. Candi iki mapan ing Desa Candi Pari, Kecamatan Porong. Wangunane digawe saka bata abang kanthi arsitektur kang endah lan asri. Ing sakiwa tengene candi ana tanduran ijo royo-royo sing gawe swasana dadi ayem lan nengsemake para wisatawan sing padha plesiran."
       },
@@ -1538,11 +1540,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "medeni banget"
+            "text": "ora kepenak"
           },
           {
             "key": "B",
-            "text": "narik kawigaten"
+            "text": "medeni banget"
           },
           {
             "key": "C",
@@ -1550,10 +1552,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "ora kepenak"
+            "text": "narik kawigaten"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "D",
         "passageTitle": "Wacan kanggo Soal Nomer 1–4",
         "passageText": "Ing Kabupaten Sidoarjo ana papan wisata sejarah kang misuwur yaiku Candi Pari. Candi iki mapan ing Desa Candi Pari, Kecamatan Porong. Wangunane digawe saka bata abang kanthi arsitektur kang endah lan asri. Ing sakiwa tengene candi ana tanduran ijo royo-royo sing gawe swasana dadi ayem lan nengsemake para wisatawan sing padha plesiran."
       },
@@ -1563,22 +1565,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "narasi"
-          },
-          {
-            "key": "B",
             "text": "dheskripsi"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "pawarta"
+          },
+          {
+            "key": "C",
+            "text": "narasi"
           },
           {
             "key": "D",
             "text": "iklan"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 6,
@@ -1586,22 +1588,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "orientasi"
-          },
-          {
-            "key": "B",
             "text": "komplikasi"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "resolusi"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "koda"
+          },
+          {
+            "key": "D",
+            "text": "orientasi"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 7,
@@ -1609,7 +1611,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "koda"
+            "text": "irah-irahan"
           },
           {
             "key": "B",
@@ -1621,10 +1623,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "irah-irahan"
+            "text": "koda"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 8,
@@ -1636,18 +1638,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "pawarta"
+            "text": "dheskripsi"
           },
           {
             "key": "C",
-            "text": "dheskripsi"
+            "text": "pawarta"
           },
           {
             "key": "D",
             "text": "eksposisi"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 9,
@@ -1659,15 +1661,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Bapak kesah teng Pulo Lusi."
-          },
-          {
-            "key": "C",
             "text": "Bapak budhal menyang Pulo Lusi."
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Bapak lunga dhateng Pulo Lusi."
+          },
+          {
+            "key": "D",
+            "text": "Bapak kesah teng Pulo Lusi."
           }
         ],
         "correctKey": "A"
@@ -1678,22 +1680,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Candi Sumur"
+            "text": "Alun-alun Malang"
           },
           {
             "key": "B",
-            "text": "Pulo Lusi"
+            "text": "Candi Sumur"
           },
           {
             "key": "C",
-            "text": "Kampung Batik Jetis"
+            "text": "Pulo Lusi"
           },
           {
             "key": "D",
-            "text": "Alun-alun Malang"
+            "text": "Kampung Batik Jetis"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 11,
@@ -1705,18 +1707,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "pawarta"
-          },
-          {
-            "key": "C",
             "text": "geguritan"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "paribasan"
+          },
+          {
+            "key": "D",
+            "text": "pawarta"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 12,
@@ -1724,22 +1726,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kedadeyane nyata lan ana buktine, dudu kabar apus-apus (hoaks)"
+            "text": "kedadeyan lawas kang wis kelakon puluhan taun"
           },
           {
             "key": "B",
-            "text": "crita rekaan saka khayalan pangarange"
+            "text": "kedadeyan nyata lan ana buktine, dudu apus-apus"
           },
           {
             "key": "C",
-            "text": "beritane wis kedadeyan puluhan taun kepungkur"
+            "text": "kabar kang mihak marang salah siji golongan wae"
           },
           {
             "key": "D",
-            "text": "mihak marang salah siji golongan"
+            "text": "crita khayalan kang mung digawe-gawe pangarange"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 13,
@@ -1747,22 +1749,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Panjebar Semangat lan Jaya Baya"
+            "text": "Media Indonesia lan Koran Republika"
           },
           {
             "key": "B",
-            "text": "Bobo lan Mentari"
+            "text": "Kompas Muda lan Majalah Bobo"
           },
           {
             "key": "C",
-            "text": "Kompas lan Tempo"
+            "text": "Panjebar Semangat lan Jaya Baya"
           },
           {
             "key": "D",
-            "text": "Kartini lan Gadis"
+            "text": "Tempo Mingguan lan Majalah Kartini"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 14,
@@ -1770,22 +1772,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "What (Apa)"
+            "text": "Why (Geneya/Yagene)"
           },
           {
             "key": "B",
-            "text": "Who (Sapa)"
+            "text": "What (Apa)"
           },
           {
             "key": "C",
-            "text": "Where (Ing ngendi)"
+            "text": "Who (Sapa)"
           },
           {
             "key": "D",
-            "text": "Why (Geneya/Yagene)"
+            "text": "Where (Ing ngendi)"
           }
         ],
-        "correctKey": "D"
+        "correctKey": "A"
       },
       {
         "number": 15,
@@ -1793,22 +1795,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "When (Kapan)"
-          },
-          {
-            "key": "B",
-            "text": "Where (Ing ngendi)"
-          },
-          {
-            "key": "C",
             "text": "How (Kepriye)"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "When (Kapan)"
+          },
+          {
+            "key": "C",
             "text": "Who (Sapa)"
+          },
+          {
+            "key": "D",
+            "text": "Where (Ing ngendi)"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 16,
@@ -1816,22 +1818,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "irah-irahan (judul)"
+            "text": "panutup pawarta"
           },
           {
             "key": "B",
-            "text": "teras pawarta (lead)"
+            "text": "irah-irahan (judul)"
           },
           {
             "key": "C",
-            "text": "surasane pawarta"
+            "text": "teras pawarta (lead)"
           },
           {
             "key": "D",
-            "text": "panutup pawarta"
+            "text": "surasane pawarta"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 17,
@@ -1839,22 +1841,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "dadakan"
-          },
-          {
-            "key": "B",
             "text": "padinan"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "crita (feature)"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "iklan"
+          },
+          {
+            "key": "D",
+            "text": "dadakan"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 18,
@@ -1862,22 +1864,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "dicritakake kanthi tulisan ing buku modern"
-          },
-          {
-            "key": "B",
             "text": "ora dingerteni sapa jeneng pangarange"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "diduweni dening salah siji wong sugih"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "nyritakake babagan teknologi canggih"
+          },
+          {
+            "key": "D",
+            "text": "dicritakake kanthi tulisan ing buku modern"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 19,
@@ -1885,22 +1887,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "lisan saka cangkem menyang cangkem"
+            "text": "spanduk ing pinggir dalan"
           },
           {
             "key": "B",
-            "text": "siaran langsung ing televisi"
+            "text": "lisan saka cangkem menyang cangkem"
           },
           {
             "key": "C",
-            "text": "layang elektronik ing internet"
+            "text": "siaran langsung ing televisi"
           },
           {
             "key": "D",
-            "text": "spanduk ing pinggir dalan"
+            "text": "layang elektronik ing internet"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 20,
@@ -1912,18 +1914,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "legendha"
-          },
-          {
-            "key": "C",
             "text": "mite"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "sage"
+          },
+          {
+            "key": "D",
+            "text": "legendha"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 21,
@@ -1931,22 +1933,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "legendha"
-          },
-          {
-            "key": "B",
-            "text": "fabel"
-          },
-          {
-            "key": "C",
             "text": "mite"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "sage"
+          },
+          {
+            "key": "C",
+            "text": "legendha"
+          },
+          {
+            "key": "D",
+            "text": "fabel"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 22,
@@ -1954,22 +1956,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "sage"
-          },
-          {
-            "key": "B",
-            "text": "mite"
-          },
-          {
-            "key": "C",
             "text": "fabel"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "legendha"
+          },
+          {
+            "key": "C",
+            "text": "sage"
+          },
+          {
+            "key": "D",
+            "text": "mite"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       },
       {
         "number": 23,
@@ -1981,18 +1983,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Kancil lan Baya"
-          },
-          {
-            "key": "C",
             "text": "Jaka Tarub"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Damarwulan"
+          },
+          {
+            "key": "D",
+            "text": "Kancil lan Baya"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 24,
@@ -2000,22 +2002,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "sage"
-          },
-          {
-            "key": "B",
-            "text": "fabel"
-          },
-          {
-            "key": "C",
             "text": "mite"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "sage"
+          },
+          {
+            "key": "C",
             "text": "legendha"
+          },
+          {
+            "key": "D",
+            "text": "fabel"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 25,
@@ -2023,22 +2025,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mite"
+            "text": "pawarta"
           },
           {
             "key": "B",
-            "text": "fabel"
+            "text": "mite"
           },
           {
             "key": "C",
-            "text": "sage"
+            "text": "fabel"
           },
           {
             "key": "D",
-            "text": "pawarta"
+            "text": "sage"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 26,
@@ -2050,18 +2052,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "protagonis"
-          },
-          {
-            "key": "C",
             "text": "tritagonis"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "figuran"
+          },
+          {
+            "key": "D",
+            "text": "protagonis"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 27,
@@ -2069,7 +2071,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "latar"
+            "text": "amanat"
           },
           {
             "key": "B",
@@ -2077,14 +2079,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "amanat"
+            "text": "tema"
           },
           {
             "key": "D",
-            "text": "tema"
+            "text": "latar"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       },
       {
         "number": 28,
@@ -2092,22 +2094,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "maca crita kanthi titi saka wiwitan nganti pungkasan"
+            "text": "nambahake pacelathon anyar ing tengah-tengahing crita"
           },
           {
             "key": "B",
-            "text": "ngowahi jeneng paraga utama sakarepe dhewe"
+            "text": "ngowahi jeneng paraga utama miturut kekarepane dhewe"
           },
           {
             "key": "C",
-            "text": "molak-malik urutan alur crita"
+            "text": "maca crita kanthi titi saka wiwitan nganti pungkasan"
           },
           {
             "key": "D",
-            "text": "nambahake crita anyar ing tengah wacan"
+            "text": "molak-malik urutan kedadeyan crita supaya luwih cekak"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 29,
@@ -2115,22 +2117,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "runtut kaya crita asline"
-          },
-          {
-            "key": "B",
             "text": "diwiwiti saka pungkasan dhisik"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "diilangi bagean masalah utamane"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "ditulis nganggo basa asing"
+          },
+          {
+            "key": "D",
+            "text": "runtut kaya crita asline"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 30,
@@ -2138,22 +2140,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "apik banget"
-          },
-          {
-            "key": "B",
-            "text": "reged"
-          },
-          {
-            "key": "C",
             "text": "peteng"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "apik banget"
+          },
+          {
+            "key": "C",
             "text": "amba"
+          },
+          {
+            "key": "D",
+            "text": "reged"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       }
     ]
   },
@@ -2177,18 +2179,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "si kutu buku"
-          },
-          {
-            "key": "C",
             "text": "kesulitan belajar"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "buku catatan"
+          },
+          {
+            "key": "D",
+            "text": "si kutu buku"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Nadia adalah siswa kelas lima yang sangat gemar membaca buku. Teman-temannya sering menjulukinya si kutu buku. Meskipun pendiam, Nadia sangat ramah dan penyabar saat membantu teman yang kesulitan belajar. Setiap sore, pena kesayangannya menari-nari di atas buku catatan untuk merangkum pelajaran sekolah."
       },
@@ -2198,22 +2200,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "hiperbola"
-          },
-          {
-            "key": "B",
-            "text": "personifikasi"
-          },
-          {
-            "key": "C",
             "text": "metafora"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "repetisi"
+          },
+          {
+            "key": "C",
+            "text": "personifikasi"
+          },
+          {
+            "key": "D",
+            "text": "hiperbola"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Nadia adalah siswa kelas lima yang sangat gemar membaca buku. Teman-temannya sering menjulukinya si kutu buku. Meskipun pendiam, Nadia sangat ramah dan penyabar saat membantu teman yang kesulitan belajar. Setiap sore, pena kesayangannya menari-nari di atas buku catatan untuk merangkum pelajaran sekolah."
       },
@@ -2223,22 +2225,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "pelajaran"
-          },
-          {
-            "key": "B",
             "text": "penyabar"
           },
           {
+            "key": "B",
+            "text": "membantu"
+          },
+          {
             "key": "C",
-            "text": "membaca"
+            "text": "pelajaran"
           },
           {
             "key": "D",
-            "text": "membantu"
+            "text": "membaca"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Nadia adalah siswa kelas lima yang sangat gemar membaca buku. Teman-temannya sering menjulukinya si kutu buku. Meskipun pendiam, Nadia sangat ramah dan penyabar saat membantu teman yang kesulitan belajar. Setiap sore, pena kesayangannya menari-nari di atas buku catatan untuk merangkum pelajaran sekolah."
       },
@@ -2256,14 +2258,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "supel"
+            "text": "pendiam"
           },
           {
             "key": "D",
-            "text": "pendiam"
+            "text": "supel"
           }
         ],
-        "correctKey": "C",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Nadia adalah siswa kelas lima yang sangat gemar membaca buku. Teman-temannya sering menjulukinya si kutu buku. Meskipun pendiam, Nadia sangat ramah dan penyabar saat membantu teman yang kesulitan belajar. Setiap sore, pena kesayangannya menari-nari di atas buku catatan untuk merangkum pelajaran sekolah."
       },
@@ -2273,7 +2275,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "alur"
+            "text": "latar"
           },
           {
             "key": "B",
@@ -2281,11 +2283,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "latar"
+            "text": "sudut pandang"
           },
           {
             "key": "D",
-            "text": "sudut pandang"
+            "text": "alur"
           }
         ],
         "correctKey": "B"
@@ -2296,22 +2298,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "protagonis"
-          },
-          {
-            "key": "B",
             "text": "antagonis"
           },
           {
+            "key": "B",
+            "text": "pembantu"
+          },
+          {
             "key": "C",
-            "text": "tritagonis"
+            "text": "protagonis"
           },
           {
             "key": "D",
-            "text": "pembantu"
+            "text": "tritagonis"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 7,
@@ -2319,22 +2321,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "orang pertama"
-          },
-          {
-            "key": "B",
             "text": "orang kedua"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "orang ketiga"
+          },
+          {
+            "key": "C",
+            "text": "orang pertama"
           },
           {
             "key": "D",
             "text": "campuran"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 8,
@@ -2342,22 +2344,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mengharga"
-          },
-          {
-            "key": "B",
-            "text": "harga"
-          },
-          {
-            "key": "C",
             "text": "hargai"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "dihargai"
+          },
+          {
+            "key": "C",
+            "text": "mengharga"
+          },
+          {
+            "key": "D",
+            "text": "harga"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 9,
@@ -2365,7 +2367,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "pantun"
+            "text": "syair"
           },
           {
             "key": "B",
@@ -2373,11 +2375,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "gurindam"
+            "text": "pantun"
           },
           {
             "key": "D",
-            "text": "syair"
+            "text": "gurindam"
           }
         ],
         "correctKey": "B"
@@ -2415,15 +2417,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Ayah membaca koran dan ibu memasak di dapur."
-          },
-          {
-            "key": "C",
             "text": "Kamu ingin minum teh atau jus jeruk?"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Adik menyapu lantai serta kakak mengepel teras."
+          },
+          {
+            "key": "D",
+            "text": "Ayah membaca koran dan ibu memasak di dapur."
           }
         ],
         "correctKey": "A"
@@ -2434,7 +2436,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "identifikasi"
+            "text": "orientasi"
           },
           {
             "key": "B",
@@ -2442,11 +2444,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "simpulan"
+            "text": "identifikasi"
           },
           {
             "key": "D",
-            "text": "orientasi"
+            "text": "simpulan"
           }
         ],
         "correctKey": "B"
@@ -2457,22 +2459,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "harganya mahal dan dijual di toko buku besar"
+            "text": "harganya mahal dan hanya dijual di toko buku besar"
           },
           {
             "key": "B",
-            "text": "melalui membaca kita dapat mengetahui berbagai ilmu dan isi dunia"
+            "text": "bentuknya persegi panjang mirip daun jendela rumah"
           },
           {
             "key": "C",
-            "text": "bentuknya persegi panjang seperti jendela rumah"
+            "text": "membaca buku membuka wawasan ilmu dan isi dunia"
           },
           {
             "key": "D",
-            "text": "hanya boleh dibaca di dekat jendela kamar"
+            "text": "hanya nyaman dibaca di dekat jendela ruang belajar"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 14,
@@ -2480,22 +2482,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Cut Nyak Dien"
-          },
-          {
-            "key": "B",
-            "text": "R.A. Kartini"
-          },
-          {
-            "key": "C",
             "text": "Dewi Sartika"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Fatmawati"
+          },
+          {
+            "key": "C",
+            "text": "Cut Nyak Dien"
+          },
+          {
+            "key": "D",
+            "text": "R.A. Kartini"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 15,
@@ -2503,22 +2505,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ilustrator"
-          },
-          {
-            "key": "B",
             "text": "editor (penyunting)"
           },
           {
+            "key": "B",
+            "text": "kasir toko"
+          },
+          {
             "key": "C",
-            "text": "distributor"
+            "text": "ilustrator"
           },
           {
             "key": "D",
-            "text": "kasir toko"
+            "text": "distributor"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 16,
@@ -2549,22 +2551,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "daftar pustaka"
-          },
-          {
-            "key": "B",
-            "text": "sinopsis"
-          },
-          {
-            "key": "C",
             "text": "kata pengantar"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "glosarium"
+          },
+          {
+            "key": "C",
+            "text": "daftar pustaka"
+          },
+          {
+            "key": "D",
+            "text": "sinopsis"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 18,
@@ -2572,22 +2574,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Angin malam berbisik lembut menyapa dedaunan."
+            "text": "Matahari bersinar cerah pada pagi hari."
           },
           {
             "key": "B",
-            "text": "Suara teriakannya menggelegar membelah angkasa."
+            "text": "Angin malam berbisik lembut menyapa dedaunan."
           },
           {
             "key": "C",
-            "text": "Ibu membeli buah tangan dari Kota Malang."
+            "text": "Suara teriakannya menggelegar membelah angkasa."
           },
           {
             "key": "D",
-            "text": "Matahari bersinar cerah pada pagi hari."
+            "text": "Ibu membeli buah tangan dari Kota Malang."
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 19,
@@ -2595,11 +2597,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "fiksi"
+            "text": "nonfiksi"
           },
           {
             "key": "B",
-            "text": "nonfiksi"
+            "text": "fiksi"
           },
           {
             "key": "C",
@@ -2610,7 +2612,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "fabel"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 20,
@@ -2618,22 +2620,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Ibu berkata, \"Rajinlah membaca buku setiap hari!\""
-          },
-          {
-            "key": "B",
-            "text": "Ibu berkata \"Rajinlah membaca buku setiap hari\"!"
-          },
-          {
-            "key": "C",
             "text": "\"Ibu berkata, rajinlah membaca buku setiap hari!\""
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Ibu berkata, Rajinlah membaca buku setiap hari!"
+          },
+          {
+            "key": "C",
+            "text": "Ibu berkata \"Rajinlah membaca buku setiap hari\"!"
+          },
+          {
+            "key": "D",
+            "text": "Ibu berkata, \"Rajinlah membaca buku setiap hari!\""
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 21,
@@ -2641,7 +2643,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Ayah berpesan bahwa jangan lupa merapikan buku setelah belajar."
+            "text": "Ayah bertanya kapan aku merapikan buku setelah belajar."
           },
           {
             "key": "B",
@@ -2649,11 +2651,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "Ayah berpesan, \"Aku tidak lupa merapikan buku setelah belajar.\""
+            "text": "Ayah berpesan bahwa jangan lupa merapikan buku setelah belajar."
           },
           {
             "key": "D",
-            "text": "Ayah bertanya kapan aku merapikan buku setelah belajar."
+            "text": "Ayah berpesan, \"Aku tidak lupa merapikan buku setelah belajar.\""
           }
         ],
         "correctKey": "B"
@@ -2687,22 +2689,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Di mana"
-          },
-          {
-            "key": "B",
             "text": "Kapan"
           },
           {
+            "key": "B",
+            "text": "Siapa"
+          },
+          {
             "key": "C",
-            "text": "Mengapa"
+            "text": "Di mana"
           },
           {
             "key": "D",
-            "text": "Siapa"
+            "text": "Mengapa"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 24,
@@ -2710,22 +2712,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mensapu"
-          },
-          {
-            "key": "B",
             "text": "menyapu"
           },
           {
+            "key": "B",
+            "text": "mengsapu"
+          },
+          {
             "key": "C",
-            "text": "mesapu"
+            "text": "mensapu"
           },
           {
             "key": "D",
-            "text": "mengsapu"
+            "text": "mesapu"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 25,
@@ -2737,18 +2739,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "menulis"
+            "text": "metulis"
           },
           {
             "key": "C",
-            "text": "metulis"
+            "text": "menulis"
           },
           {
             "key": "D",
             "text": "mengtulis"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 26,
@@ -2756,22 +2758,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mecat"
-          },
-          {
-            "key": "B",
             "text": "mencat"
           },
           {
+            "key": "B",
+            "text": "mengcat"
+          },
+          {
             "key": "C",
-            "text": "mengecat"
+            "text": "mecat"
           },
           {
             "key": "D",
-            "text": "mengcat"
+            "text": "mengecat"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 27,
@@ -2779,22 +2781,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "berita"
+            "text": "kalimat larangan keras"
           },
           {
             "key": "B",
-            "text": "tanya"
+            "text": "kalimat perintah atau petunjuk"
           },
           {
             "key": "C",
-            "text": "perintah atau petunjuk"
+            "text": "kalimat berita biasa"
           },
           {
             "key": "D",
-            "text": "larangan"
+            "text": "kalimat tanya langsung"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 28,
@@ -2825,22 +2827,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Tujuan – Alat dan Bahan – Langkah-langkah"
-          },
-          {
-            "key": "B",
-            "text": "Orientasi – Komplikasi – Resolusi"
-          },
-          {
-            "key": "C",
             "text": "Salam Pembuka – Isi Surat – Salam Penutup"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Judul – Bait – Rima"
+          },
+          {
+            "key": "C",
+            "text": "Tujuan – Alat dan Bahan – Langkah-langkah"
+          },
+          {
+            "key": "D",
+            "text": "Orientasi – Komplikasi – Resolusi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 30,
@@ -2848,7 +2850,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "tempat dan tanggal surat"
+            "text": "tanda tangan pengirim"
           },
           {
             "key": "B",
@@ -2856,11 +2858,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "alamat tujuan"
+            "text": "tempat dan tanggal surat"
           },
           {
             "key": "D",
-            "text": "tanda tangan pengirim"
+            "text": "alamat tujuan"
           }
         ],
         "correctKey": "B"
@@ -2883,22 +2885,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Kota Madinah"
-          },
-          {
-            "key": "B",
-            "text": "Kota Mekah"
-          },
-          {
-            "key": "C",
             "text": "Kota Thaif"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Baitul Maqdis"
+          },
+          {
+            "key": "C",
+            "text": "Kota Madinah"
+          },
+          {
+            "key": "D",
+            "text": "Kota Mekah"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun berkaitan dengan kemenangan umat Islam saat menaklukkan Kota Mekah (Fathu Makkah) serta menjadi isyarat mendekatnya wafat Rasulullah saw. pada peristiwa Haji Wada'."
       },
@@ -2908,22 +2910,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Al-Masad"
+            "text": "Al-Ikhlas"
           },
           {
             "key": "B",
-            "text": "Al-Fath"
+            "text": "Al-Masad"
           },
           {
             "key": "C",
-            "text": "Al-Kautsar"
+            "text": "Al-Fath"
           },
           {
             "key": "D",
-            "text": "Al-Ikhlas"
+            "text": "Al-Kautsar"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun berkaitan dengan kemenangan umat Islam saat menaklukkan Kota Mekah (Fathu Makkah) serta menjadi isyarat mendekatnya wafat Rasulullah saw. pada peristiwa Haji Wada'."
       },
@@ -2958,22 +2960,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Perang Badar"
-          },
-          {
-            "key": "B",
-            "text": "Fathu Makkah"
-          },
-          {
-            "key": "C",
             "text": "Hijrah ke Habasyah"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Perjanjian Aqabah"
+          },
+          {
+            "key": "C",
+            "text": "Fathu Makkah"
+          },
+          {
+            "key": "D",
+            "text": "Perang Badar"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Surah Al-Lahab merupakan surah ke-111 dalam Al-Qur'an yang terdiri atas 5 ayat dan termasuk golongan surah Makkiyah. Surah ini turun berkenaan dengan peristiwa di Bukit Shafa ketika paman Nabi Muhammad saw., yaitu Abu Lahab, menghina dan mencela dakwah Rasulullah saw. Sementara itu, Surah An-Nasr terdiri atas 3 ayat dan termasuk golongan surah Madaniyah yang turun berkaitan dengan kemenangan umat Islam saat menaklukkan Kota Mekah (Fathu Makkah) serta menjadi isyarat mendekatnya wafat Rasulullah saw. pada peristiwa Haji Wada'."
       },
@@ -2983,11 +2985,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Izhar Syafawi"
+            "text": "Iqlab"
           },
           {
             "key": "B",
-            "text": "Ikhfa' Syafawi"
+            "text": "Izhar Syafawi"
           },
           {
             "key": "C",
@@ -2995,10 +2997,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "Iqlab"
+            "text": "Ikhfa' Syafawi"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 6,
@@ -3010,15 +3012,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "samar-samar di bibir disertai dengung 2 harakat"
+            "text": "samar di bibir disertai dengung dua harakat"
           },
           {
             "key": "C",
-            "text": "memantul dengan kuat"
+            "text": "memantul kuat di makhraj huruf bibir atas"
           },
           {
             "key": "D",
-            "text": "dipanjangkan hingga 6 harakat"
+            "text": "dipanjangkan suara bacaannya enam harakat"
           }
         ],
         "correctKey": "B"
@@ -3029,22 +3031,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ب"
-          },
-          {
-            "key": "B",
-            "text": "م"
-          },
-          {
-            "key": "C",
             "text": "و"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "ف"
+          },
+          {
+            "key": "C",
+            "text": "م"
+          },
+          {
+            "key": "D",
+            "text": "ب"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 8,
@@ -3052,22 +3054,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Izhar Halqi"
-          },
-          {
-            "key": "B",
             "text": "Izhar Syafawi"
           },
           {
+            "key": "B",
+            "text": "Idgham Bighunnah"
+          },
+          {
             "key": "C",
-            "text": "Ikhfa' Haqiqi"
+            "text": "Izhar Halqi"
           },
           {
             "key": "D",
-            "text": "Idgham Bighunnah"
+            "text": "Ikhfa' Haqiqi"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 9,
@@ -3098,22 +3100,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "آ / أ (Hamzah)"
-          },
-          {
-            "key": "B",
-            "text": "ب (Ba)"
-          },
-          {
-            "key": "C",
             "text": "ي (Ya)"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "ل (Lam)"
+          },
+          {
+            "key": "C",
+            "text": "آ / أ (Hamzah)"
+          },
+          {
+            "key": "D",
+            "text": "ب (Ba)"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 11,
@@ -3121,7 +3123,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Yanmu (ي ن م و)"
+            "text": "Abghi (ا ب غ)"
           },
           {
             "key": "B",
@@ -3133,10 +3135,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "Abghi (ا ب غ)"
+            "text": "Yanmu (ي ن م و)"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 12,
@@ -3144,11 +3146,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Idgham Bighunnah"
+            "text": "Idgham Bilaghunnah"
           },
           {
             "key": "B",
-            "text": "Idgham Bilaghunnah"
+            "text": "Idgham Bighunnah"
           },
           {
             "key": "C",
@@ -3159,7 +3161,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "Izhar Halqi"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 13,
@@ -3167,22 +3169,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ب (Ba)"
-          },
-          {
-            "key": "B",
-            "text": "ت (Ta)"
-          },
-          {
-            "key": "C",
             "text": "م (Mim)"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "ب (Ba)"
+          },
+          {
+            "key": "C",
             "text": "ن (Nun)"
+          },
+          {
+            "key": "D",
+            "text": "ت (Ta)"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 14,
@@ -3190,7 +3192,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mim (م) disertai dengung"
+            "text": "hamzah (أ) jelas"
           },
           {
             "key": "B",
@@ -3202,10 +3204,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "hamzah (أ) jelas"
+            "text": "mim (م) disertai dengung"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 15,
@@ -3213,22 +3215,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ت (Ta)"
-          },
-          {
-            "key": "B",
             "text": "ع ('Ain)"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "ل (Lam)"
+          },
+          {
+            "key": "C",
+            "text": "ت (Ta)"
           },
           {
             "key": "D",
             "text": "ب (Ba)"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 16,
@@ -3236,22 +3238,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Kasrah"
-          },
-          {
-            "key": "B",
             "text": "Fathah atau Dhammah"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "Sukun setelah kasrah"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Tanwin kasrah"
+          },
+          {
+            "key": "D",
+            "text": "Kasrah"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 17,
@@ -3259,22 +3261,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Fathah"
+            "text": "Tasydid"
           },
           {
             "key": "B",
-            "text": "Dhammah"
+            "text": "Fathah"
           },
           {
             "key": "C",
-            "text": "Kasrah"
+            "text": "Dhammah"
           },
           {
             "key": "D",
-            "text": "Tasydid"
+            "text": "Kasrah"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 18,
@@ -3282,11 +3284,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "رَبَّنَا"
+            "text": "رِزْقًا"
           },
           {
             "key": "B",
-            "text": "رِزْقًا"
+            "text": "رَبَّنَا"
           },
           {
             "key": "C",
@@ -3297,7 +3299,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "كَرِيْمٍ"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 19,
@@ -3305,22 +3307,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Fathah"
-          },
-          {
-            "key": "B",
             "text": "Dhammah"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "Kasrah"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Dhammatain"
+          },
+          {
+            "key": "D",
+            "text": "Fathah"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 20,
@@ -3328,11 +3330,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "tasydid (ـّ)"
+            "text": "kasratain (ـٍ)"
           },
           {
             "key": "B",
-            "text": "sukun (ـْ)"
+            "text": "tasydid (ـّ)"
           },
           {
             "key": "C",
@@ -3340,10 +3342,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "kasratain (ـٍ)"
+            "text": "sukun (ـْ)"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 21,
@@ -3351,11 +3353,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Alif Lam Qamariyah"
+            "text": "Alif Lam Syamsiyah"
           },
           {
             "key": "B",
-            "text": "Alif Lam Syamsiyah"
+            "text": "Alif Lam Qamariyah"
           },
           {
             "key": "C",
@@ -3366,7 +3368,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "Iqlab"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 22,
@@ -3374,22 +3376,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "jelas dan terang"
+            "text": "memantul keras di bibir"
           },
           {
             "key": "B",
-            "text": "lebur atau dimasukkan ke huruf berikutnya yang bertasydid"
+            "text": "panjang empat harakat penuh"
           },
           {
             "key": "C",
-            "text": "memantul keras"
+            "text": "lebur ke huruf bertasydid"
           },
           {
             "key": "D",
-            "text": "panjang 4 harakat"
+            "text": "jelas dan terang di lidah"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 23,
@@ -3397,11 +3399,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Pertolongan"
+            "text": "Manusia"
           },
           {
             "key": "B",
-            "text": "Gejolak Api"
+            "text": "Pertolongan"
           },
           {
             "key": "C",
@@ -3409,10 +3411,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "Manusia"
+            "text": "Gejolak Api"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 24,
@@ -3443,22 +3445,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Binasalah kedua tangan Abu Lahab"
+            "text": "Dan istrinya sang pembawa kayu bakar penyebar fitnah"
           },
           {
             "key": "B",
-            "text": "Tidaklah berguna baginya hartanya"
+            "text": "Tidaklah berguna baginya harta benda yang diusahakannya"
           },
           {
             "key": "C",
-            "text": "Dan (begitu pula) istrinya, pembawa kayu bakar (penyebar fitnah)"
+            "text": "Di lehernya terdapat tali dari sabut yang dipintal erat"
           },
           {
             "key": "D",
-            "text": "Di lehernya ada tali dari sabut yang dipintal"
+            "text": "Binasalah kedua tangan Abu Lahab dan binasalah ia"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       },
       {
         "number": 26,
@@ -3466,22 +3468,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kiri ke kanan"
+            "text": "tengah ke pinggir"
           },
           {
             "key": "B",
-            "text": "kanan ke kiri"
+            "text": "kiri ke kanan"
           },
           {
             "key": "C",
-            "text": "atas ke bawah"
+            "text": "kanan ke kiri"
           },
           {
             "key": "D",
-            "text": "tengah ke pinggir"
+            "text": "atas ke bawah"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 27,
@@ -3493,18 +3495,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "س ش ص"
+            "text": "ا د ذ ر ز و"
           },
           {
             "key": "C",
-            "text": "ا د ذ ر ز و"
+            "text": "س ش ص"
           },
           {
             "key": "D",
             "text": "ك ل م"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 28,
@@ -3512,22 +3514,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Pertolongan"
-          },
-          {
-            "key": "B",
-            "text": "Pembukaan"
-          },
-          {
-            "key": "C",
             "text": "Nikmat yang Banyak"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Barang Berguna"
+          },
+          {
+            "key": "C",
+            "text": "Pembukaan"
+          },
+          {
+            "key": "D",
+            "text": "Pertolongan"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 29,
@@ -3535,22 +3537,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "menyombongkan diri di depan orang lain"
+            "text": "meremehkan usaha kelompok lain yang mengalami kalah"
           },
           {
             "key": "B",
-            "text": "bertasbih memuji Allah dan memohon ampunan (beristighfar)"
+            "text": "menyombongkan kemampuan diri di hadapan teman"
           },
           {
             "key": "C",
-            "text": "berpesta secara berlebihan"
+            "text": "bertasbih memuji Allah dan memohon ampunan-Nya"
           },
           {
             "key": "D",
-            "text": "meremehkan orang yang kalah"
+            "text": "berpesta pora secara berlebihan sepanjang malam"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 30,
@@ -3593,22 +3595,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "agraris"
+            "text": "kutub"
           },
           {
             "key": "B",
-            "text": "maritim"
+            "text": "agraris"
           },
           {
             "key": "C",
-            "text": "industri berat"
+            "text": "maritim"
           },
           {
             "key": "D",
-            "text": "kutub"
+            "text": "industri berat"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencarian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh perajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
       },
@@ -3618,22 +3620,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "produksi"
-          },
-          {
-            "key": "B",
             "text": "distribusi"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "konsumsi"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "ekspor impor"
+          },
+          {
+            "key": "D",
+            "text": "produksi"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Kabupaten Sidoarjo merupakan salah satu wilayah di Jawa Timur yang memiliki kekayaan alam daratan maupun perairan. Di wilayah pesisir timur Sidoarjo, banyak penduduk bermata pencarian sebagai petambak ikan bandeng dan udang. Hasil tambak tersebut diolah oleh perajin lokal menjadi kerupuk udang dan bandeng asap, lalu disalurkan oleh pedagang ke berbagai toko untuk dibeli masyarakat."
       },
@@ -3643,7 +3645,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "produsen"
+            "text": "konsumen"
           },
           {
             "key": "B",
@@ -3651,11 +3653,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "konsumen"
+            "text": "pengurai"
           },
           {
             "key": "D",
-            "text": "pengurai"
+            "text": "produsen"
           }
         ],
         "correctKey": "B",
@@ -3668,11 +3670,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "produsen"
+            "text": "agen"
           },
           {
             "key": "B",
-            "text": "distributor"
+            "text": "produsen"
           },
           {
             "key": "C",
@@ -3680,7 +3682,7 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "agen"
+            "text": "distributor"
           }
         ],
         "correctKey": "C",
@@ -3716,7 +3718,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Samudra Atlantik dan Samudra Arktik"
+            "text": "Samudra Pasifik dan Samudra Atlantik"
           },
           {
             "key": "B",
@@ -3724,11 +3726,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "Samudra Pasifik dan Samudra Atlantik"
+            "text": "Samudra Hindia dan Samudra Arktik"
           },
           {
             "key": "D",
-            "text": "Samudra Hindia dan Samudra Arktik"
+            "text": "Samudra Atlantik dan Samudra Arktik"
           }
         ],
         "correctKey": "B"
@@ -3739,7 +3741,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "6° LU – 11° LS dan 95° BT – 141° BT"
+            "text": "10° LU – 20° LS dan 90° BT – 140° BT"
           },
           {
             "key": "B",
@@ -3747,14 +3749,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "0° LU – 23° LS dan 100° BT – 150° BT"
+            "text": "6° LU – 11° LS dan 95° BT – 141° BT"
           },
           {
             "key": "D",
-            "text": "10° LU – 20° LS dan 90° BT – 140° BT"
+            "text": "0° LU – 23° LS dan 100° BT – 150° BT"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 8,
@@ -3766,18 +3768,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "dilalui garis khatulistiwa sehingga beriklim tropis dan hutannya hijau subur"
+            "text": "tidak memiliki wilayah perairan laut maupun samudra"
           },
           {
             "key": "C",
-            "text": "tidak memiliki wilayah lautan sama sekali"
+            "text": "hanya mengalami satu musim dingin sepanjang tahunnya"
           },
           {
             "key": "D",
-            "text": "hanya memiliki satu musim yaitu musim dingin"
+            "text": "dilalui khatulistiwa sehingga beriklim tropis dan subur"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 9,
@@ -3785,22 +3787,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Surabaya"
-          },
-          {
-            "key": "B",
             "text": "Pontianak"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "Denpasar"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Semarang"
+          },
+          {
+            "key": "D",
+            "text": "Surabaya"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 10,
@@ -3808,7 +3810,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "musim semi dan musim gugur"
+            "text": "musim salju dan musim hujan"
           },
           {
             "key": "B",
@@ -3816,11 +3818,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "musim dingin dan musim panas"
+            "text": "musim semi dan musim gugur"
           },
           {
             "key": "D",
-            "text": "musim salju dan musim hujan"
+            "text": "musim dingin dan musim panas"
           }
         ],
         "correctKey": "B"
@@ -3831,22 +3833,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "primer"
-          },
-          {
-            "key": "B",
             "text": "sekunder"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "tersier"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "tambahan"
+          },
+          {
+            "key": "D",
+            "text": "primer"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 12,
@@ -3854,22 +3856,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mobil mewah, perhiasan berlian, dan liburan ke luar negeri"
-          },
-          {
-            "key": "B",
-            "text": "sandang (pakaian), pangan (makanan), dan papan (rumah)"
-          },
-          {
-            "key": "C",
             "text": "televisi layar lebar, sepeda balap, dan jam tangan"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "kamera digital, laptop gaming, dan sepatu bermerek"
+          },
+          {
+            "key": "C",
+            "text": "sandang (pakaian), pangan (makanan), dan papan (rumah)"
+          },
+          {
+            "key": "D",
+            "text": "mobil mewah, perhiasan berlian, dan liburan ke luar negeri"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 13,
@@ -3877,22 +3879,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "membeli semua barang yang diinginkan tanpa perencanaan"
-          },
-          {
-            "key": "B",
             "text": "menyusun skala prioritas dengan mendahulukan kebutuhan pokok"
           },
           {
+            "key": "B",
+            "text": "menolak produk buatan perajin lokal"
+          },
+          {
             "key": "C",
-            "text": "menghabiskan seluruh uang saku dalam satu hari"
+            "text": "membeli semua barang yang diinginkan tanpa perencanaan"
           },
           {
             "key": "D",
-            "text": "menolak produk buatan perajin lokal"
+            "text": "menghabiskan seluruh uang saku dalam satu hari"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 14,
@@ -3904,18 +3906,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "ekosistem"
-          },
-          {
-            "key": "C",
             "text": "komunitas"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "simbiosis"
+          },
+          {
+            "key": "D",
+            "text": "ekosistem"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 15,
@@ -3923,7 +3925,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "biotik"
+            "text": "produsen"
           },
           {
             "key": "B",
@@ -3931,11 +3933,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "produsen"
+            "text": "konsumen"
           },
           {
             "key": "D",
-            "text": "konsumen"
+            "text": "biotik"
           }
         ],
         "correctKey": "B"
@@ -3946,22 +3948,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Individu – Populasi – Komunitas – Ekosistem"
+            "text": "Ekosistem – Komunitas – Populasi – Individu"
           },
           {
             "key": "B",
-            "text": "Populasi – Individu – Ekosistem – Komunitas"
+            "text": "Individu – Populasi – Komunitas – Ekosistem"
           },
           {
             "key": "C",
-            "text": "Komunitas – Populasi – Individu – Ekosistem"
+            "text": "Populasi – Individu – Ekosistem – Komunitas"
           },
           {
             "key": "D",
-            "text": "Ekosistem – Komunitas – Populasi – Individu"
+            "text": "Komunitas – Populasi – Individu – Ekosistem"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 17,
@@ -3969,22 +3971,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "padi"
-          },
-          {
-            "key": "B",
             "text": "tikus"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "ular"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "elang"
+          },
+          {
+            "key": "D",
+            "text": "padi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 18,
@@ -3992,19 +3994,19 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "populasi tikus meningkat pesat sehingga merusak tanaman padi"
+            "text": "populasi tikus meningkat pesat dan merusak padi"
           },
           {
             "key": "B",
-            "text": "hasil panen padi meningkat berlipat ganda"
+            "text": "populasi burung elang bertambah sangat banyak"
           },
           {
             "key": "C",
-            "text": "populasi elang bertambah sangat banyak"
+            "text": "populasi tikus sawah langsung berkurang drastis"
           },
           {
             "key": "D",
-            "text": "tikus ikut punah seketika"
+            "text": "hasil panen padi petani meningkat berlipat ganda"
           }
         ],
         "correctKey": "A"
@@ -4015,22 +4017,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "memakan tumbuhan hijau secara langsung"
+            "text": "memangsa hewan karnivora tingkat puncak di hutan"
           },
           {
             "key": "B",
-            "text": "menguraikan sisa makhluk hidup mati menjadi zat hara penyubur tanah"
+            "text": "memakan tumbuhan hijau di sawah secara langsung"
           },
           {
             "key": "C",
-            "text": "menghasilkan cahaya matahari bagi tumbuhan"
+            "text": "menguraikan sisa makhluk hidup menjadi zat hara tanah"
           },
           {
             "key": "D",
-            "text": "memangsa konsumen tingkat puncak"
+            "text": "menghasilkan energi cahaya matahari bagi tumbuhan"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 20,
@@ -4038,22 +4040,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mutualisme"
-          },
-          {
-            "key": "B",
             "text": "komensalisme"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "parasitisme"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "predasi"
+          },
+          {
+            "key": "D",
+            "text": "mutualisme"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 21,
@@ -4061,22 +4063,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mutualisme"
-          },
-          {
-            "key": "B",
             "text": "komensalisme"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "parasitisme"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "netralisme"
+          },
+          {
+            "key": "D",
+            "text": "mutualisme"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 22,
@@ -4084,22 +4086,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "penebangan liar"
+            "text": "reboisasi penanaman kembali"
           },
           {
             "key": "B",
-            "text": "reboisasi (penanaman hutan kembali)"
+            "text": "pembuangan limbah ke sungai"
           },
           {
             "key": "C",
-            "text": "pembakaran lahan"
+            "text": "penebangan pohon secara liar"
           },
           {
             "key": "D",
-            "text": "pembuangan limbah pabrik ke sungai"
+            "text": "pembakaran lahan hutan luas"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 23,
@@ -4111,18 +4113,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "tempat tinggi (hulu) menuju tempat yang lebih rendah (hilir)"
+            "text": "lautan lepas menuju puncak gunung yang tinggi"
           },
           {
             "key": "C",
-            "text": "laut menuju puncak gunung"
+            "text": "tempat tinggi hulu menuju tempat rendah hilir"
           },
           {
             "key": "D",
-            "text": "muara sungai menuju mata air"
+            "text": "muara sungai di pesisir menuju mata air gunung"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 24,
@@ -4130,7 +4132,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "teluk"
+            "text": "danau"
           },
           {
             "key": "B",
@@ -4138,11 +4140,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "danau"
+            "text": "rawa"
           },
           {
             "key": "D",
-            "text": "rawa"
+            "text": "teluk"
           }
         ],
         "correctKey": "B"
@@ -4153,7 +4155,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "evaporasi"
+            "text": "infiltrasi"
           },
           {
             "key": "B",
@@ -4165,10 +4167,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "infiltrasi"
+            "text": "evaporasi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 26,
@@ -4180,18 +4182,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "kondensasi"
+            "text": "presipitasi"
           },
           {
             "key": "C",
-            "text": "presipitasi"
+            "text": "kondensasi"
           },
           {
             "key": "D",
             "text": "transpirasi"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 27,
@@ -4199,7 +4201,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "infiltrasi"
+            "text": "presipitasi"
           },
           {
             "key": "B",
@@ -4207,14 +4209,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "presipitasi"
+            "text": "kondensasi"
           },
           {
             "key": "D",
-            "text": "kondensasi"
+            "text": "infiltrasi"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       },
       {
         "number": 28,
@@ -4222,7 +4224,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "infiltrasi"
+            "text": "presipitasi"
           },
           {
             "key": "B",
@@ -4234,10 +4236,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "presipitasi"
+            "text": "infiltrasi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 29,
@@ -4268,22 +4270,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "keruh, berbau menyengat, dan berwarna cokelat"
+            "text": "tidak berwarna jernih, tidak berbau, dan tidak berasa"
           },
           {
             "key": "B",
-            "text": "tidak berwarna (jernih), tidak berbau, dan tidak berasa"
+            "text": "mengandung banyak busa sabun serta limbah cair"
           },
           {
             "key": "C",
-            "text": "mengandung banyak busa sabun dan limbah"
+            "text": "berwarna kehijauan pekat dan terasa sangat asin"
           },
           {
             "key": "D",
-            "text": "berwarna kehijauan dan terasa asin"
+            "text": "keruh, berbau menyengat, dan berwarna kecokelatan"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       }
     ]
   },
@@ -4303,22 +4305,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "lima puluh empat ribu dua ratus delapan puluh sembilan"
-          },
-          {
-            "key": "B",
             "text": "lima ribu empat ratus dua puluh delapan sembilan"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "lima puluh empat ribu delapan ratus dua puluh sembilan"
+          },
+          {
+            "key": "C",
+            "text": "lima puluh empat ribu dua ratus delapan puluh sembilan"
           },
           {
             "key": "D",
             "text": "lima puluh dua ribu empat ratus delapan puluh sembilan"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Koperasi Sekolah \"Maju Jaya\" mencatat penjualan selama dua bulan. Pada bulan pertama, koperasi memperoleh pendapatan sebesar Rp47.850. Pada bulan kedua, pendapatan koperasi meningkat menjadi Rp54.289. Pengurus koperasi juga memiliki dua jenis pita untuk membungkus kado, yaitu pita merah sepanjang 12 meter dan pita biru sepanjang 18 meter yang akan dipotong menjadi beberapa bagian sama panjang."
       },
@@ -4328,22 +4330,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "puluh ribuan"
-          },
-          {
-            "key": "B",
             "text": "ribuan"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "ratusan"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "puluhan"
+          },
+          {
+            "key": "D",
+            "text": "puluh ribuan"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Koperasi Sekolah \"Maju Jaya\" mencatat penjualan selama dua bulan. Pada bulan pertama, koperasi memperoleh pendapatan sebesar Rp47.850. Pada bulan kedua, pendapatan koperasi meningkat menjadi Rp54.289. Pengurus koperasi juga memiliki dua jenis pita untuk membungkus kado, yaitu pita merah sepanjang 12 meter dan pita biru sepanjang 18 meter yang akan dipotong menjadi beberapa bagian sama panjang."
       },
@@ -4353,7 +4355,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Rp101.139"
+            "text": "Rp92.139"
           },
           {
             "key": "B",
@@ -4361,11 +4363,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "Rp102.039"
+            "text": "Rp101.139"
           },
           {
             "key": "D",
-            "text": "Rp92.139"
+            "text": "Rp102.039"
           }
         ],
         "correctKey": "B",
@@ -4403,22 +4405,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "70.000 + 3.000 + 400 + 6"
-          },
-          {
-            "key": "B",
-            "text": "70.000 + 300 + 40 + 6"
-          },
-          {
-            "key": "C",
             "text": "7.000 + 3.000 + 400 + 60"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "70.000 + 3.000 + 40 + 6"
+          },
+          {
+            "key": "C",
+            "text": "70.000 + 300 + 40 + 6"
+          },
+          {
+            "key": "D",
+            "text": "70.000 + 3.000 + 400 + 6"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 6,
@@ -4426,22 +4428,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "65.321"
-          },
-          {
-            "key": "B",
             "text": "65.231"
           },
           {
+            "key": "B",
+            "text": "56.231"
+          },
+          {
             "key": "C",
-            "text": "62.531"
+            "text": "65.321"
           },
           {
             "key": "D",
-            "text": "56.231"
+            "text": "62.531"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 7,
@@ -4472,22 +4474,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "32.450, 32.900, 34.500, 35.100"
-          },
-          {
-            "key": "B",
-            "text": "35.100, 34.500, 32.900, 32.450"
-          },
-          {
-            "key": "C",
             "text": "32.900, 32.450, 34.500, 35.100"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "32.450, 34.500, 32.900, 35.100"
+          },
+          {
+            "key": "C",
+            "text": "35.100, 34.500, 32.900, 32.450"
+          },
+          {
+            "key": "D",
+            "text": "32.450, 32.900, 34.500, 35.100"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 9,
@@ -4495,7 +4497,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Rp15.250"
+            "text": "Rp25.250"
           },
           {
             "key": "B",
@@ -4503,14 +4505,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "Rp15.750"
+            "text": "Rp15.250"
           },
           {
             "key": "D",
-            "text": "Rp25.250"
+            "text": "Rp15.750"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 10,
@@ -4518,11 +4520,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "48.000"
+            "text": "50.000"
           },
           {
             "key": "B",
-            "text": "50.000"
+            "text": "48.000"
           },
           {
             "key": "C",
@@ -4533,7 +4535,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "40.000"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 11,
@@ -4541,22 +4543,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "8.000"
-          },
-          {
-            "key": "B",
-            "text": "9.000"
-          },
-          {
-            "key": "C",
             "text": "7.000"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "6.000"
+          },
+          {
+            "key": "C",
+            "text": "8.000"
+          },
+          {
+            "key": "D",
+            "text": "9.000"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 12,
@@ -4564,7 +4566,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "8"
+            "text": "24"
           },
           {
             "key": "B",
@@ -4572,11 +4574,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "18"
+            "text": "8"
           },
           {
             "key": "D",
-            "text": "24"
+            "text": "18"
           }
         ],
         "correctKey": "B"
@@ -4610,22 +4612,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "14"
-          },
-          {
-            "key": "B",
-            "text": "24"
-          },
-          {
-            "key": "C",
             "text": "36"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "48"
+          },
+          {
+            "key": "C",
+            "text": "14"
+          },
+          {
+            "key": "D",
+            "text": "24"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 15,
@@ -4633,22 +4635,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "5 kotak"
-          },
-          {
-            "key": "B",
             "text": "10 kotak"
           },
           {
+            "key": "B",
+            "text": "60 kotak"
+          },
+          {
             "key": "C",
-            "text": "15 kotak"
+            "text": "5 kotak"
           },
           {
             "key": "D",
-            "text": "60 kotak"
+            "text": "15 kotak"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 16,
@@ -4656,22 +4658,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": ">"
-          },
-          {
-            "key": "B",
             "text": "<"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "="
+          },
+          {
+            "key": "C",
+            "text": ">"
           },
           {
             "key": "D",
             "text": "-"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 17,
@@ -4679,22 +4681,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "1/2, 2/3, 3/4"
-          },
-          {
-            "key": "B",
-            "text": "3/4, 2/3, 1/2"
-          },
-          {
-            "key": "C",
             "text": "2/3, 1/2, 3/4"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "1/2, 3/4, 2/3"
+          },
+          {
+            "key": "C",
+            "text": "3/4, 2/3, 1/2"
+          },
+          {
+            "key": "D",
+            "text": "1/2, 2/3, 3/4"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 18,
@@ -4702,7 +4704,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "3/7"
+            "text": "3/12"
           },
           {
             "key": "B",
@@ -4710,11 +4712,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "8/12"
+            "text": "3/7"
           },
           {
             "key": "D",
-            "text": "3/12"
+            "text": "8/12"
           }
         ],
         "correctKey": "B"
@@ -4725,11 +4727,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "4/4"
+            "text": "1/3"
           },
           {
             "key": "B",
-            "text": "1/3"
+            "text": "4/4"
           },
           {
             "key": "C",
@@ -4740,7 +4742,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "1/6"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 20,
@@ -4748,22 +4750,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "3 2/5"
-          },
-          {
-            "key": "B",
-            "text": "3 5/6"
-          },
-          {
-            "key": "C",
             "text": "3 1/6"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "4 1/6"
+          },
+          {
+            "key": "C",
+            "text": "3 5/6"
+          },
+          {
+            "key": "D",
+            "text": "3 2/5"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 21,
@@ -4771,7 +4773,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "30 cm"
+            "text": "225 cm"
           },
           {
             "key": "B",
@@ -4779,11 +4781,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "60 cm"
+            "text": "30 cm"
           },
           {
             "key": "D",
-            "text": "225 cm"
+            "text": "60 cm"
           }
         ],
         "correctKey": "B"
@@ -4798,18 +4800,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "9 meter"
-          },
-          {
-            "key": "C",
             "text": "12 meter"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "18 meter"
+          },
+          {
+            "key": "D",
+            "text": "9 meter"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 23,
@@ -4817,22 +4819,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "20 cm"
-          },
-          {
-            "key": "B",
-            "text": "40 cm"
-          },
-          {
-            "key": "C",
             "text": "48 cm"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "96 cm"
+          },
+          {
+            "key": "C",
+            "text": "40 cm"
+          },
+          {
+            "key": "D",
+            "text": "20 cm"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 24,
@@ -4840,22 +4842,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "35 cm"
-          },
-          {
-            "key": "B",
             "text": "42 cm"
           },
           {
+            "key": "B",
+            "text": "56 cm"
+          },
+          {
             "key": "C",
-            "text": "49 cm"
+            "text": "35 cm"
           },
           {
             "key": "D",
-            "text": "56 cm"
+            "text": "49 cm"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 25,
@@ -4867,18 +4869,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "121 cm²"
-          },
-          {
-            "key": "C",
             "text": "110 cm²"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "22 cm²"
+          },
+          {
+            "key": "D",
+            "text": "121 cm²"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 26,
@@ -4886,22 +4888,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "300 cm²"
-          },
-          {
-            "key": "B",
             "text": "600 cm²"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "20.000 cm²"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "2.000 cm²"
+          },
+          {
+            "key": "D",
+            "text": "300 cm²"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "B"
       },
       {
         "number": 27,
@@ -4909,22 +4911,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "16 cm²"
-          },
-          {
-            "key": "B",
             "text": "30 cm²"
           },
           {
+            "key": "B",
+            "text": "120 cm²"
+          },
+          {
             "key": "C",
-            "text": "60 cm²"
+            "text": "16 cm²"
           },
           {
             "key": "D",
-            "text": "120 cm²"
+            "text": "60 cm²"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 28,
@@ -4936,18 +4938,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "48 cm²"
+            "text": "96 cm²"
           },
           {
             "key": "C",
-            "text": "96 cm²"
+            "text": "48 cm²"
           },
           {
             "key": "D",
             "text": "40 cm²"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 29,
@@ -4955,22 +4957,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "30 cm²"
-          },
-          {
-            "key": "B",
-            "text": "40 cm²"
-          },
-          {
-            "key": "C",
             "text": "80 cm²"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "150 cm²"
+          },
+          {
+            "key": "C",
+            "text": "30 cm²"
+          },
+          {
+            "key": "D",
+            "text": "40 cm²"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 30,
@@ -4978,19 +4980,19 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "luas kedua bangun sama besar yaitu 16 cm²"
+            "text": "luas kedua bangun datar tersebut tidak dapat dibandingkan"
           },
           {
             "key": "B",
-            "text": "luas persegi lebih besar (16 cm²) daripada luas persegi panjang (12 cm²)"
+            "text": "luas persegi 16 cm² lebih besar dari persegi panjang 12 cm²"
           },
           {
             "key": "C",
-            "text": "luas persegi panjang lebih besar daripada luas persegi"
+            "text": "luas kedua bangun tersebut sama besar yaitu 16 cm²"
           },
           {
             "key": "D",
-            "text": "luas kedua bangun tidak dapat dihitung"
+            "text": "luas persegi panjang 16 cm² lebih besar dari luas persegi"
           }
         ],
         "correctKey": "B"
@@ -5013,22 +5015,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Al-Qayyum"
-          },
-          {
-            "key": "B",
-            "text": "Al-Mumit"
-          },
-          {
-            "key": "C",
             "text": "Al-Ba'its"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Al-Muhyi"
+          },
+          {
+            "key": "C",
+            "text": "Al-Qayyum"
+          },
+          {
+            "key": "D",
+            "text": "Al-Mumit"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Zaid adalah siswa kelas 5 SD yang rajin belajar dan beribadah. Ia mengetahui bahwa Allah Swt. memiliki Asmaulhusna Al-Qayyum dan Al-Qawiyyu. Oleh karena itu, setiap pagi Zaid merapikan tempat tidurnya sendiri dan menyiapkan buku pelajaran tanpa bergantung pada orang tuanya. Saat menghadapi ujian SAS, Zaid belajar dengan sungguh-sungguh, berdoa kepada Allah Swt., lalu menyerahkan hasilnya kepada Allah Swt."
       },
@@ -5038,11 +5040,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Mematikan"
+            "text": "Menghidupkan"
           },
           {
             "key": "B",
-            "text": "Kuat"
+            "text": "Mematikan"
           },
           {
             "key": "C",
@@ -5050,10 +5052,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "Menghidupkan"
+            "text": "Kuat"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Zaid adalah siswa kelas 5 SD yang rajin belajar dan beribadah. Ia mengetahui bahwa Allah Swt. memiliki Asmaulhusna Al-Qayyum dan Al-Qawiyyu. Oleh karena itu, setiap pagi Zaid merapikan tempat tidurnya sendiri dan menyiapkan buku pelajaran tanpa bergantung pada orang tuanya. Saat menghadapi ujian SAS, Zaid belajar dengan sungguh-sungguh, berdoa kepada Allah Swt., lalu menyerahkan hasilnya kepada Allah Swt."
       },
@@ -5063,11 +5065,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ria"
+            "text": "ikhtiar"
           },
           {
             "key": "B",
-            "text": "ikhtiar"
+            "text": "ria"
           },
           {
             "key": "C",
@@ -5078,7 +5080,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "kufur"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Zaid adalah siswa kelas 5 SD yang rajin belajar dan beribadah. Ia mengetahui bahwa Allah Swt. memiliki Asmaulhusna Al-Qayyum dan Al-Qawiyyu. Oleh karena itu, setiap pagi Zaid merapikan tempat tidurnya sendiri dan menyiapkan buku pelajaran tanpa bergantung pada orang tuanya. Saat menghadapi ujian SAS, Zaid belajar dengan sungguh-sungguh, berdoa kepada Allah Swt., lalu menyerahkan hasilnya kepada Allah Swt."
       },
@@ -5088,22 +5090,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "tawakal"
-          },
-          {
-            "key": "B",
-            "text": "sombong"
-          },
-          {
-            "key": "C",
             "text": "putus asa"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "tawakal"
+          },
+          {
+            "key": "C",
             "text": "lalai"
+          },
+          {
+            "key": "D",
+            "text": "sombong"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Zaid adalah siswa kelas 5 SD yang rajin belajar dan beribadah. Ia mengetahui bahwa Allah Swt. memiliki Asmaulhusna Al-Qayyum dan Al-Qawiyyu. Oleh karena itu, setiap pagi Zaid merapikan tempat tidurnya sendiri dan menyiapkan buku pelajaran tanpa bergantung pada orang tuanya. Saat menghadapi ujian SAS, Zaid belajar dengan sungguh-sungguh, berdoa kepada Allah Swt., lalu menyerahkan hasilnya kepada Allah Swt."
       },
@@ -5113,22 +5115,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "5"
+            "text": "8"
           },
           {
             "key": "B",
-            "text": "6"
+            "text": "5"
           },
           {
             "key": "C",
-            "text": "7"
+            "text": "6"
           },
           {
             "key": "D",
-            "text": "8"
+            "text": "7"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 6,
@@ -5136,22 +5138,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Barang-barang yang berguna"
-          },
-          {
-            "key": "B",
             "text": "Pertolongan yang besar"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "Waktu subuh"
+          },
+          {
+            "key": "C",
+            "text": "Barang-barang yang berguna"
           },
           {
             "key": "D",
             "text": "Nikmat yang melimpah"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 7,
@@ -5159,22 +5161,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ"
-          },
-          {
-            "key": "B",
             "text": "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "فَوَيْلٌ لِلْمُصَلِّينَ"
+          },
+          {
+            "key": "D",
+            "text": "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 8,
@@ -5182,22 +5184,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "yaitu orang-orang yang lalai terhadap salatnya"
+            "text": "maka celakalah orang-orang yang melaksanakan salat"
           },
           {
             "key": "B",
-            "text": "yang berbuat ria"
+            "text": "yaitu orang-orang yang berbuat ria saat amal"
           },
           {
             "key": "C",
-            "text": "dan enggan memberikan bantuan"
+            "text": "dan enggan memberikan bantuan kepada sesama"
           },
           {
             "key": "D",
-            "text": "maka celakalah orang yang salat"
+            "text": "yaitu orang-orang yang lalai dalam salatnya"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 9,
@@ -5228,7 +5230,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "piatu"
+            "text": "yatim piatu"
           },
           {
             "key": "B",
@@ -5236,11 +5238,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "yatim piatu"
+            "text": "asuh"
           },
           {
             "key": "D",
-            "text": "asuh"
+            "text": "piatu"
           }
         ],
         "correctKey": "B"
@@ -5251,22 +5253,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "langit dan bumi"
+            "text": "puncak gunung dan lautan"
           },
           {
             "key": "B",
-            "text": "jari telunjuk dan jari tengah"
+            "text": "jarak langit dan bumi"
           },
           {
             "key": "C",
-            "text": "timur dan barat"
+            "text": "arah timur dan arah barat"
           },
           {
             "key": "D",
-            "text": "gunung dan lautan"
+            "text": "jari telunjuk dan tengah"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 12,
@@ -5297,22 +5299,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "merawat dan menyiram tanaman di halaman rumah"
+            "text": "memetik bunga dan merusak taman sekolah bersama"
           },
           {
             "key": "B",
-            "text": "membiarkan hewan peliharaan kelaparan"
+            "text": "bermalas-malasan dan menunda tugas sekolah harian"
           },
           {
             "key": "C",
-            "text": "merusak taman sekolah"
+            "text": "merawat dan menyiram tanaman di halaman rumah"
           },
           {
             "key": "D",
-            "text": "bermalas-malasan saat belajar"
+            "text": "membiarkan hewan peliharaan di kandang kelaparan"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 14,
@@ -5320,7 +5322,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Al-Mumit"
+            "text": "Al-Qawiyyu"
           },
           {
             "key": "B",
@@ -5332,10 +5334,10 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "D",
-            "text": "Al-Qawiyyu"
+            "text": "Al-Mumit"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 15,
@@ -5343,11 +5345,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Al-Ba'its"
+            "text": "Al-Qawiyyu"
           },
           {
             "key": "B",
-            "text": "Al-Qawiyyu"
+            "text": "Al-Ba'its"
           },
           {
             "key": "C",
@@ -5358,7 +5360,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "Al-Muhyi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 16,
@@ -5370,15 +5372,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "mendapat pujian dari malaikat"
-          },
-          {
-            "key": "C",
             "text": "ditambahkan hartanya berlipat ganda"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "terbebas dari segala ujian"
+          },
+          {
+            "key": "D",
+            "text": "mendapat pujian dari malaikat"
           }
         ],
         "correctKey": "A"
@@ -5389,7 +5391,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mengawali doa dengan basmalah, hamdalah, dan selawat"
+            "text": "membelakangi arah kiblat dengan sengaja"
           },
           {
             "key": "B",
@@ -5397,14 +5399,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "memaksa Allah agar segera mengabulkan keinginan"
+            "text": "mengawali doa dengan basmalah, hamdalah, dan selawat"
           },
           {
             "key": "D",
-            "text": "membelakangi arah kiblat dengan sengaja"
+            "text": "memaksa Allah agar segera mengabulkan keinginan"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 18,
@@ -5412,19 +5414,19 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "wajib bagi semua orang"
+            "text": "wajib dikerjakan oleh seluruh umat Islam"
           },
           {
             "key": "B",
-            "text": "dikerjakan mendapat pahala, ditinggalkan tidak berdosa"
+            "text": "dikerjakan berpahala, ditinggalkan tak berdosa"
           },
           {
             "key": "C",
-            "text": "haram dilakukan pada bulan Syawal"
+            "text": "haram dikerjakan pada bulan Syawal maupun Ramadan"
           },
           {
             "key": "D",
-            "text": "makruh dilakukan setiap minggu"
+            "text": "makruh dikerjakan pada hari Senin dan Kamis"
           }
         ],
         "correctKey": "B"
@@ -5435,22 +5437,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "hari Senin dan Kamis"
-          },
-          {
-            "key": "B",
             "text": "tanggal 13, 14, dan 15 bulan Hijriah"
           },
           {
+            "key": "B",
+            "text": "tanggal 9 dan 10 bulan Muharam Hijriah"
+          },
+          {
             "key": "C",
-            "text": "Hari Raya Idulfitri, Iduladha, dan Hari Tasyrik"
+            "text": "setiap hari Senin dan hari Kamis rutin"
           },
           {
             "key": "D",
-            "text": "tanggal 9 dan 10 Muharam"
+            "text": "Idulfitri, Iduladha, serta Hari Tasyrik"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 20,
@@ -5458,22 +5460,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Asyura"
+            "text": "Daud"
           },
           {
             "key": "B",
-            "text": "Arafah"
+            "text": "Asyura"
           },
           {
             "key": "C",
-            "text": "Syawal"
+            "text": "Arafah"
           },
           {
             "key": "D",
-            "text": "Daud"
+            "text": "Syawal"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 21,
@@ -5481,11 +5483,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "berpuasa selama satu bulan"
+            "text": "berpuasa selama satu tahun penuh"
           },
           {
             "key": "B",
-            "text": "berpuasa selama satu tahun penuh"
+            "text": "berpuasa selama satu bulan"
           },
           {
             "key": "C",
@@ -5496,7 +5498,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "membangun seratus masjid"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 22,
@@ -5504,22 +5506,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Ayyamul Bidh"
-          },
-          {
-            "key": "B",
-            "text": "Tasu'a"
-          },
-          {
-            "key": "C",
             "text": "Arafah"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Senin Kamis"
+          },
+          {
+            "key": "C",
+            "text": "Tasu'a"
+          },
+          {
+            "key": "D",
+            "text": "Ayyamul Bidh"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 23,
@@ -5527,22 +5529,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Daud"
+            "text": "Muharam"
           },
           {
             "key": "B",
-            "text": "Syawal"
+            "text": "Daud"
           },
           {
             "key": "C",
-            "text": "Asyura"
+            "text": "Syawal"
           },
           {
             "key": "D",
-            "text": "Muharam"
+            "text": "Asyura"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 24,
@@ -5550,22 +5552,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "2 Hijriah"
+            "text": "8 Hijriah"
           },
           {
             "key": "B",
-            "text": "5 Hijriah"
+            "text": "2 Hijriah"
           },
           {
             "key": "C",
-            "text": "8 Hijriah"
+            "text": "5 Hijriah"
           },
           {
             "key": "D",
             "text": "10 Hijriah"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "A"
       },
       {
         "number": 25,
@@ -5573,22 +5575,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kaum kafir Quraisy melanggar Perjanjian Hudaibiyah"
-          },
-          {
-            "key": "B",
-            "text": "penduduk Madinah kekurangan bahan makanan"
-          },
-          {
-            "key": "C",
             "text": "pasukan Romawi menyerang Kota Mekah"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "habisnya masa berlaku kalender Hijriah"
+          },
+          {
+            "key": "C",
+            "text": "kaum kafir Quraisy melanggar Perjanjian Hudaibiyah"
+          },
+          {
+            "key": "D",
+            "text": "penduduk Madinah kekurangan bahan makanan"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 26,
@@ -5596,22 +5598,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Abu Jahal"
+            "text": "Abrahah"
           },
           {
             "key": "B",
-            "text": "Abu Lahab"
+            "text": "Abu Jahal"
           },
           {
             "key": "C",
-            "text": "Abu Sufyan"
+            "text": "Abu Lahab"
           },
           {
             "key": "D",
-            "text": "Abrahah"
+            "text": "Abu Sufyan"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 27,
@@ -5619,11 +5621,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "memaafkan mereka semua dengan lapang dada"
+            "text": "menghukum seluruh penduduk tanpa ampun"
           },
           {
             "key": "B",
-            "text": "menghukum seluruh penduduk tanpa ampun"
+            "text": "memaafkan mereka semua dengan lapang dada"
           },
           {
             "key": "C",
@@ -5634,7 +5636,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "merampas seluruh harta benda mereka"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 28,
@@ -5642,22 +5644,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Haji Tamattu"
-          },
-          {
-            "key": "B",
-            "text": "Haji Wada'"
-          },
-          {
-            "key": "C",
             "text": "Haji Ifrad"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "Umrah Ramadan"
+          },
+          {
+            "key": "C",
+            "text": "Haji Wada'"
+          },
+          {
+            "key": "D",
+            "text": "Haji Tamattu"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 29,
@@ -5665,22 +5667,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "Q.S. Al-Alaq ayat 1–5"
-          },
-          {
-            "key": "B",
             "text": "Q.S. Al-Ma'idah ayat 3"
           },
           {
+            "key": "B",
+            "text": "Q.S. Al-Ikhlas ayat 1–4"
+          },
+          {
             "key": "C",
-            "text": "Q.S. Al-Fatihah ayat 1–7"
+            "text": "Q.S. Al-Alaq ayat 1–5"
           },
           {
             "key": "D",
-            "text": "Q.S. Al-Ikhlas ayat 1–4"
+            "text": "Q.S. Al-Fatihah ayat 1–7"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 30,
@@ -5688,11 +5690,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "semua manusia setara di hadapan Allah kecuali ketakwaannya"
+            "text": "bangsa Arab lebih mulia daripada bangsa lainnya"
           },
           {
             "key": "B",
-            "text": "bangsa Arab lebih mulia daripada bangsa lainnya"
+            "text": "semua manusia setara di hadapan Allah kecuali ketakwaannya"
           },
           {
             "key": "C",
@@ -5703,7 +5705,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "meninggalkan Al-Qur'an dan Sunah setelah Nabi wafat"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       }
     ]
   },
@@ -5723,22 +5725,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "lokomotor"
+            "text": "statis"
           },
           {
             "key": "B",
-            "text": "nonlokomotor"
+            "text": "lokomotor"
           },
           {
             "key": "C",
-            "text": "manipulatif"
+            "text": "nonlokomotor"
           },
           {
             "key": "D",
-            "text": "statis"
+            "text": "manipulatif"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada pelajaran PJOK hari Kamis, siswa kelas 5 berlatih kombinasi gerak dasar permainan sepak bola. Doni berlari menyusuri ruang kosong di sisi lapangan agar mudah menerima operan dari Riko. Riko menendang bola mendatar menggunakan kaki bagian dalam dengan tenaga sedang menuju Doni. Doni kemudian menghentikan bola menggunakan telapak kakinya sebelum menendang keras ke arah gawang memakai punggung kaki."
       },
@@ -5752,18 +5754,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "kaki bagian dalam"
-          },
-          {
-            "key": "C",
             "text": "ujung jari kaki"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "lutut"
+          },
+          {
+            "key": "D",
+            "text": "kaki bagian dalam"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada pelajaran PJOK hari Kamis, siswa kelas 5 berlatih kombinasi gerak dasar permainan sepak bola. Doni berlari menyusuri ruang kosong di sisi lapangan agar mudah menerima operan dari Riko. Riko menendang bola mendatar menggunakan kaki bagian dalam dengan tenaga sedang menuju Doni. Doni kemudian menghentikan bola menggunakan telapak kakinya sebelum menendang keras ke arah gawang memakai punggung kaki."
       },
@@ -5773,22 +5775,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kesadaran ruang (spatial awareness)"
+            "text": "kelenturan otot punggung"
           },
           {
             "key": "B",
-            "text": "kekuatan otot lengan"
+            "text": "daya tahan jantung"
           },
           {
             "key": "C",
-            "text": "kelenturan punggung"
+            "text": "kesadaran ruang gerak"
           },
           {
             "key": "D",
-            "text": "daya tahan jantung"
+            "text": "kekuatan otot lengan"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "C",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada pelajaran PJOK hari Kamis, siswa kelas 5 berlatih kombinasi gerak dasar permainan sepak bola. Doni berlari menyusuri ruang kosong di sisi lapangan agar mudah menerima operan dari Riko. Riko menendang bola mendatar menggunakan kaki bagian dalam dengan tenaga sedang menuju Doni. Doni kemudian menghentikan bola menggunakan telapak kakinya sebelum menendang keras ke arah gawang memakai punggung kaki."
       },
@@ -5798,22 +5800,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "telapak kaki"
-          },
-          {
-            "key": "B",
             "text": "punggung kaki"
           },
           {
+            "key": "B",
+            "text": "mata kaki"
+          },
+          {
             "key": "C",
-            "text": "kaki bagian luar"
+            "text": "telapak kaki"
           },
           {
             "key": "D",
-            "text": "mata kaki"
+            "text": "kaki bagian luar"
           }
         ],
-        "correctKey": "B",
+        "correctKey": "A",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada pelajaran PJOK hari Kamis, siswa kelas 5 berlatih kombinasi gerak dasar permainan sepak bola. Doni berlari menyusuri ruang kosong di sisi lapangan agar mudah menerima operan dari Riko. Riko menendang bola mendatar menggunakan kaki bagian dalam dengan tenaga sedang menuju Doni. Doni kemudian menghentikan bola menggunakan telapak kakinya sebelum menendang keras ke arah gawang memakai punggung kaki."
       },
@@ -5827,18 +5829,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "melayang di udara (kedua kaki tidak menyentuh tanah sesaat)"
+            "text": "tubuh diam di tempat tanpa berpindah arah"
           },
           {
             "key": "C",
-            "text": "tubuh diam di tempat tanpa berpindah"
+            "text": "kedua tangan harus selalu dirapatkan ke badan"
           },
           {
             "key": "D",
-            "text": "tangan tidak boleh diayunkan"
+            "text": "kedua kaki melayang sesaat di udara"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 6,
@@ -5846,7 +5848,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "meloncat"
+            "text": "berguling"
           },
           {
             "key": "B",
@@ -5854,11 +5856,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "berguling"
+            "text": "merangkak"
           },
           {
             "key": "D",
-            "text": "merangkak"
+            "text": "meloncat"
           }
         ],
         "correctKey": "B"
@@ -5869,7 +5871,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "melompat"
+            "text": "meluncur"
           },
           {
             "key": "B",
@@ -5877,11 +5879,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "berjalan"
+            "text": "melompat"
           },
           {
             "key": "D",
-            "text": "meluncur"
+            "text": "berjalan"
           }
         ],
         "correctKey": "B"
@@ -5900,14 +5902,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "manipulatif"
+            "text": "keseimbangan"
           },
           {
             "key": "D",
-            "text": "keseimbangan"
+            "text": "manipulatif"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 9,
@@ -5919,15 +5921,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "mendatar"
-          },
-          {
-            "key": "C",
             "text": "menyusur tanah"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "pantul bawah"
+          },
+          {
+            "key": "D",
+            "text": "mendatar"
           }
         ],
         "correctKey": "A"
@@ -5938,7 +5940,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "jari-jari tangan menghadap ke atas membentuk corong"
+            "text": "satu tangan diletakkan di belakang punggung"
           },
           {
             "key": "B",
@@ -5946,14 +5948,14 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "kedua tangan mengepal erat di depan perut"
+            "text": "jari-jari tangan menghadap ke atas membentuk corong"
           },
           {
             "key": "D",
-            "text": "satu tangan diletakkan di belakang punggung"
+            "text": "kedua tangan mengepal erat di depan perut"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 11,
@@ -5961,22 +5963,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "telapak kaki atau kaki bagian dalam"
+            "text": "kepala bagian dahi atau depan"
           },
           {
             "key": "B",
-            "text": "kepala bagian depan"
+            "text": "dada bagian atas dekat bahu"
           },
           {
             "key": "C",
-            "text": "dada bagian atas"
+            "text": "lengan atas atau siku tangan"
           },
           {
             "key": "D",
-            "text": "siku lengan"
+            "text": "telapak atau kaki bagian dalam"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 12,
@@ -5984,22 +5986,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kedua lengan lurus rapat ke depan mengapit telinga (streamline)"
-          },
-          {
-            "key": "B",
-            "text": "kedua lengan direntangkan lebar ke samping"
-          },
-          {
-            "key": "C",
             "text": "kepala mendongak tinggi ke atas sepanjang waktu"
           },
           {
+            "key": "B",
+            "text": "kedua lengan lurus rapat ke depan mengapit telinga"
+          },
+          {
+            "key": "C",
+            "text": "kedua lutut ditekuk rapat ke arah bagian perut"
+          },
+          {
             "key": "D",
-            "text": "kedua lutut ditekuk rapat ke perut"
+            "text": "kedua lengan direntangkan lebar ke arah samping"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 13,
@@ -6011,15 +6013,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "berlari kencang di pinggir kolam yang licin"
+            "text": "langsung melompat ke kolam terdalam"
           },
           {
             "key": "C",
-            "text": "makan makanan berat hingga kenyang"
+            "text": "berlari kencang di pinggir kolam yang licin"
           },
           {
             "key": "D",
-            "text": "langsung melompat ke kolam terdalam"
+            "text": "makan makanan berat hingga kenyang"
           }
         ],
         "correctKey": "A"
@@ -6034,18 +6036,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "usaha (effort awareness)"
+            "text": "hubungan (relationship awareness)"
           },
           {
             "key": "C",
-            "text": "hubungan (relationship awareness)"
+            "text": "usaha (effort awareness)"
           },
           {
             "key": "D",
             "text": "waktu istirahat"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 15,
@@ -6053,22 +6055,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ringan atau lembut"
-          },
-          {
-            "key": "B",
-            "text": "sekuat tenaga tanpa kendali"
-          },
-          {
-            "key": "C",
             "text": "sangat lambat hingga bola berhenti"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "ringan atau lembut"
+          },
+          {
+            "key": "C",
             "text": "kaku dan terputus-putus"
+          },
+          {
+            "key": "D",
+            "text": "sekuat tenaga tanpa kendali"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 16,
@@ -6076,22 +6078,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ruang"
+            "text": "keseimbangan"
           },
           {
             "key": "B",
-            "text": "usaha"
+            "text": "ruang"
           },
           {
             "key": "C",
-            "text": "hubungan"
+            "text": "usaha"
           },
           {
             "key": "D",
-            "text": "keseimbangan"
+            "text": "hubungan"
           }
         ],
-        "correctKey": "C"
+        "correctKey": "D"
       },
       {
         "number": 17,
@@ -6099,22 +6101,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "menyebar mencari ruang kosong dan melakukan operan cepat menuju gawang lawan"
+            "text": "berkumpul bersama di depan area gawang tim sendiri"
           },
           {
             "key": "B",
-            "text": "berkumpul semua di depan gawang sendiri"
+            "text": "menendang bola keluar garis lapangan secara berulang"
           },
           {
             "key": "C",
-            "text": "menendang bola keluar lapangan terus-menerus"
+            "text": "menyebar mencari ruang kosong dan mengoper cepat ke depan"
           },
           {
             "key": "D",
-            "text": "membiarkan lawan menguasai bola dengan bebas"
+            "text": "membiarkan pemain lawan menguasai bola dengan bebas"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 18,
@@ -6122,19 +6124,19 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "menutup ruang gerak lawan dan merebut bola secara sportif"
+            "text": "menutup ruang gerak lawan dan merebut bola sportif"
           },
           {
             "key": "B",
-            "text": "mencetak gol ke gawang sendiri"
+            "text": "meninggalkan area pertahanan belakang tanpa penjagaan"
           },
           {
             "key": "C",
-            "text": "meninggalkan area pertahanan tanpa penjagaan"
+            "text": "melakukan dorongan keras terhadap pemain lawan main"
           },
           {
             "key": "D",
-            "text": "melakukan pelanggaran keras terhadap lawan"
+            "text": "mengarahkan bola masuk ke dalam gawang tim sendiri"
           }
         ],
         "correctKey": "A"
@@ -6145,22 +6147,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "menjaga ketertiban, keamanan pemain, dan menciptakan keadilan (fair play)"
+            "text": "menguntungkan salah satu tim yang paling kuat saja"
           },
           {
             "key": "B",
-            "text": "menyulitkan pemain pemula agar tidak ikut bermain"
+            "text": "menyulitkan pemain pemula agar tidak ikut bertanding"
           },
           {
             "key": "C",
-            "text": "membuat pertandingan cepat berakhir dengan keributan"
+            "text": "membuat jalannya pertandingan cepat selesai lebih awal"
           },
           {
             "key": "D",
-            "text": "menguntungkan salah satu tim saja"
+            "text": "menjaga ketertiban, keamanan, dan keadilan bermain"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 20,
@@ -6168,22 +6170,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "invasi (menyerang wilayah lawan)"
-          },
-          {
-            "key": "B",
             "text": "net atau jaring"
           },
           {
+            "key": "B",
+            "text": "invasi wilayah"
+          },
+          {
             "key": "C",
-            "text": "lapangan dan pemukul"
+            "text": "lapangan pemukul"
           },
           {
             "key": "D",
-            "text": "bela diri"
+            "text": "bela diri tradisi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 21,
@@ -6191,22 +6193,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "invasi"
-          },
-          {
-            "key": "B",
             "text": "net atau jaring"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "pemukul"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "atletik"
+          },
+          {
+            "key": "D",
+            "text": "invasi"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "A"
       },
       {
         "number": 22,
@@ -6214,22 +6216,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "menyesuaikan aturan, alat, atau ukuran lapangan agar lebih mudah, aman, dan menarik"
+            "text": "melarang sebagian siswa kelas lima ikut bermain"
           },
           {
             "key": "B",
-            "text": "menghapus seluruh aturan keselamatan dalam bermain"
+            "text": "menghapus seluruh aturan keselamatan saat bermain"
           },
           {
             "key": "C",
-            "text": "mewajibkan siswa memakai peralatan standar atlet profesional yang berat"
+            "text": "menyesuaikan aturan dan alat agar aman dan mudah"
           },
           {
             "key": "D",
-            "text": "melarang siswa perempuan ikut bermain"
+            "text": "mewajibkan siswa memakai peralatan standar atlet berat"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 23,
@@ -6237,22 +6239,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "terbuka dan ramah bagi semua siswa tanpa membeda-bedakan kemampuan"
+            "text": "hanya boleh diikuti oleh siswa yang paling mahir"
           },
           {
             "key": "B",
-            "text": "hanya boleh diikuti oleh siswa yang paling mahir saja"
+            "text": "khusus dirancang bagi siswa bertubuh paling tinggi"
           },
           {
             "key": "C",
-            "text": "khusus untuk siswa yang bertubuh tinggi"
+            "text": "dimainkan secara individu tanpa membutuhkan kerja sama"
           },
           {
             "key": "D",
-            "text": "dimainkan secara individu tanpa kerja sama"
+            "text": "terbuka dan ramah bagi semua kemampuan siswa"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 24,
@@ -6260,22 +6262,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mengganti bola kulit keras dengan bola plastik atau bola spons yang ringan"
+            "text": "meninggikan tiang net lapangan hingga empat meter"
           },
           {
             "key": "B",
-            "text": "menggunakan bola besi yang berat"
+            "text": "mengganti bola kulit keras dengan bola plastik ringan"
           },
           {
             "key": "C",
-            "text": "meninggikan net hingga 4 meter"
+            "text": "mempersempit ukuran lapangan menjadi satu meter saja"
           },
           {
             "key": "D",
-            "text": "mempersempit lapangan menjadi 1 meter"
+            "text": "menggunakan bola berbahan besi padat yang sangat berat"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 25,
@@ -6283,22 +6285,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "menguji coba permainan dan memperbaiki aturan jika dirasa kurang adil"
+            "text": "membubarkan anggota kelompok sebelum jam olahraga"
           },
           {
             "key": "B",
-            "text": "menyimpan rancangan di tas tanpa pernah dimainkan"
+            "text": "menyimpan catatan aturan di tas tanpa pernah dicoba"
           },
           {
             "key": "C",
-            "text": "menyembunyikan aturan dari kelompok lain"
+            "text": "menguji coba dan memperbaiki aturan yang kurang adil"
           },
           {
             "key": "D",
-            "text": "membubarkan kelompok sebelum bermain"
+            "text": "menyembunyikan daftar aturan dari kelompok belajar lain"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 26,
@@ -6329,22 +6331,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mulut ketika kepala berada di atas permukaan air"
+            "text": "mulut ketika tubuh berada di dasar kolam"
           },
           {
             "key": "B",
-            "text": "hidung ketika kepala berada di dalam air"
+            "text": "mulut ketika kepala berada di atas air"
           },
           {
             "key": "C",
-            "text": "mulut ketika berada di dasar kolam"
+            "text": "hidung ketika meluncur cepat di dasar kolam"
           },
           {
             "key": "D",
-            "text": "telinga saat meluncur"
+            "text": "hidung ketika kepala berada di dalam air"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 28,
@@ -6352,22 +6354,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "mengayunkan kedua kaki naik-turun secara bergantian dari pangkal paha"
+            "text": "menekuk kedua lutut tinggi ke atas hingga permukaan air"
           },
           {
             "key": "B",
-            "text": "menendang kedua kaki ke samping secara bersamaan seperti katak"
+            "text": "menendang kedua kaki ke samping bersamaan seperti gerakan katak"
           },
           {
             "key": "C",
-            "text": "merapatkan kedua kaki tanpa digerakkan"
+            "text": "mengayunkan kedua kaki naik-turun bergantian dari pangkal paha"
           },
           {
             "key": "D",
-            "text": "menekuk kedua lutut ke atas permukaan air"
+            "text": "merapatkan kedua kaki lurus ke belakang tanpa digerakkan"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 29,
@@ -6375,22 +6377,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "zigzag"
-          },
-          {
-            "key": "B",
             "text": "diam di tempat"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "duduk bersila"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "berbaring"
+          },
+          {
+            "key": "D",
+            "text": "zigzag"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 30,
@@ -6402,15 +6404,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "kekuatan mengangkat beban berat"
-          },
-          {
-            "key": "C",
             "text": "teknik berenang gaya dada"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "kemampuan melempar jarak jauh"
+          },
+          {
+            "key": "D",
+            "text": "kekuatan mengangkat beban berat"
           }
         ],
         "correctKey": "A"
@@ -6458,22 +6460,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "proporsi"
-          },
-          {
-            "key": "B",
-            "text": "repetisi warna"
-          },
-          {
-            "key": "C",
             "text": "titik hilang"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "lipatan"
+          },
+          {
+            "key": "C",
+            "text": "repetisi warna"
+          },
+          {
+            "key": "D",
+            "text": "proporsi"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "D",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada pelajaran Seni Rupa, Galih menggambar suasana halaman sekolahnya. Ia menggambar deretan pohon dan pot bunga yang berjajar rapi di sepanjang jalan setapak dengan jarak yang teratur. Galih menggambar ukuran pohon jauh lebih tinggi daripada tanaman bunga di bawahnya agar terlihat wajar. Untuk memberi kesan permukaan kulit batang pohon yang kasar pada kertas gambarnya yang halus, Galih menggunakan teknik arsiran gelap terang."
       },
@@ -6483,7 +6485,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "nyata"
+            "text": "padat"
           },
           {
             "key": "B",
@@ -6491,11 +6493,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "cair"
+            "text": "nyata"
           },
           {
             "key": "D",
-            "text": "padat"
+            "text": "cair"
           }
         ],
         "correctKey": "B",
@@ -6508,11 +6510,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "gelap terang"
+            "text": "bidang datar"
           },
           {
             "key": "B",
-            "text": "bidang datar"
+            "text": "gelap terang"
           },
           {
             "key": "C",
@@ -6523,7 +6525,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "garis putus-putus"
           }
         ],
-        "correctKey": "A",
+        "correctKey": "B",
         "passageTitle": "Teks Bacaan untuk Soal Nomor 1–4",
         "passageText": "Pada pelajaran Seni Rupa, Galih menggambar suasana halaman sekolahnya. Ia menggambar deretan pohon dan pot bunga yang berjajar rapi di sepanjang jalan setapak dengan jarak yang teratur. Galih menggambar ukuran pohon jauh lebih tinggi daripada tanaman bunga di bawahnya agar terlihat wajar. Untuk memberi kesan permukaan kulit batang pohon yang kasar pada kertas gambarnya yang halus, Galih menggunakan teknik arsiran gelap terang."
       },
@@ -6533,22 +6535,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "garis"
-          },
-          {
-            "key": "B",
-            "text": "titik (bintik)"
-          },
-          {
-            "key": "C",
             "text": "bidang"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "ruang"
+          },
+          {
+            "key": "C",
+            "text": "garis"
+          },
+          {
+            "key": "D",
+            "text": "titik (bintik)"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 6,
@@ -6556,22 +6558,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "membentuk garis"
+            "text": "menghilangkan wujud objek"
           },
           {
             "key": "B",
-            "text": "membuat pola dan hiasan"
+            "text": "memberi tekstur permukaan"
           },
           {
             "key": "C",
-            "text": "memberi tekstur pada gambar"
+            "text": "membentuk garis gambar"
           },
           {
             "key": "D",
-            "text": "menghilangkan seluruh bentuk objek"
+            "text": "membuat pola dan hiasan"
           }
         ],
-        "correctKey": "D"
+        "correctKey": "A"
       },
       {
         "number": 7,
@@ -6579,22 +6581,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "garis"
-          },
-          {
-            "key": "B",
             "text": "warna"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "tekstur"
+          },
+          {
+            "key": "C",
+            "text": "garis"
           },
           {
             "key": "D",
             "text": "volume"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 8,
@@ -6602,22 +6604,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "bentuk"
-          },
-          {
-            "key": "B",
-            "text": "bidang"
-          },
-          {
-            "key": "C",
             "text": "titik"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "gelap terang"
+          },
+          {
+            "key": "C",
+            "text": "bentuk"
+          },
+          {
+            "key": "D",
+            "text": "bidang"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 9,
@@ -6625,7 +6627,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "bidang"
+            "text": "bintik"
           },
           {
             "key": "B",
@@ -6633,11 +6635,11 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "garis"
+            "text": "bidang"
           },
           {
             "key": "D",
-            "text": "bintik"
+            "text": "garis"
           }
         ],
         "correctKey": "B"
@@ -6671,22 +6673,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "hijau"
-          },
-          {
-            "key": "B",
-            "text": "oranye"
-          },
-          {
-            "key": "C",
             "text": "ungu"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "biru tua"
+          },
+          {
+            "key": "C",
+            "text": "oranye"
+          },
+          {
+            "key": "D",
+            "text": "hijau"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 12,
@@ -6694,22 +6696,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "tekstur"
+            "text": "komposisi"
           },
           {
             "key": "B",
-            "text": "irama"
+            "text": "tekstur"
           },
           {
             "key": "C",
-            "text": "proporsi"
+            "text": "irama"
           },
           {
             "key": "D",
-            "text": "komposisi"
+            "text": "proporsi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 13,
@@ -6721,18 +6723,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "nyata"
-          },
-          {
-            "key": "C",
             "text": "bayangan"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "maya"
+          },
+          {
+            "key": "D",
+            "text": "nyata"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 14,
@@ -6740,22 +6742,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "kesatuan (unity)"
-          },
-          {
-            "key": "B",
-            "text": "penekanan (emphasis)"
-          },
-          {
-            "key": "C",
             "text": "ritme (rhythm)"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "gradasi"
+          },
+          {
+            "key": "C",
+            "text": "kesatuan (unity)"
+          },
+          {
+            "key": "D",
+            "text": "penekanan (emphasis)"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 15,
@@ -6767,15 +6769,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "keseimbangan simetris"
+            "text": "pengulangan murni"
           },
           {
             "key": "C",
-            "text": "kesatuan"
+            "text": "keseimbangan simetris"
           },
           {
             "key": "D",
-            "text": "pengulangan murni"
+            "text": "kesatuan"
           }
         ],
         "correctKey": "A"
@@ -6786,22 +6788,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ritme (irama)"
-          },
-          {
-            "key": "B",
             "text": "proporsi"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "gelap terang"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "tekstur nyata"
+          },
+          {
+            "key": "D",
+            "text": "ritme (irama)"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 17,
@@ -6809,22 +6811,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "susunan jendela yang berjajar teratur pada gedung sekolah"
-          },
-          {
-            "key": "B",
-            "text": "sebuah batu tunggal di tengah lapangan luas"
-          },
-          {
-            "key": "C",
             "text": "tumpukan sampah yang berserakan tidak beraturan"
           },
           {
-            "key": "D",
+            "key": "B",
+            "text": "susunan jendela yang berjajar teratur pada gedung sekolah"
+          },
+          {
+            "key": "C",
             "text": "selembar kertas putih polos tanpa gambar"
+          },
+          {
+            "key": "D",
+            "text": "sebuah batu tunggal di tengah lapangan luas"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 18,
@@ -6832,19 +6834,19 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "repetitif (pengulangan murni)"
+            "text": "repetitif berulang"
           },
           {
             "key": "B",
-            "text": "alternatif (selang-seling)"
+            "text": "acak tidak beraturan"
           },
           {
             "key": "C",
-            "text": "progresif (gradasi)"
+            "text": "alternatif selang-seling"
           },
           {
             "key": "D",
-            "text": "acak"
+            "text": "progresif bertingkat"
           }
         ],
         "correctKey": "A"
@@ -6859,18 +6861,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "alternatif"
+            "text": "progresif"
           },
           {
             "key": "C",
-            "text": "progresif"
+            "text": "alternatif"
           },
           {
             "key": "D",
             "text": "sentral"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "C"
       },
       {
         "number": 20,
@@ -6878,22 +6880,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "progresif"
-          },
-          {
-            "key": "B",
-            "text": "repetitif"
-          },
-          {
-            "key": "C",
             "text": "alternatif"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "simetris"
+          },
+          {
+            "key": "C",
+            "text": "repetitif"
+          },
+          {
+            "key": "D",
+            "text": "progresif"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 21,
@@ -6901,22 +6903,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "proporsi"
+            "text": "gradasi"
           },
           {
             "key": "B",
-            "text": "komposisi"
+            "text": "proporsi"
           },
           {
             "key": "C",
-            "text": "tekstur"
+            "text": "komposisi"
           },
           {
             "key": "D",
-            "text": "gradasi"
+            "text": "tekstur"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 22,
@@ -6924,22 +6926,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "ukuran kepalanya digambar jauh lebih besar daripada badannya"
+            "text": "ukuran lengan seimbang dengan panjang keseluruhan tubuhnya"
           },
           {
             "key": "B",
-            "text": "ukuran tangan seimbang dengan panjang tubuhnya"
+            "text": "ukuran sepatu yang dipakai sesuai dengan ukuran kakinya"
           },
           {
             "key": "C",
-            "text": "ukuran sepatu sesuai dengan ukuran kakinya"
+            "text": "ukuran kepala digambar jauh lebih besar dari badannya"
           },
           {
             "key": "D",
-            "text": "ukuran mata kanan dan kiri sama besar"
+            "text": "ukuran mata kanan dan kiri digambar sama besar seimbang"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 23,
@@ -6951,15 +6953,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "Garis Cakrawala"
-          },
-          {
-            "key": "C",
             "text": "Warna Tersier"
           },
           {
-            "key": "D",
+            "key": "C",
             "text": "Bidang Datar"
+          },
+          {
+            "key": "D",
+            "text": "Garis Cakrawala"
           }
         ],
         "correctKey": "A"
@@ -6970,22 +6972,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "komposisi"
+            "text": "arsiran"
           },
           {
             "key": "B",
-            "text": "proporsi"
+            "text": "komposisi"
           },
           {
             "key": "C",
-            "text": "tekstur"
+            "text": "proporsi"
           },
           {
             "key": "D",
-            "text": "arsiran"
+            "text": "tekstur"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 25,
@@ -6993,22 +6995,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "simetris"
-          },
-          {
-            "key": "B",
             "text": "asimetris"
           },
           {
-            "key": "C",
+            "key": "B",
             "text": "sentral"
+          },
+          {
+            "key": "C",
+            "text": "simetris"
           },
           {
             "key": "D",
             "text": "diagonal"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       },
       {
         "number": 26,
@@ -7016,22 +7018,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "simetris"
-          },
-          {
-            "key": "B",
-            "text": "asimetris"
-          },
-          {
-            "key": "C",
             "text": "terpusat"
           },
           {
-            "key": "D",
+            "key": "B",
             "text": "sejajar"
+          },
+          {
+            "key": "C",
+            "text": "simetris"
+          },
+          {
+            "key": "D",
+            "text": "asimetris"
           }
         ],
-        "correctKey": "B"
+        "correctKey": "D"
       },
       {
         "number": 27,
@@ -7043,15 +7045,15 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "B",
-            "text": "asimetris"
+            "text": "menyebar"
           },
           {
             "key": "C",
-            "text": "pinggir"
+            "text": "asimetris"
           },
           {
             "key": "D",
-            "text": "menyebar"
+            "text": "pinggir"
           }
         ],
         "correctKey": "A"
@@ -7062,11 +7064,11 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "melakukan pengamatan terhadap perbandingan ukuran asli benda"
+            "text": "langsung mewarnai seluruh kertas dengan spidol hitam"
           },
           {
             "key": "B",
-            "text": "langsung mewarnai seluruh kertas dengan spidol hitam"
+            "text": "melakukan pengamatan terhadap perbandingan ukuran asli benda"
           },
           {
             "key": "C",
@@ -7077,7 +7079,7 @@ export const SUBJECTS: ExamSubject[] = [
             "text": "menggunting kertas gambar menjadi beberapa bagian"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "B"
       },
       {
         "number": 29,
@@ -7085,22 +7087,22 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "tipis agar mudah dihapus jika ada kesalahan proporsi"
+            "text": "berwarna merah terang dengan spidol permanen tebal"
           },
           {
             "key": "B",
-            "text": "sangat tebal dan ditekan kuat hingga kertas robek"
+            "text": "tidak beraturan hingga keluar dari batas tepi kertas"
           },
           {
             "key": "C",
-            "text": "berwarna merah menyala"
+            "text": "sangat tebal dan ditekan kuat hingga kertasnya robek"
           },
           {
             "key": "D",
-            "text": "tidak beraturan di luar kertas"
+            "text": "tipis agar mudah dihapus saat memperbaiki proporsi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "D"
       },
       {
         "number": 30,
@@ -7108,7 +7110,7 @@ export const SUBJECTS: ExamSubject[] = [
         "options": [
           {
             "key": "A",
-            "text": "gradasi"
+            "text": "tekstur"
           },
           {
             "key": "B",
@@ -7116,17 +7118,18 @@ export const SUBJECTS: ExamSubject[] = [
           },
           {
             "key": "C",
-            "text": "repetisi"
+            "text": "gradasi"
           },
           {
             "key": "D",
-            "text": "tekstur"
+            "text": "repetisi"
           }
         ],
-        "correctKey": "A"
+        "correctKey": "C"
       }
     ]
-  }
+  },
+  ...EXTRA_SUBJECTS,
 ];
 
 export function getSubjectById(id: string): ExamSubject | undefined {

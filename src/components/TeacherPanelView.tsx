@@ -585,7 +585,9 @@ export const TeacherPanelView: React.FC<TeacherPanelViewProps> = ({
           }`}
         >
           <MapIcon className="w-4 h-4" />
-          <span>Peta Soal &amp; Pembahasan Lengkap (300 Soal)</span>
+          <span>
+            Peta Soal &amp; Pembahasan Lengkap ({SUBJECTS.reduce((sum, s) => sum + s.questions.length, 0)} Soal)
+          </span>
         </button>
         <button
           type="button"

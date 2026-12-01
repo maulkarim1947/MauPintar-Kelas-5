@@ -275,7 +275,7 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
             className="mc-btn mc-btn-emerald px-3.5 py-2 text-xs no-print"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Cetak Semua 10 Mapel (PDF)</span>
+            <span>Cetak Semua {STUDY_MODULES.length} Mapel (PDF)</span>
           </button>
         </div>
 

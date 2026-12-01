@@ -10,6 +10,10 @@ import {
   Star,
   Activity,
   Palette,
+  Music,
+  Footprints,
+  Drama,
+  Cpu,
   Play,
   Clock,
   Layers,
@@ -55,6 +59,14 @@ function SubjectIcon({ iconKey }: { iconKey: string }) {
       return <Activity className={cls} />;
     case "palette":
       return <Palette className={cls} />;
+    case "music":
+      return <Music className={cls} />;
+    case "dance":
+      return <Footprints className={cls} />;
+    case "theater":
+      return <Drama className={cls} />;
+    case "cpu":
+      return <Cpu className={cls} />;
     default:
       return <BookOpen className={cls} />;
   }
@@ -188,7 +200,7 @@ export const SubjectGrid: React.FC<SubjectGridProps> = ({
               Target Ketuntasan KKM 75 · Pengawas Kejujuran Aktif
             </p>
             <p className="font-pixel text-base">
-              10 Mapel · 300 Soal Terkurasi
+              {subjects.length} Mapel · {subjects.reduce((sum, s) => sum + s.questions.length, 0)} Soal Terkurasi
             </p>
           </div>
         </div>

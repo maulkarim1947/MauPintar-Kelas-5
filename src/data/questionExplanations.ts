@@ -1,3 +1,5 @@
+import { EXTRA_EXPLANATIONS } from "./extraExplanations";
+
 export interface QuestionExplanation {
   bab: string;
   pembahasan: string;
@@ -1222,7 +1224,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
   "senirupa:30": {
     bab: "Unit 3 & 4 · Proporsi, Komposisi & Langkah Sketsa",
     pembahasan: "Perubahan warna secara bertahap dari warna gelap ke warna terang atau sebaliknya disebut gradasi."
-  }
+  },
+  ...EXTRA_EXPLANATIONS,
 };
 
 export function getExplanation(subjectId: string, questionNumber: number): QuestionExplanation {
