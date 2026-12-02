@@ -196,6 +196,12 @@
   body {
     background: #FFFFFF !important;
     background-image: none !important;
+    font-size: 11pt !important;
+    line-height: 1.05 !important;
+  }
+  p, li, td, th {
+    font-size: 11pt !important;
+    line-height: 1.08 !important;
   }
   header, footer, .no-print {
     display: none !important;

@@ -256,148 +256,112 @@ interface LayoutScale {
 
 const LAYOUT_PRESETS: LayoutScale[] = [
   {
-    bodySize: 15.2,
-    bodyLH: 20.5,
-    pointGap: 5,
-    headingSize: 17,
-    summarySize: 13.5,
-    summaryLH: 18,
-    tableSize: 13.5,
-    tableLH: 17.5,
-    tablePadY: 5,
-    tipSize: 13.8,
-    tipLH: 18,
-    refSize: 12.8,
-    refLH: 17,
-    sectionGap: 14,
-    mapSize: 13.5,
-    mapLH: 17.5,
-  },
-  {
-    bodySize: 14.2,
-    bodyLH: 18.8,
-    pointGap: 4,
-    headingSize: 16,
-    summarySize: 12.8,
-    summaryLH: 16.5,
-    tableSize: 12.8,
-    tableLH: 16.2,
-    tablePadY: 4,
-    tipSize: 13,
-    tipLH: 17,
-    refSize: 12.2,
-    refLH: 16,
-    sectionGap: 11,
-    mapSize: 12.8,
-    mapLH: 16.2,
-  },
-  {
-    bodySize: 13.4,
-    bodyLH: 17.5,
-    pointGap: 3,
-    headingSize: 15,
-    summarySize: 12.2,
-    summaryLH: 15.5,
-    tableSize: 12.2,
-    tableLH: 15.2,
+    bodySize: 17.5,
+    bodyLH: 19.2,
+    pointGap: 2.5,
+    headingSize: 18,
+    summarySize: 14.5,
+    summaryLH: 16.2,
+    tableSize: 16.5,
+    tableLH: 18.2,
     tablePadY: 3.5,
-    tipSize: 12.4,
-    tipLH: 16,
+    tipSize: 14.8,
+    tipLH: 16.5,
+    refSize: 13.5,
+    refLH: 15.2,
+    sectionGap: 10,
+    mapSize: 14.2,
+    mapLH: 15.8,
+  },
+  {
+    bodySize: 16.0,
+    bodyLH: 17.6,
+    pointGap: 2,
+    headingSize: 16.8,
+    summarySize: 13.5,
+    summaryLH: 15.0,
+    tableSize: 15.2,
+    tableLH: 16.8,
+    tablePadY: 3,
+    tipSize: 13.8,
+    tipLH: 15.4,
+    refSize: 12.6,
+    refLH: 14.2,
+    sectionGap: 8,
+    mapSize: 13.2,
+    mapLH: 14.8,
+  },
+  {
+    bodySize: 14.8,
+    bodyLH: 16.4,
+    pointGap: 1.8,
+    headingSize: 15.6,
+    summarySize: 12.6,
+    summaryLH: 14.0,
+    tableSize: 14.0,
+    tableLH: 15.5,
+    tablePadY: 2.5,
+    tipSize: 12.8,
+    tipLH: 14.2,
     refSize: 11.8,
-    refLH: 15,
-    sectionGap: 9,
-    mapSize: 12.2,
-    mapLH: 15.2,
+    refLH: 13.2,
+    sectionGap: 7,
+    mapSize: 12.4,
+    mapLH: 13.8,
+  },
+  {
+    bodySize: 13.6,
+    bodyLH: 15.0,
+    pointGap: 1.5,
+    headingSize: 14.6,
+    summarySize: 11.8,
+    summaryLH: 13.2,
+    tableSize: 13.0,
+    tableLH: 14.4,
+    tablePadY: 2.2,
+    tipSize: 12.0,
+    tipLH: 13.4,
+    refSize: 11.2,
+    refLH: 12.6,
+    sectionGap: 6,
+    mapSize: 11.6,
+    mapLH: 13.0,
   },
   {
     bodySize: 12.6,
-    bodyLH: 16.2,
-    pointGap: 2.5,
-    headingSize: 14.5,
-    summarySize: 11.6,
-    summaryLH: 14.5,
-    tableSize: 11.5,
-    tableLH: 14.2,
-    tablePadY: 3,
-    tipSize: 11.8,
-    tipLH: 15,
-    refSize: 11.2,
-    refLH: 14.2,
-    sectionGap: 8,
-    mapSize: 11.6,
-    mapLH: 14.4,
-  },
-  {
-    bodySize: 11.8,
-    bodyLH: 15,
-    pointGap: 2,
-    headingSize: 13.8,
-    summarySize: 11,
-    summaryLH: 13.8,
-    tableSize: 10.8,
-    tableLH: 13.2,
-    tablePadY: 2.5,
-    tipSize: 11.2,
-    tipLH: 14,
-    refSize: 10.8,
-    refLH: 13.5,
-    sectionGap: 6,
-    mapSize: 11,
-    mapLH: 13.5,
-  },
-  {
-    bodySize: 10.8,
-    bodyLH: 13.8,
-    pointGap: 1.5,
-    headingSize: 12.8,
-    summarySize: 10.4,
-    summaryLH: 13,
-    tableSize: 10.2,
-    tableLH: 12.5,
-    tablePadY: 2,
-    tipSize: 10.6,
-    tipLH: 13.2,
-    refSize: 10.2,
-    refLH: 12.8,
-    sectionGap: 5,
-    mapSize: 10.4,
-    mapLH: 12.8,
-  },
-  {
-    bodySize: 10.0,
-    bodyLH: 12.6,
+    bodyLH: 14.0,
     pointGap: 1.2,
-    headingSize: 12.2,
-    summarySize: 9.8,
-    summaryLH: 12.2,
-    tableSize: 9.6,
-    tableLH: 11.8,
-    tablePadY: 1.8,
-    tipSize: 10.0,
-    tipLH: 12.4,
-    refSize: 9.8,
-    refLH: 12.0,
-    sectionGap: 4,
-    mapSize: 9.8,
-    mapLH: 12.0,
+    headingSize: 13.6,
+    summarySize: 11.2,
+    summaryLH: 12.5,
+    tableSize: 12.0,
+    tableLH: 13.3,
+    tablePadY: 2,
+    tipSize: 11.2,
+    tipLH: 12.5,
+    refSize: 10.6,
+    refLH: 11.8,
+    sectionGap: 5,
+    mapSize: 11.0,
+    mapLH: 12.2,
   },
   {
-    bodySize: 9.2,
-    bodyLH: 11.6,
+    bodySize: 11.4,
+    bodyLH: 12.8,
     pointGap: 1,
-    headingSize: 11.4,
-    summarySize: 9.2,
-    summaryLH: 11.4,
-    tableSize: 9.0,
-    tableLH: 11.0,
-    tablePadY: 1.5,
-    tipSize: 9.2,
-    tipLH: 11.5,
-    refSize: 9.0,
+    headingSize: 12.6,
+    summarySize: 10.4,
+    summaryLH: 11.6,
+    tableSize: 11.0,
+    tableLH: 12.2,
+    tablePadY: 1.8,
+    tipSize: 10.5,
+    tipLH: 11.8,
+    refSize: 10.0,
     refLH: 11.2,
-    sectionGap: 3.5,
-    mapSize: 9.2,
-    mapLH: 11.2,
+    sectionGap: 4,
+    mapSize: 10.2,
+    mapLH: 11.4,
   },
 ];
 
@@ -581,11 +545,15 @@ function drawChapterBlock(
   }
   cursor += summaryLines.length * s.summaryLH + 6;
 
-  // ALL Key Points (numbered cleanly)
+  // Table FIRST (core memorization focus)
+  if (chap.table) {
+    cursor = drawTableBlock(ctx, chap.table, cursor, s, measureOnly);
+  }
+
+  // Concise 1-breath memory points
   for (let i = 0; i < chap.keyPoints.length; i++) {
     const numStr = `${i + 1}.`;
-    ctx.font = fontStr(800, s.bodySize);
-    const numColW = 28;
+    const numColW = 24;
     ctx.font = fontStr(500, s.bodySize);
     const ptLines = wrapTextLines(ctx, chap.keyPoints[i], CONTENT_W - numColW - 8);
 
@@ -603,18 +571,13 @@ function drawChapterBlock(
     cursor += Math.max(1, ptLines.length) * s.bodyLH + s.pointGap;
   }
 
-  cursor += 4;
-
-  // Table if present
-  if (chap.table) {
-    cursor = drawTableBlock(ctx, chap.table, cursor, s, measureOnly);
-  }
+  cursor += 3;
 
   // Exam Tip Box
   ctx.font = fontStr(700, s.tipSize);
-  const tipPrefix = "TIPS MENJAWAB SOAL: ";
+  const tipPrefix = "KUNCI SOAL: ";
   const fullTipLines = wrapTextLines(ctx, `${tipPrefix}${chap.examTip}`, CONTENT_W - 24);
-  const tipH = fullTipLines.length * s.tipLH + 14;
+  const tipH = fullTipLines.length * s.tipLH + 12;
   if (!measureOnly) {
     drawRoundedOrBox(ctx, MARGIN_X, cursor, CONTENT_W, tipH, COLOR_AMBER_SOFT, COLOR_GOLD, 1.5);
     fullTipLines.forEach((line, idx) => {

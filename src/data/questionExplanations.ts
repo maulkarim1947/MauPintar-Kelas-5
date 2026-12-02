@@ -104,24 +104,24 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Hak dan kewajiban harus dilaksanakan secara seimbang dengan mendahulukan kewajiban sebelum menuntut hak."
   },
   "pancasila:25": {
-    bab: "Bab 2 · Norma, Hak, Kewajiban & Musyawarah",
-    pembahasan: "Musyawarah merupakan cara mengambil keputusan bersama melalui perundingan dengan saling menghargai pendapat demi mencapai kesepakatan (mufakat)."
+    bab: "Bab 3 · Keragaman Budaya & Bhinneka Tunggal Ika",
+    pembahasan: "Semboyan Bhinneka Tunggal Ika berasal dari Kitab Sutasoma karangan Mpu Tantular pada masa Kerajaan Majapahit yang berarti berbeda-beda tetapi tetap satu jua."
   },
   "pancasila:26": {
-    bab: "Bab 2 · Norma, Hak, Kewajiban & Musyawarah",
-    pembahasan: "Musyawarah mencegah terjadinya konflik dan perpecahan karena keputusan lahir dari kesepakatan bersama yang adil."
+    bab: "Bab 3 · Keragaman Budaya & Bhinneka Tunggal Ika",
+    pembahasan: "Sesuai tabel rumah adat Nusantara, Tongkonan merupakan rumah adat Suku Toraja di Sulawesi Selatan, sedangkan Honai berasal dari Provinsi Papua."
   },
   "pancasila:27": {
-    bab: "Bab 2 · Norma, Hak, Kewajiban & Musyawarah",
-    pembahasan: "Etika bermusyawarah menuntut setiap anggota menerima hasil keputusan bersama dengan lapang dada dan melaksanakannya penuh tanggung jawab."
+    bab: "Bab 3 · Keragaman Budaya & Bhinneka Tunggal Ika",
+    pembahasan: "Tari Remo adalah tarian khas Jawa Timur. Sikap pelajar Pancasila menghadapi keragaman budaya adalah saling menghormati serta ikut melestarikan tradisi daerah."
   },
   "pancasila:28": {
-    bab: "Bab 2 · Norma, Hak, Kewajiban & Musyawarah",
-    pembahasan: "Rapat RT/RW untuk merencanakan kerja bakti kampung adalah contoh musyawarah di lingkungan masyarakat, sedangkan piket dan ketua kelas di lingkungan sekolah."
+    bab: "Bab 4 · Aku dan Lingkungan Sekitarku (NKRI)",
+    pembahasan: "Sesuai Pasal 1 Ayat (1) UUD NRI Tahun 1945, Negara Indonesia adalah Negara Kesatuan yang berbentuk Republik."
   },
   "pancasila:29": {
-    bab: "Bab 2 · Norma, Hak, Kewajiban & Musyawarah",
-    pembahasan: "Landasan utama musyawarah untuk mencapai mufakat adalah Pancasila sila ke-4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan."
+    bab: "Bab 4 · Aku dan Lingkungan Sekitarku (NKRI)",
+    pembahasan: "Sebagai bagian dari Kabupaten Sidoarjo dan Jawa Timur dalam NKRI, wujud nyata bela negara siswa di sekolah ialah tekun belajar, disiplin, dan menjaga persatuan."
   },
   "pancasila:30": {
     bab: "Bab 2 · Norma, Hak, Kewajiban & Musyawarah",
@@ -234,16 +234,16 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Lawan kata dari 'in front of' (di depan) adalah 'behind' (di belakang)."
   },
   "inggris:27": {
-    bab: "Unit 5 & Modul · Public Places & Prepositions",
-    pembahasan: "Respons baku dan sopan untuk membalas ucapan terima kasih ('Thank you so much...') adalah 'You're welcome.'"
+    bab: "Unit 7–8 · Comparison Degree (Comparative)",
+    pembahasan: "Sesuai tabel tinggi badan, Bagas (152 cm) lebih tinggi daripada Rani (145 cm). Bentuk comparative dari kata sifat pendek 'tall' adalah 'taller' (taller than)."
   },
   "inggris:28": {
-    bab: "Unit 4 & Modul · Kitchen Utensils & Recipes",
-    pembahasan: "Alat dapur untuk memarut (to grate) keju atau kelapa disebut parutan atau 'grater'."
+    bab: "Unit 7–8 · Comparison Degree (Superlative)",
+    pembahasan: "Dari tabel harga, tas ransel Rp120.000 paling mahal dibanding penggaris Rp8.000 dan penghapus Rp3.000. Kata sifat panjang 'expensive' (3 suku kata) memakai 'the most expensive'."
   },
   "inggris:29": {
-    bab: "Unit 1–3 · Fruits, Quantifiers & Market",
-    pembahasan: "'There are' berarti ada, 'ten snake fruits' berarti sepuluh buah salak, dan 'in a kilo' berarti dalam sekilo, sehingga terjemahannya 'Ada sepuluh buah salak dalam sekilo.'"
+    bab: "Unit 9–10 · Dates & Independence Day",
+    pembahasan: "Hari Kemerdekaan RI setiap tanggal 17 Agustus ditulis dalam ordinal number bahasa Inggris sebagai 'August 17th' (the seventeenth of August)."
   },
   "inggris:30": {
     bab: "Unit 5 & Modul · Public Places & Prepositions",
@@ -348,28 +348,28 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Crita rakyat kang ngemot unsur sejarah lan kepahlawanan kaya 'Jaka Tingkir' lan 'Damarwulan' diarani sage."
   },
   "jawa:25": {
-    bab: "Wulangan 3 · Crita Rakyat & Sinopsis",
-    pembahasan: "Crita rakyat kang gegayutan karo alam gaib utawa dewa-dewi kaya 'Nyi Roro Kidul' diarani mite."
+    bab: "Wulangan 4–5 · Tembang Macapat Pocung",
+    pembahasan: "Miturut tabel paugeran macapat, tembang Pocung saben sapada (sabait) dumadi saka 4 gatra (12u, 6a, 8i, 12a)."
   },
   "jawa:26": {
-    bab: "Wulangan 3 · Crita Rakyat & Sinopsis",
-    pembahasan: "Paraga ing crita kang nduweni watak becik lan disenengi pamaca diarani paraga protagonis (kosok baline antagonis)."
+    bab: "Wulangan 4–5 · Tembang Macapat Pocung",
+    pembahasan: "Pathokan cacahing wanda (suku kata) saben sagatra diarani guru wilangan, dene tibaning swara vokal pungkasan diarani guru lagu."
   },
   "jawa:27": {
-    bab: "Wulangan 3 · Crita Rakyat & Sinopsis",
-    pembahasan: "Pitutur luhur utawa piwulang becik kang bisa dijupuk saka crita diarani amanat."
+    bab: "Wulangan 4–5 · Paribasan & Geguritan",
+    pembahasan: "Paribasan 'Becik ketitik ala ketara' tegese samubarang tumindak becik utawa ala ing tembe mburi mesthi bakal keweruhan (ketara asile)."
   },
   "jawa:28": {
-    bab: "Wulangan 3 · Crita Rakyat & Sinopsis",
-    pembahasan: "Langkah pisanan sadurunge gawe ringkesan (sinopsis) yaiku maca crita kanthi titi saka wiwitan nganti pungkasan supaya mangerteni isine."
+    bab: "Wulangan 4–5 · Paribasan & Geguritan",
+    pembahasan: "Nalika maca geguritan (puisi Jawa), maca kudu nggatekake lafal (pocapan cetha), intonasi (lagu ukara), lan ekspresi (polatan) sing trep karo isine."
   },
   "jawa:29": {
-    bab: "Wulangan 3 · Crita Rakyat & Sinopsis",
-    pembahasan: "Nalika ngringkes crita, urutan alur crita kudu tetep runtut kaya crita asline supaya maknane ora owah."
+    bab: "Wulangan 6 · Aksara Jawa, Sandhangan & Pasangan",
+    pembahasan: "Miturut tabel sandhangan swara, sandhangan kanggo ngowahi swara dhasar /a/ dadi muni /u/ (kaya ing tembung 'buku') yaiku suku (◌ꦸ)."
   },
   "jawa:30": {
-    bab: "Wulangan 1 · Teks Dheskripsi, Narasi & Basa Krama",
-    pembahasan: "Tembung 'endah' ing basa Jawa tegese apik banget utawa elok sesawangane."
+    bab: "Wulangan 6 · Aksara Jawa, Sandhangan & Pasangan",
+    pembahasan: "Ing tata tulis Aksara Jawa, pasangan aksara pigunane kanggo mateni swara vokal /a/ saka aksara carakan ing ngarepe nalika nulis gugus konsonan."
   },
 
   // 4. BAHASA INDONESIA (30 SOAL)
@@ -470,28 +470,28 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Menurut kaidah peluluhan awalan me-, kata dasar berawalan huruf 's' yang diikuti huruf vokal ('sapu') luluh menjadi 'ny', sehingga menjadi 'menyapu'."
   },
   "indonesia:25": {
-    bab: "Bab 3 · Ekspresi Diri melalui Hobi",
-    pembahasan: "Huruf 't' pada kata dasar 'tulis' (diikuti vokal 'u') luluh menjadi 'n' apabila mendapat awalan me-, sehingga bentuk bakunya 'menulis'."
+    bab: "Bab 5–6 · Menjadi Warga Dunia & Cinta Indonesia",
+    pembahasan: "Berdasarkan tabel singkatan dan akronim, Pemilu (Pemilihan Umum) dan Puskesmas (Pusat Kesehatan Masyarakat) adalah akronim yang dilafalkan sebagai satu kata wajar."
   },
   "indonesia:26": {
-    bab: "Bab 3 · Ekspresi Diri melalui Hobi",
-    pembahasan: "Kata dasar bersuku kata satu seperti 'cat' jika mendapat awalan me- berubah menjadi bentuk menge-, sehingga menjadi 'mengecat'."
+    bab: "Bab 5–6 · Menjadi Warga Dunia & Cinta Indonesia",
+    pembahasan: "Kalimat 'Museum Mpu Tantular terletak di Kabupaten Sidoarjo' adalah fakta karena dapat dibuktikan kebenarannya secara nyata, bukan pendapat subjektif (opini)."
   },
   "indonesia:27": {
-    bab: "Bab 3 · Ekspresi Diri melalui Hobi",
-    pembahasan: "Akhiran -kan (seperti 'Siapkan!') dan partikel -lah (seperti 'Guntinglah kertas sesuai pola!') pada kata kerja berfungsi membentuk kalimat perintah atau petunjuk."
+    bab: "Bab 5–6 · Menjadi Warga Dunia & Cinta Indonesia",
+    pembahasan: "Sesuai EYD V, huruf kapital wajib digunakan pada nama jabatan resmi yang diikuti nama instansi/daerah ('Gubernur Jawa Timur') dan nama geografis ('Sidoarjo')."
   },
   "indonesia:28": {
-    bab: "Bab 4 · Belajar Berwirausaha",
-    pembahasan: "Infografik adalah penyajian data dan informasi ringkas yang memadukan teks singkat dengan elemen visual seperti gambar, ikon, dan grafik."
+    bab: "Bab 7 · Sayangi Bumi (Kalimat Majemuk Bertingkat)",
+    pembahasan: "Penggunaan kata hubung (konjungsi) 'karena' menghubungkan induk kalimat akibat ('Halaman sekolah menjadi sejuk') dengan anak kalimat sebab ('siswa rajin menyiram tanaman')."
   },
   "indonesia:29": {
-    bab: "Bab 3 · Ekspresi Diri melalui Hobi",
-    pembahasan: "Struktur baku teks prosedur membuat kerajinan tangan tersusun atas: Tujuan – Alat dan Bahan – Langkah-langkah."
+    bab: "Bab 7–8 · Awalan ter- & Bergerak Bersama",
+    pembahasan: "Awalan 'ter-' yang melekat pada kata sifat seperti 'tercepat' (paling cepat) menyatakan makna tingkatan paling tinggi (superlatif)."
   },
   "indonesia:30": {
-    bab: "Bab 3 · Ekspresi Diri melalui Hobi",
-    pembahasan: "Bagian surat pribadi yang berisi sapaan hangat kepada penerima surat sebelum memasuki isi surat disebut salam pembuka."
+    bab: "Bab 8 · Pantun Nasihat & Bergerak Bersama",
+    pembahasan: "Pada pantun nasihat tersebut, bunyi akhir baris ke-1 & ke-3 berakhiran '-jo/-ya' dan baris ke-2 & ke-4 berakhiran '-ap/-ap', mengikuti rima silang baku a-b-a-b."
   },
 
   // 5. BTQ (30 SOAL)
@@ -584,16 +584,16 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Pada hukum Alif Lam Syamsiyah, bunyi huruf Lam melebur atau dimasukkan langsung ke huruf berikutnya yang bertasydid."
   },
   "btq:23": {
-    bab: "Bab 1 · Surah Al-Lahab & Surah An-Nasr",
-    pembahasan: "Nama Surah 'Al-Lahab' secara bahasa berarti 'Gejolak Api' (merujuk pada siksa api neraka bagi Abu Lahab)."
+    bab: "Bab 3 · Hukum Mad, Qalqalah & Waqaf",
+    pembahasan: "Sesuai tabel Mad, apabila Mad Thabi'i bertemu hamzah (ء) dalam satu kata seperti جَاءَ, hukumnya ialah Mad Wajib Muttashil yang dibaca panjang 4–5 harakat."
   },
   "btq:24": {
-    bab: "Bab 1 · Surah Al-Lahab & Surah An-Nasr",
-    pembahasan: "Ayat ke-2 Surah Al-Lahab berbunyi مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ (Tidaklah berguna baginya hartanya dan apa yang ia usahakan)."
+    bab: "Bab 3 · Hukum Mad, Qalqalah & Waqaf",
+    pembahasan: "Pada lafaz يَقْطَعُونَ, huruf qalqalah Qaf (قْ) mati asli (sukun asli) di tengah kalimat sehingga dibaca memantul ringan dan disebut Qalqalah Sughra."
   },
   "btq:25": {
-    bab: "Bab 1 · Surah Al-Lahab & Surah An-Nasr",
-    pembahasan: "Terjemahan baku ayat ke-4 Surah Al-Lahab (وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ) adalah 'Dan (begitu pula) istrinya, pembawa kayu bakar (penyebar fitnah).'"
+    bab: "Bab 3 · Hukum Mad, Qalqalah & Waqaf",
+    pembahasan: "Pada akhir ayat قُلْ هُوَ اللَّهُ أَحَدٌ, huruf Dal (د) menjadi mati karena waqaf sehingga pantulannya kuat/tebal dan disebut Qalqalah Kubra."
   },
   "btq:26": {
     bab: "Bab 3 · Lam, Ra', Alif Lam & Kaidah Arab",
@@ -604,8 +604,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Enam huruf hijaiyah yang tidak dapat disambung dengan huruf sesudahnya (ke arah kiri) adalah ا, د, ذ, ر, ز, و."
   },
   "btq:28": {
-    bab: "Bab 1 · Surah Al-Lahab & Surah An-Nasr",
-    pembahasan: "Nama Surah 'An-Nasr' secara bahasa berarti 'Pertolongan' (yakni pertolongan Allah Swt. saat kemenangan kaum muslimin)."
+    bab: "Bab 3 · Hukum Mad, Qalqalah & Waqaf",
+    pembahasan: "Tanda waqaf huruf mim kecil (مـ) merupakan Waqaf Lazim, artinya pembaca wajib berhenti sejenak demi menjaga ketepatan makna ayat."
   },
   "btq:29": {
     bab: "Bab 1 · Surah Al-Lahab & Surah An-Nasr",
@@ -650,24 +650,24 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Indonesia dijuluki 'Zamrud Khatulistiwa' karena dilalui garis khatulistiwa sehingga beriklim tropis dan memiliki hutan hijau nan subur sepanjang tahun."
   },
   "ipas:9": {
-    bab: "Bab 6 & 7 · Indonesiaku Kaya Raya & Kegiatan Ekonomi",
-    pembahasan: "Kota Pontianak di Kalimantan Barat dilalui tepat oleh garis khatulistiwa (0° Lintang) dan memiliki ikon Tugu Khatulistiwa."
+    bab: "Bab 6 · Indonesiaku Kaya Raya (Fauna Wallace-Weber)",
+    pembahasan: "Berdasarkan Garis Wallace dan Weber, wilayah Indonesia Bagian Tengah (Peralihan) memiliki fauna endemik khas seperti komodo, anoa, dan babirusa."
   },
   "ipas:10": {
-    bab: "Bab 6 & 7 · Indonesiaku Kaya Raya & Kegiatan Ekonomi",
-    pembahasan: "Posisi geografis dan pergerakan angin muson menyebabkan Indonesia mengalami dua musim utama, yakni musim hujan dan musim kemarau."
+    bab: "Bab 8 · Daerahku Kebanggaanku (Warisan Budaya)",
+    pembahasan: "Warisan budaya tak benda berbentuk tradisi atau kesenian non-fisik, contohnya Tari Remo khas Jawa Timur dan seni tradisi membatik (sedangkan candi/keris benda)."
   },
   "ipas:11": {
-    bab: "Bab 6 & 7 · Indonesiaku Kaya Raya & Kegiatan Ekonomi",
-    pembahasan: "Kebutuhan paling pokok yang wajib dipenuhi manusia agar dapat bertahan hidup disebut kebutuhan primer."
+    bab: "Bab 1 · Melihat karena Cahaya (Pembiasan)",
+    pembahasan: "Berdasarkan tabel percobaan cahaya, pensil di dalam air tampak patah karena cahaya mengalami pembiasan (pembelokan arah) saat melalui medium udara dan air yang berbeda kerapatannya."
   },
   "ipas:12": {
-    bab: "Bab 6 & 7 · Indonesiaku Kaya Raya & Kegiatan Ekonomi",
-    pembahasan: "Kelompok kebutuhan primer manusia terdiri atas pangan (makanan), sandang (pakaian), dan papan (tempat tinggal/rumah)."
+    bab: "Bab 1 & 3 · Bunyi (Gaung vs Gema)",
+    pembahasan: "Pantulan bunyi yang terdengar hampir bersamaan dengan bunyi asli sehingga mengganggu kejelasan suara di ruang tertutup disebut gaung (kerdam) dan dicegah dengan peredam dinding."
   },
   "ipas:13": {
-    bab: "Bab 6 & 7 · Indonesiaku Kaya Raya & Kegiatan Ekonomi",
-    pembahasan: "Pelaku ekonomi yang bijak menyusun skala prioritas kebutuhan dengan mendahulukan kebutuhan pokok di atas keinginan."
+    bab: "Bab 3 · Magnet untuk Kehidupan",
+    pembahasan: "Sesuai sifat magnet pada tabel percobaan, kutub yang senama/sejenis (Utara dengan Utara atau Selatan dengan Selatan) bila didekatkan akan tolak-menolak."
   },
   "ipas:14": {
     bab: "Bab 2 · Harmoni dalam Ekosistem",
@@ -706,8 +706,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Hutan gundul dipulihkan kembali melalui reboisasi (penanaman hutan kembali) agar keseimbangan ekosistem dan daya serap air kembali terjaga."
   },
   "ipas:23": {
-    bab: "Bab 4 · Perairan & Siklus Air",
-    pembahasan: "Karena pengaruh gravitasi, air di permukaan bumi mengalir alami dari tempat yang tinggi (hulu) menuju tempat yang lebih rendah (hilir)."
+    bab: "Bab 5 · Bagaimana Kita Hidup & Bertumbuh (Pernapasan)",
+    pembahasan: "Di dalam paru-paru manusia, gelembung-gelembung halus bernama alveolus berperan sebagai tempat pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂)."
   },
   "ipas:24": {
     bab: "Bab 4 · Perairan & Siklus Air",
@@ -768,8 +768,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Bandingkan nilai tempat dari kiri: puluh ribuan sama (4), ribuan sama (7), ratusan 8 > 5. Jadi 47.850 > 47.580."
   },
   "matematika:8": {
-    bab: "Bab 1 & 2 · Bilangan Cacah, KPK & FPB",
-    pembahasan: "Membandingkan ribuan dan ratusan keempat bilangan menghasilkan urutan terkecil hingga terbesar: 32.450, 32.900, 34.500, 35.100."
+    bab: "Bab 6 · Sudut pada Jarum Jam",
+    pembahasan: "Satu putaran penuh jam = 360° (12 jam), jadi 1 jam = 30°. Pada pukul 03.00, jarak jarum panjang dan pendek adalah 3 langkah = 3 × 30° = 90° (sudut siku-siku)."
   },
   "matematika:9": {
     bab: "Bab 1 & 2 · Bilangan Cacah, KPK & FPB",
@@ -780,8 +780,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "12.500 × 4 = (12.000 × 4) + (500 × 4) = 48.000 + 2.000 = 50.000."
   },
   "matematika:11": {
-    bab: "Bab 1 & 2 · Bilangan Cacah, KPK & FPB",
-    pembahasan: "72 : 8 = 9, sehingga hasil pembagian 72.000 : 8 adalah 9.000."
+    bab: "Bab 6 & 7 · Membandingkan Ciri Bangun Datar (Sudut Segitiga)",
+    pembahasan: "Jumlah ketiga sudut dalam segitiga selalu 180°. Besar sudut ketiga = 180° − (65° + 45°) = 180° − 110° = 70°."
   },
   "matematika:12": {
     bab: "Bab 1 & 2 · Bilangan Cacah, KPK & FPB",
@@ -832,16 +832,16 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Keliling persegi panjang = 2 × (p + l) = 2 × (12 + 8) = 2 × 20 = 40 cm."
   },
   "matematika:24": {
-    bab: "Bab 4 & 5 · Keliling & Luas Bangun Datar",
-    pembahasan: "Segi enam beraturan memiliki 6 sisi sama panjang, maka Keliling = 6 × 7 cm = 42 cm."
+    bab: "Bab 8 · Data & Tabel Penjualan",
+    pembahasan: "Sesuai tabel Koperasi Siswa SD Sidoarjo: Senin 15 buku + Selasa 12 buku + Rabu 20 buku = 47 buku."
   },
   "matematika:25": {
-    bab: "Bab 4 & 5 · Keliling & Luas Bangun Datar",
-    pembahasan: "Luas persegi = sisi × sisi = 11 cm × 11 cm = 121 cm²."
+    bab: "Bab Kubus & Volume (Modul KKG)",
+    pembahasan: "Volume kubus = rusuk × rusuk × rusuk = 12 cm × 12 cm × 12 cm = 1.728 cm³."
   },
   "matematika:26": {
-    bab: "Bab 4 & 5 · Keliling & Luas Bangun Datar",
-    pembahasan: "Luas papan tulis persegi panjang = p × l = 200 cm × 100 cm = 20.000 cm²."
+    bab: "Bab 8 · Piktogram (Diagram Gambar Data)",
+    pembahasan: "Dari piktogram (1 ikon = 10 kg): Tambak B = 7 ikon (70 kg), Tambak C = 4 ikon (40 kg). Selisih panen keduanya = 70 − 40 = 30 kg."
   },
   "matematika:27": {
     bab: "Bab 4 & 5 · Keliling & Luas Bangun Datar",
@@ -914,8 +914,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Meneladani sifat Allah Al-Muhyi (Maha Menghidupkan) diwujudkan dengan memelihara kehidupan, seperti merawat dan menyiram tanaman."
   },
   "pai:14": {
-    bab: "Bab 1 & 2 · Surah Al-Ma'un & Asmaulhusna",
-    pembahasan: "Setiap makhluk bernyawa pasti menemui kematian ketika ajalnya tiba; hal ini membuktikan Asmaulhusna Al-Mumit (Allah Maha Mematikan)."
+    bab: "Bab 2 · Lebih Dekat dengan Nama Allah & Hari Akhir",
+    pembahasan: "Kiamat Sughra (kiamat kecil) adalah peristiwa hancurnya sebagian alam atau berakhirnya kehidupan makhluk, seperti kematian manusia, gempa bumi, dan gunung meletus."
   },
   "pai:15": {
     bab: "Bab 1 & 2 · Surah Al-Ma'un & Asmaulhusna",
@@ -938,8 +938,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Hari yang diharamkan berpuasa bagi umat Islam ialah Hari Raya Idulfitri (1 Syawal), Hari Raya Iduladha (10 Zulhijah), serta Hari Tasyrik (11, 12, dan 13 Zulhijah)."
   },
   "pai:20": {
-    bab: "Bab 3 & 4 · Adab Berdoa, Berbagi & Puasa Sunah",
-    pembahasan: "Puasa sunah pada tanggal 9 Zulhijah bagi kaum muslimin yang tidak sedang wukuf/berhaji disebut puasa Arafah."
+    bab: "Bab 4 & 9 · Ibadah Haji & Kurban",
+    pembahasan: "Wukuf di Padang Arafah pada tanggal 9 Zulhijah merupakan rukun haji paling utama (sabda Nabi: Haji adalah Arafah), sedangkan puasa sunah pada tanggal itu disebut puasa Arafah."
   },
   "pai:21": {
     bab: "Bab 3 & 4 · Adab Berdoa, Berbagi & Puasa Sunah",
@@ -962,12 +962,12 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Sebab utama Fathu Makkah adalah pengkhianatan kaum kafir Quraisy yang melanggar kesepakatan Perjanjian Hudaibiyah."
   },
   "pai:26": {
-    bab: "Bab 5 · Sejarah Fathu Makkah & Haji Wada'",
-    pembahasan: "Pada peristiwa Fathu Makkah, Rasulullah saw. memberi jaminan keamanan bagi penduduk yang tidak melawan dan masuk ke rumah Abu Sufyan, Masjidil Haram, atau menutup pintu rumahnya."
+    bab: "Bab 3 & 8 · Aku Anak Saleh & Hidup Damai",
+    pembahasan: "Sikap toleransi (tasamuh) yang benar adalah menghormati ketenangan pemeluk agama lain saat beribadah tanpa mengganggu, bukan mencampuri atau meniru ritual ibadahnya."
   },
   "pai:27": {
-    bab: "Bab 5 · Sejarah Fathu Makkah & Haji Wada'",
-    pembahasan: "Keteladanan akhlak mulia Rasulullah saw. saat Fathu Makkah adalah memaafkan seluruh penduduk Mekah yang pernah memusuhinya dengan penuh lapang dada."
+    bab: "Bab 3 & 8 · Persaudaraan (Ukhuwah)",
+    pembahasan: "Ukhuwah Wathaniyah ialah persaudaraan sesama warga bangsa Indonesia tanpa memandang perbedaan suku ataupun agama (berbeda dengan Ukhuwah Islamiyah dan Insaniyah)."
   },
   "pai:28": {
     bab: "Bab 5 · Sejarah Fathu Makkah & Haji Wada'",
@@ -978,8 +978,8 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Wahyu terakhir yang diturunkan kepada Nabi Muhammad saw. saat wukuf pada Haji Wada' adalah Q.S. Al-Ma'idah ayat 3."
   },
   "pai:30": {
-    bab: "Bab 5 · Sejarah Fathu Makkah & Haji Wada'",
-    pembahasan: "Salah satu isi pokok Khotbah Wada' adalah penegasan bahwa seluruh manusia setara di hadapan Allah Swt., yang membedakan hanyalah ketakwaannya, serta pesan berpegang teguh pada Al-Qur'an dan Sunah Nabi saw."
+    bab: "Bab 10 · Keteladanan Sahabat Khulafaur Rasyidin",
+    pembahasan: "Sesuai tabel Khulafaur Rasyidin, khalifah kedua yang tegas memisahkan kebenaran dan kebatilan sehingga mendapat gelar Al-Faruq adalah Umar bin Khattab r.a."
   },
 
   // 9. PJOK (30 SOAL)
@@ -1052,12 +1052,12 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Strategi menyerang (offense) dalam permainan invasi diterapkan dengan menyebar mencari ruang kosong serta melakukan operan cepat menuju area/gawang lawan."
   },
   "pjok:18": {
-    bab: "Bab 2 · Kesadaran Gerak, Invasi/Net & Inklusif",
-    pembahasan: "Tujuan utama strategi bertahan (defense) adalah menutup ruang gerak lawan agar tidak mencetak angka dan merebut bola secara sportif."
+    bab: "Bab 4 · Bela Diri Pencak Silat",
+    pembahasan: "Sikap dasar pencak silat dengan menapakkan kedua kaki kuat ke lantai dan menekuk lutut untuk menjaga keseimbangan disebut sikap kuda-kuda kokoh."
   },
   "pjok:19": {
-    bab: "Bab 2 · Kesadaran Gerak, Invasi/Net & Inklusif",
-    pembahasan: "Peraturan dalam setiap olahraga berfungsi menjaga ketertiban, menjamin keamanan seluruh pemain, serta menciptakan permainan yang adil (fair play)."
+    bab: "Bab 6 · Aktivitas Senam Lantai",
+    pembahasan: "Pada gerakan guling depan (roll depan), dagu ditempelkan ke dada sehingga bagian tubuh yang menyentuh matras sesudah telapak tangan ialah tengkuk (leher belakang), bukan ubun-ubun."
   },
   "pjok:20": {
     bab: "Bab 2 · Kesadaran Gerak, Invasi/Net & Inklusif",
@@ -1076,16 +1076,16 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Permainan bersifat inklusif berarti terbuka dan ramah diikuti seluruh peserta didik tanpa membeda-bedakan kemampuan maupun kondisi fisik."
   },
   "pjok:24": {
-    bab: "Bab 2 · Kesadaran Gerak, Invasi/Net & Inklusif",
-    pembahasan: "Agar aman bagi siswa SD, bola kulit keras dapat dimodifikasi memakai bola plastik atau bola spons yang lebih ringan."
+    bab: "Bab 6 · Aktivitas Senam Lantai",
+    pembahasan: "Sesuai tabel senam lantai, gerakan menidurkan punggung lalu mengangkat kedua kaki rapat lurus ke atas sambil ditopang kedua tangan di pinggang disebut sikap lilin."
   },
   "pjok:25": {
-    bab: "Bab 2 · Kesadaran Gerak, Invasi/Net & Inklusif",
-    pembahasan: "Setelah merancang aturan permainan baru bersama kelompok, langkah akhirnya ialah menguji coba permainan tersebut dan menyempurnakan aturannya jika perlu."
+    bab: "Bab 7 · Aktivitas Gerak Berirama",
+    pembahasan: "Ciri utama aktivitas gerak berirama (senam irama) ialah keserasian gerak ayunan lengan dan langkah kaki mengikuti ketukan irama atau musik."
   },
   "pjok:26": {
-    bab: "Bab 2 · Kesadaran Gerak, Invasi/Net & Inklusif",
-    pembahasan: "Berdiskusi menyepakati modifikasi aturan secara bersama-sama melatih karakter kolaborasi dan komunikasi yang baik antaranggota."
+    bab: "Bab 9 · Bahaya Merokok, Miras & NAPZA",
+    pembahasan: "Zat beracun utama pada rokok adalah nikotin (pemicu kecanduan/adiktif) dan tar (mengendap hitam serta merusak jaringan paru-paru)."
   },
   "pjok:27": {
     bab: "Bab 3 · Aktivitas Air & Renang Gaya Bebas",
@@ -1206,24 +1206,24 @@ export const QUESTION_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Komposisi simetris menempatkan objek di sisi kiri dan kanan sama persis bentuk, ukuran, dan jaraknya seperti pantulan cermin."
   },
   "senirupa:26": {
-    bab: "Unit 3 & 4 · Proporsi, Komposisi & Langkah Sketsa",
-    pembahasan: "Komposisi asimetris menyusun objek di sisi kiri dan kanan yang berbeda bentuk atau ukurannya, namun tetap diatur jarak serta warnanya agar seimbang."
+    bab: "Unit 5 & 7 · Mengenal Karya Anyaman",
+    pembahasan: "Sesuai tabel kerajinan anyaman, bilah bambu atau daun pandan yang dipasang sejajar arah vertikal (berdiri) disebut lungsi, sedangkan pengisi arah mendatar disebut pakan."
   },
   "senirupa:27": {
-    bab: "Unit 3 & 4 · Proporsi, Komposisi & Langkah Sketsa",
-    pembahasan: "Komposisi sentral (terpusat) menempatkan pusat perhatian objek utama tepat di bagian tengah bidang gambar."
+    bab: "Unit 5 & 6 · Mengenal & Membuat Karya Makrame",
+    pembahasan: "Makrame adalah kerajinan tangan tekstil yang dibuat menggunakan teknik merangkai dan menyimpul tali-temali menjadi karya berguna seperti gelang atau gantungan pot."
   },
   "senirupa:28": {
-    bab: "Unit 3 & 4 · Proporsi, Komposisi & Langkah Sketsa",
-    pembahasan: "Sebelum menggambar dengan proporsi dan komposisi tepat, langkah pertama ialah melakukan pengamatan terhadap perbandingan ukuran asli benda."
+    bab: "Unit 5 & 6 · Mengenal & Membuat Karya Makrame",
+    pembahasan: "Berdasarkan tabel simpul makrame, simpul kepala wajib dibuat paling awal untuk mengaitkan tali pada batang kayu atau cincin penggantung."
   },
   "senirupa:29": {
     bab: "Unit 3 & 4 · Proporsi, Komposisi & Langkah Sketsa",
     pembahasan: "Sketsa awal menggunakan pensil sebaiknya digores tipis terlebih dahulu agar mudah dihapus apabila terdapat kesalahan bentuk atau proporsi."
   },
   "senirupa:30": {
-    bab: "Unit 3 & 4 · Proporsi, Komposisi & Langkah Sketsa",
-    pembahasan: "Perubahan warna secara bertahap dari warna gelap ke warna terang atau sebaliknya disebut gradasi."
+    bab: "Unit 11–12 · Karya Seni Daur Ulang Limbah (3R)",
+    pembahasan: "Mengolah botol plastik bekas menjadi benda baru yang bernilai guna dan artistik seperti pot bunga gantung termasuk prinsip recycle (mendaur ulang benda)."
   },
   ...EXTRA_EXPLANATIONS,
 };

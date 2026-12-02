@@ -53,6 +53,19 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
         ],
       };
     }
+    if (qNum >= 26 && qNum <= 29) {
+      return {
+        title: "Tabel Keragaman Rumah Adat & Wilayah Administratif NKRI",
+        kind: "table",
+        headers: ["Rumah Adat / Daerah", "Asal Provinsi / Wilayah", "Ciri Khas Budaya"],
+        rows: [
+          ["Rumah Joglo", "Jawa Timur & Jawa Tengah", "Atap tajug berundak & tiang soko guru"],
+          ["Rumah Gadang", "Sumatra Barat (Minangkabau)", "Atap gonjong runcing seperti tanduk kerbau"],
+          ["Rumah Tongkonan", "Sulawesi Selatan (Toraja)", "Atap melengkung menyerupai perahu"],
+          ["Rumah Honai", "Papua Pegunungan", "Atap jerami bulat hangat tanpa jendela"],
+        ],
+      };
+    }
   }
 
   if (subjectId === "inggris") {
@@ -66,6 +79,20 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
           ["Bananas", "1 bunch", "Fresh market fruit"],
           ["Water", "1 glass", "Liquid (Uncountable)"],
           ["Sugar", "2 spoons", "Sweetener (Uncountable)"],
+        ],
+      };
+    }
+    if (qNum === 27 || qNum === 28) {
+      return {
+        title: "Height & School Supply Comparison Table (Units 7–8)",
+        kind: "table",
+        headers: ["Name / Item", "Height / Price", "Notes"],
+        rows: [
+          ["Bagas", "152 cm", "Student in Class 5A"],
+          ["Rani", "145 cm", "Student in Class 5A"],
+          ["Backpack", "Rp120.000", "Blue school bag"],
+          ["Ruler", "Rp8.000", "Plastic 30 cm"],
+          ["Eraser", "Rp3.000", "White rubber"],
         ],
       };
     }
@@ -93,6 +120,18 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
           ["Tahap 1", "Petambak & Perajin Lokal", "Mengolah udang menjadi kerupuk udang"],
           ["Tahap 2", "Pedagang", "Menyalurkan barang ke berbagai toko"],
           ["Tahap 3", "Masyarakat", "Membeli dan memakan bandeng asap"],
+        ],
+      };
+    }
+    if (qNum >= 11 && qNum <= 13) {
+      return {
+        title: "Tabel Pengamatan Percobaan Cahaya, Bunyi & Magnet (Bab 1 & 3)",
+        kind: "table",
+        headers: ["Percobaan IPA", "Hasil Pengamatan di Kelas", "Kesimpulan Sifat"],
+        rows: [
+          ["Pensil di Gelas Berisi Air", "Pensil tampak patah atau membengkok", "Cahaya melewati udara lalu air (beda kerapatan)"],
+          ["Dinding Bioskop Diberi Karpet", "Suara film terdengar jernih tanpa gema ganda", "Meredam pantulan bunyi hampir bersamaan"],
+          ["Dua Kutub Utara Didekatkan", "Kedua magnet saling menjauh / mendorong", "Kutub magnet yang senama selalu tolak-menolak"],
         ],
       };
     }
@@ -129,7 +168,32 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
     if (qNum === 21) return { title: "Ilustrasi Segitiga Sama Sisi (s = 15 cm)", kind: "svg", svgType: "triangle-equilateral" };
     if (qNum === 22) return { title: "Ilustrasi Taman Persegi (Keliling = 36 m)", kind: "svg", svgType: "square" };
     if (qNum === 23) return { title: "Ilustrasi Persegi Panjang (p = 12 cm, l = 8 cm)", kind: "svg", svgType: "rectangle" };
-    if (qNum === 24) return { title: "Ilustrasi Segi Enam Beraturan (s = 7 cm)", kind: "svg", svgType: "hexagon" };
+    if (qNum === 24) {
+      return {
+        title: "Tabel Penjualan Buku Tulis Koperasi Siswa SD Sidoarjo",
+        kind: "table",
+        headers: ["Hari", "Jumlah Buku Terjual", "Keterangan"],
+        rows: [
+          ["Senin", "15 buku", "Awal pekan sekolah"],
+          ["Selasa", "20 buku", "Latihan menulis serentak"],
+          ["Rabu", "12 buku", "Hari biasa"],
+          ["Kamis", "25 buku", "Penjualan tertinggi minggu ini"],
+          ["Jumat", "18 buku", "Jumat berkah koperasi"],
+        ],
+      };
+    }
+    if (qNum === 26) {
+      return {
+        title: "Tabel Piktogram Hasil Panen Bandeng Tambak Sidoarjo (1 Ikon Ikan = 10 kg)",
+        kind: "table",
+        headers: ["Nama Tambak", "Simbol Gambar Ikan (1 Ikan = 10 kg)", "Total Panen"],
+        rows: [
+          ["Tambak A", "🐟 🐟 🐟 🐟  (4 simbol)", "4 × 10 = 40 kg"],
+          ["Tambak B", "🐟 🐟 🐟 🐟 🐟 🐟  (6 simbol)", "6 × 10 = ? kg"],
+          ["Tambak C", "🐟 🐟 🐟  (3 simbol)", "3 × 10 = ? kg"],
+        ],
+      };
+    }
     if (qNum === 27) return { title: "Ilustrasi Segitiga (alas = 10 cm, tinggi = 6 cm)", kind: "svg", svgType: "triangle-equilateral" };
     if (qNum === 28) return { title: "Ilustrasi Layang-Layang (d1 = 8 cm, d2 = 12 cm)", kind: "svg", svgType: "kite" };
     if (qNum === 29) return { title: "Ilustrasi Trapesium (a = 6 cm, b = 10 cm, t = 5 cm)", kind: "svg", svgType: "trapezoid" };
@@ -149,9 +213,34 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
         ],
       };
     }
+    if (qNum >= 23 && qNum <= 25) {
+      return {
+        title: "Tabel Huruf Qalqalah (ق ط ب ج د) & Panjang Bacaan Mad",
+        kind: "table",
+        headers: ["Hukum Tajwid", "Ketentuan / Huruf", "Panjang / Posisi Bacaan"],
+        rows: [
+          ["Qalqalah Sughra", "5 huruf (ق ط ب ج د) mati asli di tengah kata", "Pantulan ringan (contoh: يَقْطَعُونَ)"],
+          ["Qalqalah Kubra", "5 huruf (ق ط ب ج د) mati karena waqaf di akhir", "Pantulan lebih kuat (contoh: قُلْ هُوَ اللَّهُ أَحَدٌ)"],
+          ["Mad Thabi'i", "Alif sesudah fathah, Ya sukun kasrah, Waw damah", "Dibaca panjang tepat 2 harakat"],
+          ["Mad Wajib Muttashil", "Mad Thabi'i bertemu hamzah (ء) dalam 1 kata", "Dibaca panjang 4 hingga 5 harakat"],
+        ],
+      };
+    }
   }
 
   if (subjectId === "pjok") {
+    if (qNum === 24 || qNum === 25) {
+      return {
+        title: "Tabel Gerakan Senam Lantai, Irama & Kesehatan Diri",
+        kind: "table",
+        headers: ["Jenis Gerakan / Materi", "Sikap Tubuh & Tumpuan", "Manfaat Utama"],
+        rows: [
+          ["Guling Depan", "Dagu tempel dada, tumpuan telapak tangan & tengkuk", "Kelincahan tubuh & kelenturan punggung"],
+          ["Sikap Lilin", "Kedua kaki rapat lurus ke atas, tangan topang pinggang", "Kekuatan otot perut & keseimbangan"],
+          ["Gerak Berirama", "Langkah kaki & ayunan lengan ikuti irama/musik", "Kebugaran jantung & keluwesan gerak"],
+        ],
+      };
+    }
     if (qNum === 29 || qNum === 30) {
       return {
         title: "Ilustrasi Lintasan Lari Zigzag Melewati Kerucut Pembatas",
@@ -188,6 +277,19 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
         ],
       };
     }
+    if (qNum === 25 || qNum === 29) {
+      return {
+        title: "Tabel Paugeran Tembang Pocung & Sandhangan Aksara Jawa",
+        kind: "table",
+        headers: ["Aspek Wulangan 4 & 6", "Aturan / Jeneng", "Wujud / Contoh"],
+        rows: [
+          ["Guru Gatra Pocung", "Cacahing larik saben sapada", "4 gatra (larik)"],
+          ["Guru Wilangan & Lagu", "Wanda lan swara pungkasan larik", "12u – 6a – 8i – 12a"],
+          ["Sandhangan Wulu & Suku", "Sandhangan swara 'i' lan 'u'", "Wulu = i (siti); Suku = u (buku)"],
+          ["Sandhangan Layar & Cecak", "Panyigeg wanda mati -r lan -ng", "Layar = -r (pasar); Cecak = -ng (layang)"],
+        ],
+      };
+    }
   }
 
   if (subjectId === "indonesia") {
@@ -204,7 +306,18 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
         ],
       };
     }
-    if (qNum >= 24 && qNum <= 26) {
+    if (qNum === 25) {
+      return {
+        title: "Tabel Perbandingan Singkatan & Akronim (Bab 5)",
+        kind: "table",
+        headers: ["Bentuk Kata", "Cara Pembentukan", "Contoh Resmi"],
+        rows: [
+          ["Singkatan", "Pemendekan huruf awal (dibaca per huruf)", "SD, NKRI, KTP, UUD"],
+          ["Akronim", "Gabungan suku kata dibaca satu kata utuh", "Pemilu, Puskesmas, Posyandu"],
+        ],
+      };
+    }
+    if (qNum === 24) {
       return {
         title: "Tabel Pola Kaidah Awalan me- pada Kata Dasar Lain (EYD V)",
         kind: "table",
@@ -244,6 +357,19 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
         ],
       };
     }
+    if (qNum === 30) {
+      return {
+        title: "Tabel Keteladanan Empat Sahabat Khulafaur Rasyidin",
+        kind: "table",
+        headers: ["Nama Khalifah", "Gelar Mulia", "Jasa Besar Bagi Umat"],
+        rows: [
+          ["Abu Bakar", "Ash-Shiddiq (Pembenar)", "Menghimpun lembaran awal Al-Qur'an"],
+          ["Umar bin Khattab", "Al-Faruq (Pemisah Hak-Batil)", "Menetapkan kalender Hijriah & keadilan tegas"],
+          ["Utsman bin Affan", "Dzun Nurain", "Pembukuan mushaf standar Al-Qur'an"],
+          ["Ali bin Abi Thalib", "Babul Ilmi (Pintu Ilmu)", "Ilmuwan cerdas & pembela setia Rasulullah"],
+        ],
+      };
+    }
   }
 
   if (subjectId === "senirupa") {
@@ -252,6 +378,17 @@ function getVisualForQuestion(subjectId: string, qNum: number): VisualData | nul
         title: "Ilustrasi Pola Papan Catur Hitam-Putih",
         kind: "svg",
         svgType: "rhythm-checker",
+      };
+    }
+    if (qNum === 26 || qNum === 28) {
+      return {
+        title: "Tabel Kerajinan Makrame & Anyaman Nusantara (Unit 4–5)",
+        kind: "table",
+        headers: ["Teknik Kriya", "Istilah / Komponen", "Fungsi & Contoh"],
+        rows: [
+          ["Seni Makrame", "Simpul kepala, tunggal, ganda", "Simpul kepala = ikatan awal tali pada gantungan"],
+          ["Seni Anyaman", "Lungsi (tegak) & Pakan (melintang)", "Membuat tikar pandan, bakul bambu, & kipas"],
+        ],
       };
     }
   }

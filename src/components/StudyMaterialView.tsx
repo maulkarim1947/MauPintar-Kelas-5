@@ -197,28 +197,14 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
               </button>
             </div>
 
-            <ul className="space-y-2.5">
-              {chap.keyPoints.map((pt, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-3 text-sm text-[#1E1B16] leading-relaxed"
-                >
-                  <span className="w-6 h-6 bg-[#E9F7EE] border border-[#179E4C] text-[#0F6E34] font-mono-num text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    {idx + 1}
-                  </span>
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-
             {chap.table && (
-              <div className="p-4 bg-[#F3EFE4] border-2 border-[#2E2720] space-y-2.5">
-                <p className="text-xs font-bold text-[#1E1B16] flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#8C5A32]" />
+              <div className="p-3.5 sm:p-4 bg-[#F3EFE4] border-2 border-[#2E2720] space-y-2">
+                <p className="text-xs sm:text-sm font-bold text-[#1E1B16] flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#8C5A32] shrink-0" />
                   <span>{chap.table.title}</span>
                 </p>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse bg-[#FFFDF8] border-2 border-[#2E2720] text-xs">
+                  <table className="w-full text-left border-collapse bg-[#FFFDF8] border-2 border-[#2E2720] text-xs sm:text-[13px] leading-snug">
                     <thead>
                       <tr className="bg-[#E5E0D3] border-b-2 border-[#2E2720]">
                         {chap.table.headers.map((h, i) => (
@@ -233,11 +219,18 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
                     </thead>
                     <tbody>
                       {chap.table.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="border-b border-[#E5E0D3] last:border-b-0">
+                        <tr
+                          key={rIdx}
+                          className={`border-b border-[#E5E0D3] last:border-b-0 ${
+                            rIdx % 2 === 1 ? "bg-[#FAF7F0]" : "bg-[#FFFDF8]"
+                          }`}
+                        >
                           {row.map((cell, cIdx) => (
                             <td
                               key={cIdx}
-                              className="py-2 px-3 text-[#1E1B16] border-r border-[#E5E0D3] last:border-r-0"
+                              className={`py-2 px-3 text-[#1E1B16] border-r border-[#E5E0D3] last:border-r-0 ${
+                                cIdx === 0 ? "font-bold text-[#0F6E34]" : ""
+                              }`}
                             >
                               {cell}
                             </td>
@@ -250,8 +243,29 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
               </div>
             )}
 
-            <div className="p-3 bg-[#FEF3C7] border-2 border-[#D99B16] text-xs sm:text-sm text-[#1E1B16]">
-              <strong>Tips Menjawab Soal:</strong> {chap.examTip}
+            {chap.keyPoints.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-xs font-bold text-[#0F6E34] uppercase tracking-wide">
+                  Hafalan Cepat (1 Tarikan Napas):
+                </p>
+                <ul className="space-y-1.5">
+                  {chap.keyPoints.map((pt, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-sm text-[#1E1B16] leading-snug"
+                    >
+                      <span className="w-5 h-5 bg-[#E9F7EE] border border-[#179E4C] text-[#0F6E34] font-mono-num text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="p-3 bg-[#FEF3C7] border-2 border-[#D99B16] text-xs sm:text-sm text-[#1E1B16] leading-snug">
+              <strong>Kunci Jawab Ujian:</strong> {chap.examTip}
             </div>
           </article>
         ))}

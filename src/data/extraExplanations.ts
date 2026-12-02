@@ -79,8 +79,8 @@ export const EXTRA_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Lagu 'Mengheningkan Cipta' menggunakan tangga nada diatonis minor yang berkarakter khidmat, syahdu, dan penuh penghormatan."
   },
   "senimusik:20": {
-    bab: "Unit 2 · Keunggulan Notasi Balok",
-    pembahasan: "Notasi balok menjadi standar internasional yang mutlak karena setiap not menunjukkan letak tinggi nada dan durasi ketukan secara pasti."
+    bab: "Unit 4 · Tempo & Dinamika Lagu",
+    pembahasan: "Tanda tempo Allegro berarti cepat dan riang bersemangat, cocok untuk lagu bertema perjuangan seperti Hari Merdeka (berbeda dengan Largo atau Adagio yang lambat)."
   },
   "senimusik:21": {
     bab: "Unit 3 · Organ Penghasil Suara",
@@ -103,8 +103,8 @@ export const EXTRA_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Aturan pemenggalan kalimat lagu agar penyanyi mengambil napas di tempat yang tepat tanpa memutus arti kata disebut phrasing."
   },
   "senimusik:26": {
-    bab: "Unit 3 · Sikap Tubuh Bernyanyi",
-    pembahasan: "Saat bernyanyi berdiri maupun duduk, sikap tubuh yang benar adalah tegap dan rileks sehingga diafragma leluasa mengembang."
+    bab: "Unit 4 · Ansambel Musik Sejenis & Campuran",
+    pembahasan: "Ansambel campuran adalah penyajian musik secara bersama-sama dengan memadukan beberapa alat musik berbeda seperti pianika (melodis), gitar (harmonis), dan tamborin (ritmis)."
   },
   "senimusik:27": {
     bab: "Unit 3 · Organ Penghasil Suara",
@@ -233,8 +233,8 @@ export const EXTRA_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Sesuai contoh materi Unit 1 Buku Paket Seni Tari Kelas V, Tari Jepin Selendang menggunakan properti utama kain selendang."
   },
   "senitari:28": {
-    bab: "Unit 2 · Kerja Sama Kelompok Tari",
-    pembahasan: "Menyusun karya tari berkelompok melatih siswa berlatih gotong royong, disiplin hitungan, dan kekompakan bersama teman."
+    bab: "Unit 4 · 4 Tahap Penciptaan Tari",
+    pembahasan: "Empat tahapan penciptaan karya tari secara urut dimulai dari Eksplorasi (penjajakan gerak), Improvisasi (mengembangkan gerak spontan), Evaluasi (seleksi gerak terbaik), hingga Komposisi (penyatuan utuh)."
   },
   "senitari:29": {
     bab: "Unit 2 · Tahapan Karya Tari",
@@ -359,8 +359,8 @@ export const EXTRA_EXPLANATIONS: Record<string, QuestionExplanation> = {
     pembahasan: "Ludruk adalah seni teater tradisional rakyat khas Jawa Timur yang pementasannya diiringi gamelan dan dibuka dengan Tari Remo."
   },
   "seniteater:29": {
-    bab: "Unit 2 · Improvisasi di Panggung",
-    pembahasan: "Jika lupa satu baris dialog di atas panggung, pemain harus tetap tenang dan berimprovisasi mengikuti alur cerita agar pentas tidak berhenti."
+    bab: "Unit 4 · Tata Artistik & Teknik Tablo",
+    pembahasan: "Tablo adalah penyajian adegan teater diam membeku menyerupai patung tanpa ucapan dialog ataupun perpindahan gerak, dengan kekuatan utama pada mimik ekspresi dan komposisi tubuh."
   },
   "seniteater:30": {
     bab: "Unit 3 · Apresiasi Seni Teater",

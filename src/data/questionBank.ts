@@ -601,138 +601,138 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 25,
-        "question": "Cara mengambil keputusan bersama dengan berunding dan saling menghargai pendapat untuk mencapai kesepakatan disebut ....",
+        "question": "Semboyan persatuan bangsa Indonesia 'Bhinneka Tunggal Ika' diambil dari Kitab Sutasoma karya ....",
         "options": [
           {
             "key": "A",
-            "text": "voting"
+            "text": "Mpu Prapanca pada zaman Singasari"
           },
           {
             "key": "B",
-            "text": "musyawarah"
+            "text": "Mpu Tantular pada zaman Majapahit"
           },
           {
             "key": "C",
-            "text": "debat"
+            "text": "Mpu Gandring pada zaman Kediri"
           },
           {
             "key": "D",
-            "text": "kampanye"
+            "text": "Mpu Sendok pada zaman Mataram"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 26,
-        "question": "Salah satu manfaat utama dilaksanakannya musyawarah dalam mengambil keputusan bersama adalah ....",
+        "question": "Perhatikan tabel keragaman budaya dan wilayah di bawah ini! Rumah adat Tongkonan dan Honai secara berurutan berasal dari provinsi ....",
         "options": [
           {
             "key": "A",
-            "text": "memaksakan kehendak pribadi kepada orang lain"
+            "text": "Sumatra Barat dan Jawa Timur"
           },
           {
             "key": "B",
-            "text": "mempercepat pertengkaran antarteman"
+            "text": "Jawa Tengah dan Sumatra Barat"
           },
           {
             "key": "C",
-            "text": "keputusan hanya menguntungkan ketua kelompok"
+            "text": "Kalimantan Timur dan Maluku"
           },
           {
             "key": "D",
-            "text": "mencegah terjadinya konflik dan perpecahan antaranggota"
+            "text": "Sulawesi Selatan dan Papua"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 27,
-        "question": "Apabila dalam musyawarah kelas usulan kita tidak terpilih menjadi keputusan bersama, sikap kita sebaiknya ....",
+        "question": "Tari Remo merupakan kesenian khas Jawa Timur. Sikap tepat siswa dalam menjaga keragaman budaya daerah adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "menyalahkan ketua kelas saat rapat berakhir"
+            "text": "merasa budaya daerah sendiri paling unggul"
           },
           {
             "key": "B",
-            "text": "meninggalkan ruang kelas dengan wajah kesal"
+            "text": "menolak mempelajari tarian dari suku lain"
           },
           {
             "key": "C",
-            "text": "menerima hasil keputusan dan melaksanakannya"
+            "text": "menghormati serta melestarikan tradisi daerah"
           },
           {
             "key": "D",
-            "text": "mengajak teman untuk menolak keputusan kelas"
+            "text": "mengejek logat bahasa teman dari luar pulau"
           }
         ],
         "correctKey": "C"
       },
       {
         "number": 28,
-        "question": "Contoh kegiatan musyawarah yang sering dilakukan di lingkungan masyarakat adalah ....",
+        "question": "Sesuai Pasal 1 Ayat (1) UUD NRI Tahun 1945, Negara Indonesia ialah negara kesatuan yang berbentuk ....",
         "options": [
           {
             "key": "A",
-            "text": "rapat RT/RW untuk merencanakan kerja bakti kampung"
+            "text": "Republik"
           },
           {
             "key": "B",
-            "text": "menentukan jadwal piket kebersihan kelas"
+            "text": "Serikat"
           },
           {
             "key": "C",
-            "text": "diskusi keluarga menentukan tujuan liburan akhir pekan"
+            "text": "Kerajaan"
           },
           {
             "key": "D",
-            "text": "pemilihan ketua kelas di ruang belajar"
+            "text": "Federasi"
           }
         ],
         "correctKey": "A"
       },
       {
         "number": 29,
-        "question": "Sila Pancasila yang menjadi landasan utama dalam kegiatan musyawarah untuk mencapai mufakat adalah sila ke-....",
+        "question": "Kabupaten Sidoarjo termasuk wilayah administratif Provinsi Jawa Timur. Di sekolah, siswa dapat melaksanakan bela negara dengan cara ....",
         "options": [
           {
             "key": "A",
-            "text": "2"
+            "text": "datang terlambat saat upacara bendera"
           },
           {
             "key": "B",
-            "text": "3"
+            "text": "memilih-milih teman bermain di kelas"
           },
           {
             "key": "C",
-            "text": "1"
+            "text": "mengabaikan jadwal piket kebersihan"
           },
           {
             "key": "D",
-            "text": "4"
+            "text": "tekun belajar serta menjaga persatuan"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 30,
-        "question": "Tidak menyontek saat ujian berlangsung merupakan bentuk ketaatan siswa terhadap norma ....",
+        "question": "Tidak menyontek saat ujian sekolah merupakan wujud nyata ketaatan siswa terhadap norma ....",
         "options": [
           {
             "key": "A",
-            "text": "perdagangan antarnegara"
+            "text": "perdagangan bebas internasional"
           },
           {
             "key": "B",
-            "text": "kesusilaan dan aturan sekolah"
+            "text": "kesusilaan dan tata tertib sekolah"
           },
           {
             "key": "C",
-            "text": "lalu lintas di jalan raya"
+            "text": "lalu lintas di jalan raya kota"
           },
           {
             "key": "D",
-            "text": "adat istiadat daerah lain"
+            "text": "adat istiadat upacara perkawinan"
           }
         ],
         "correctKey": "B"
@@ -1357,69 +1357,69 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 27,
-        "question": "Rina: \"Thank you so much for showing me the way to the city library.\"\nDina: \"....\"",
+        "question": "Look at the height table below! Bagas is 152 cm and Rani is 145 cm, so Bagas is ... than Rani.",
         "options": [
           {
             "key": "A",
-            "text": "Excuse me"
+            "text": "shorter"
           },
           {
             "key": "B",
-            "text": "You're welcome"
+            "text": "taller"
           },
           {
             "key": "C",
-            "text": "I'm sorry"
+            "text": "smaller"
           },
           {
             "key": "D",
-            "text": "Good night"
+            "text": "younger"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 28,
-        "question": "We need a ... to grate cheese or coconut.",
+        "question": "Based on the price table, the backpack costs Rp120.000, the ruler Rp8.000, and the eraser Rp3.000. The backpack is ... item.",
         "options": [
           {
             "key": "A",
-            "text": "plate"
+            "text": "the cheapest"
           },
           {
             "key": "B",
-            "text": "grater"
+            "text": "the most expensive"
           },
           {
             "key": "C",
-            "text": "tray"
+            "text": "the shortest"
           },
           {
             "key": "D",
-            "text": "spatula"
+            "text": "the smallest"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 29,
-        "question": "\"There are ten snake fruits in a kilo.\" The Indonesian translation is ....",
+        "question": "Indonesian Independence Day is celebrated every year on the seventeenth of August, written in English as ....",
         "options": [
           {
             "key": "A",
-            "text": "Saya ingin membeli sepuluh kilo salak."
+            "text": "July 7th"
           },
           {
             "key": "B",
-            "text": "Ada sepuluh buah mangga dalam sekilo."
+            "text": "October 28th"
           },
           {
             "key": "C",
-            "text": "Harga sekilo salak adalah sepuluh ribu."
+            "text": "June 1st"
           },
           {
             "key": "D",
-            "text": "Ada sepuluh buah salak dalam sekilo."
+            "text": "August 17th"
           }
         ],
         "correctKey": "D"
@@ -2021,138 +2021,138 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 25,
-        "question": "Crita rakyat kang gegayutan karo alam gaib utawa dewa-dewi kaya \"Nyi Roro Kidul\" diarani ....",
+        "question": "Gatekna tabel paugeran tembang macapat ing ngisor iki! Cacahing larik saben sapada ing tembang Pocung yaiku ....",
         "options": [
           {
             "key": "A",
-            "text": "pawarta"
+            "text": "9 gatra"
           },
           {
             "key": "B",
-            "text": "mite"
+            "text": "4 gatra"
           },
           {
             "key": "C",
-            "text": "fabel"
+            "text": "6 gatra"
           },
           {
             "key": "D",
-            "text": "sage"
+            "text": "7 gatra"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 26,
-        "question": "Paraga ing crita kang nduweni watak becik lan disenengi pamaca diarani paraga ....",
+        "question": "Pathokan cacahing wanda (suku kata) lan tibaning swara pungkasan saben gatra ing tembang macapat diarani ....",
         "options": [
           {
             "key": "A",
-            "text": "antagonis"
+            "text": "guru gatra lan pupuh"
           },
           {
             "key": "B",
-            "text": "tritagonis"
+            "text": "purwakanthi lan pada"
           },
           {
             "key": "C",
-            "text": "figuran"
+            "text": "paribasan lan bebasan"
           },
           {
             "key": "D",
-            "text": "protagonis"
+            "text": "guru wilangan lan guru lagu"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 27,
-        "question": "Pitutur luhur utawa piwulang becik kang bisa dijupuk saka sawijining crita diarani ....",
+        "question": "Paribasan 'Becik ketitik ala ketara' nduweni teges tumindak becik lan tumindak ala ing tembe mburi bakal ....",
         "options": [
           {
             "key": "A",
-            "text": "amanat"
+            "text": "keweruhan kabeh asile"
           },
           {
             "key": "B",
-            "text": "alur"
+            "text": "ilanging rasa tresna"
           },
           {
             "key": "C",
-            "text": "tema"
+            "text": "njalari urip sengsara"
           },
           {
             "key": "D",
-            "text": "latar"
+            "text": "disimpen ing sajroning ati"
           }
         ],
         "correctKey": "A"
       },
       {
         "number": 28,
-        "question": "Langkah pisanan nalika arep gawe ringkesan (sinopsis) crita rakyat yaiku ....",
+        "question": "Nalika maca geguritan (puisi Jawa) ing ngarep kelas, bab kang kudu digatekake supaya pamiarsa ngerti isine yaiku ....",
         "options": [
           {
             "key": "A",
-            "text": "nambahake pacelathon anyar ing tengah-tengahing crita"
+            "text": "maca cepet-cepet tanpa mandheg"
           },
           {
             "key": "B",
-            "text": "ngowahi jeneng paraga utama miturut kekarepane dhewe"
+            "text": "ndhingkluk terus ngguyu dhewe"
           },
           {
             "key": "C",
-            "text": "maca crita kanthi titi saka wiwitan nganti pungkasan"
+            "text": "lafal, intonasi, lan ekspresi trep"
           },
           {
             "key": "D",
-            "text": "molak-malik urutan kedadeyan crita supaya luwih cekak"
+            "text": "swara lirih banget nganti ora keprungu"
           }
         ],
         "correctKey": "C"
       },
       {
         "number": 29,
-        "question": "Nalika ngringkes crita, urutan alur crita kudu ....",
+        "question": "Miturut tabel sandhangan aksara Jawa ing dhuwur, sandhangan kanggo ngowahi swara dadi muni 'u' (kaya tembung buku) yaiku ....",
         "options": [
           {
             "key": "A",
-            "text": "diwiwiti saka pungkasan dhisik"
+            "text": "wulu"
           },
           {
             "key": "B",
-            "text": "diilangi bagean masalah utamane"
+            "text": "layar"
           },
           {
             "key": "C",
-            "text": "ditulis nganggo basa asing"
+            "text": "cecak"
           },
           {
             "key": "D",
-            "text": "runtut kaya crita asline"
+            "text": "suku"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 30,
-        "question": "Tembung \"endah\" ing basa Jawa tegese ....",
+        "question": "Ing tata tulis Aksara Jawa, pigunane pasangan aksara yaiku kanggo ....",
         "options": [
           {
             "key": "A",
-            "text": "peteng"
+            "text": "mungkasi ukara ing crita rakyat"
           },
           {
             "key": "B",
-            "text": "apik banget"
+            "text": "mateni swara vokal aksara ngarepe"
           },
           {
             "key": "C",
-            "text": "amba"
+            "text": "ngganti angka taun ing prasasti"
           },
           {
             "key": "D",
-            "text": "reged"
+            "text": "nambahi muni -ng ing pungkasan"
           }
         ],
         "correctKey": "B"
@@ -2731,138 +2731,138 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 25,
-        "question": "Kata dasar \"tulis\" jika diberi awalan me- akan luluh menjadi ....",
+        "question": "Perhatikan tabel perbedaan singkatan dan akronim di bawah ini! Contoh akronim yang dibaca sebagai satu kata utuh adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "mentulis"
+            "text": "NKRI dan KTP"
           },
           {
             "key": "B",
-            "text": "metulis"
+            "text": "UUD dan DPR"
           },
           {
             "key": "C",
-            "text": "menulis"
+            "text": "Pemilu dan Puskesmas"
           },
           {
             "key": "D",
-            "text": "mengtulis"
+            "text": "SDN dan SMP"
           }
         ],
         "correctKey": "C"
       },
       {
         "number": 26,
-        "question": "Kata dasar bersuku satu \"cat\" jika diberi imbuhan me- menjadi ....",
+        "question": "Manakah kalimat berikut ini yang termasuk kalimat FAKTA sesuai data nyata di Provinsi Jawa Timur?",
         "options": [
           {
             "key": "A",
-            "text": "mencat"
+            "text": "Kunjungan ke museum terasa sangat membosankan."
           },
           {
             "key": "B",
-            "text": "mengcat"
+            "text": "Bandeng asap merupakan hidangan paling lezat di dunia."
           },
           {
             "key": "C",
-            "text": "mecat"
+            "text": "Menurutku tugas kelompok hari ini terlalu sulit."
           },
           {
             "key": "D",
-            "text": "mengecat"
+            "text": "Museum Mpu Tantular terletak di Kabupaten Sidoarjo."
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 27,
-        "question": "Akhiran -kan dan partikel -lah pada kata kerja (seperti \"Siapkan bahan!\" dan \"Guntinglah kertas sesuai pola!\") berfungsi untuk membentuk kalimat ....",
+        "question": "Penulisan huruf kapital sesuai kaidah EYD V untuk nama jabatan resmi dan wilayah geografis yang benar ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "kalimat larangan keras"
+            "text": "Kemarin gubernur jawa timur meresmikan taman kota sidoarjo."
           },
           {
             "key": "B",
-            "text": "kalimat perintah atau petunjuk"
+            "text": "Kemarin Gubernur Jawa Timur meresmikan taman kota di Sidoarjo."
           },
           {
             "key": "C",
-            "text": "kalimat berita biasa"
+            "text": "Kemarin gubernur Jawa timur meresmikan taman kota di sidoarjo."
           },
           {
             "key": "D",
-            "text": "kalimat tanya langsung"
+            "text": "Kemarin Gubernur jawa timur meresmikan taman kota di Sidoarjo."
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 28,
-        "question": "Penyajian data dan informasi penting menggunakan gabungan teks singkat serta elemen visual seperti gambar, ikon, dan grafik disebut ....",
+        "question": "'Halaman sekolah menjadi sejuk karena siswa kelas lima rajin menyiram tanaman setiap pagi.' Kalimat majemuk bertingkat tersebut menyatakan hubungan ....",
         "options": [
           {
             "key": "A",
-            "text": "infografik"
+            "text": "sebab-akibat"
           },
           {
             "key": "B",
-            "text": "surat pribadi"
+            "text": "pertentangan"
           },
           {
             "key": "C",
-            "text": "puisi bebas"
+            "text": "pemilihan"
           },
           {
             "key": "D",
-            "text": "drama panggung"
+            "text": "penjumlahan"
           }
         ],
         "correctKey": "A"
       },
       {
         "number": 29,
-        "question": "Berikut ini yang merupakan struktur teks prosedur cara membuat kerajinan tangan adalah ....",
+        "question": "Pada kalimat 'Raka menjadi pelari tercepat di kelas lima', awalan ter- pada kata 'tercepat' menyatakan makna ....",
         "options": [
           {
             "key": "A",
-            "text": "Salam Pembuka – Isi Surat – Salam Penutup"
+            "text": "tidak sengaja dilakukan"
           },
           {
             "key": "B",
-            "text": "Judul – Bait – Rima"
+            "text": "sudah terjadi sebelumnya"
           },
           {
             "key": "C",
-            "text": "Tujuan – Alat dan Bahan – Langkah-langkah"
+            "text": "tingkatan paling (superlatif)"
           },
           {
             "key": "D",
-            "text": "Orientasi – Komplikasi – Resolusi"
+            "text": "saling bergantian dengan teman"
           }
         ],
         "correctKey": "C"
       },
       {
         "number": 30,
-        "question": "Bagian surat pribadi yang berisi ucapan sapaan hangat kepada penerima surat sebelum masuk ke inti surat adalah ....",
+        "question": "Jalan-jalan ke Kota Sidoarjo / Jangan lupa membeli bandeng asap / Rajin belajar sejak kecil ya / Kelak hidupmu sukses dan mantap. Ciri rima pantun di atas berpola ....",
         "options": [
           {
             "key": "A",
-            "text": "tanda tangan pengirim"
+            "text": "a-a-b-b"
           },
           {
             "key": "B",
-            "text": "salam pembuka"
+            "text": "a-b-a-b"
           },
           {
             "key": "C",
-            "text": "tempat dan tanggal surat"
+            "text": "a-a-a-a"
           },
           {
             "key": "D",
-            "text": "alamat tujuan"
+            "text": "a-b-b-a"
           }
         ],
         "correctKey": "B"
@@ -3395,69 +3395,69 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 23,
-        "question": "Arti dari nama Surah \"Al-Lahab\" adalah ....",
+        "question": "Perhatikan tabel panjang bacaan Mad! Apabila Mad Thabi'i bertemu hamzah (ء) dalam satu kata seperti جَاءَ, panjang bacaannya ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "Manusia"
+            "text": "1 harakat (Mad Thabi'i)"
           },
           {
             "key": "B",
-            "text": "Pertolongan"
+            "text": "2 harakat (Izhar Halqi)"
           },
           {
             "key": "C",
-            "text": "Waktu Subuh"
+            "text": "3 harakat (Ikhfa Syafawi)"
           },
           {
             "key": "D",
-            "text": "Gejolak Api"
+            "text": "4–5 harakat (Mad Wajib)"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 24,
-        "question": "Bunyi ayat ke-2 Surah Al-Lahab adalah ....",
+        "question": "Berdasarkan tabel Qalqalah (ق ط ب ج د), huruf قْ mati asli di tengah kalimat pada lafaz يَقْطَعُونَ dibaca memantul ringan yang disebut ....",
         "options": [
           {
             "key": "A",
-            "text": "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ"
+            "text": "Qalqalah Kubra"
           },
           {
             "key": "B",
-            "text": "مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ"
+            "text": "Qalqalah Sughra"
           },
           {
             "key": "C",
-            "text": "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ"
+            "text": "Idgham Mimi"
           },
           {
             "key": "D",
-            "text": "وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ"
+            "text": "Iqlab Syafawi"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 25,
-        "question": "Arti dari lafaz وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ dalam Surah Al-Lahab ayat 4 adalah ....",
+        "question": "Lafaz قُلْ هُوَ اللَّهُ أَحَدٌ apabila diwaqafkan (dihentikan) pada huruf د di akhir ayat, pantulan keras tersebut dinamakan ....",
         "options": [
           {
             "key": "A",
-            "text": "Dan istrinya sang pembawa kayu bakar penyebar fitnah"
+            "text": "Qalqalah Kubra"
           },
           {
             "key": "B",
-            "text": "Tidaklah berguna baginya harta benda yang diusahakannya"
+            "text": "Qalqalah Sughra"
           },
           {
             "key": "C",
-            "text": "Di lehernya terdapat tali dari sabut yang dipintal erat"
+            "text": "Izhar Qamariyah"
           },
           {
             "key": "D",
-            "text": "Binasalah kedua tangan Abu Lahab dan binasalah ia"
+            "text": "Idgham Syamsiyah"
           }
         ],
         "correctKey": "A"
@@ -3510,23 +3510,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 28,
-        "question": "Arti dari nama Surah \"An-Nasr\" adalah ....",
+        "question": "Ketika menjumpai tanda waqaf huruf mim kecil (مـ) di atas kata dalam Al-Qur'an, pembaca harus ....",
         "options": [
           {
             "key": "A",
-            "text": "Nikmat yang Banyak"
+            "text": "dilarang keras berhenti di tempat itu"
           },
           {
             "key": "B",
-            "text": "Barang Berguna"
+            "text": "wajib meneruskan tanpa mengambil napas"
           },
           {
             "key": "C",
-            "text": "Pembukaan"
+            "text": "membaca dengung selama enam harakat"
           },
           {
             "key": "D",
-            "text": "Pertolongan"
+            "text": "wajib berhenti sejenak (Waqaf Lazim)"
           }
         ],
         "correctKey": "D"
@@ -3783,115 +3783,115 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 9,
-        "question": "Kota di Indonesia yang dilalui garis khatulistiwa (0° Lintang) dan memiliki Tugu Khatulistiwa adalah ....",
+        "question": "Berdasarkan pembagian Garis Wallace dan Weber pada buku IPAS Kelas 5, fauna khas Indonesia Bagian Tengah (Peralihan) adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "Pontianak"
+            "text": "komodo dan anoa"
           },
           {
             "key": "B",
-            "text": "Denpasar"
+            "text": "gajah dan harimau"
           },
           {
             "key": "C",
-            "text": "Semarang"
+            "text": "cenderawasih dan kasuari"
           },
           {
             "key": "D",
-            "text": "Surabaya"
+            "text": "orangutan dan badak jawa"
           }
         ],
         "correctKey": "A"
       },
       {
         "number": 10,
-        "question": "Akibat letak geografis dan pengaruh angin muson, Indonesia memiliki dua musim yaitu ....",
+        "question": "Candi Pari di Porong Sidoarjo dan keris pusaka termasuk warisan budaya benda, sedangkan contoh warisan budaya tak benda Jawa Timur ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "musim salju dan musim hujan"
+            "text": "arca batu dan prasasti kerajaan"
           },
           {
             "key": "B",
-            "text": "musim hujan dan musim kemarau"
+            "text": "Tari Remo dan seni membatik"
           },
           {
             "key": "C",
-            "text": "musim semi dan musim gugur"
+            "text": "benteng tua dan gapura candi"
           },
           {
             "key": "D",
-            "text": "musim dingin dan musim panas"
+            "text": "kapak perunggu dan guci keramik"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 11,
-        "question": "Kebutuhan manusia yang paling pokok dan wajib dipenuhi agar dapat bertahan hidup disebut kebutuhan ....",
+        "question": "Perhatikan tabel hasil percobaan IPAS di bawah ini! Pensil di dalam gelas berisi air jernih tampak seolah patah atau bengkok. Hal ini membuktikan sifat cahaya dapat ....",
         "options": [
           {
             "key": "A",
-            "text": "sekunder"
+            "text": "diuraikan menjadi pelangi"
           },
           {
             "key": "B",
-            "text": "tersier"
+            "text": "menembus benda berwarna gelap"
           },
           {
             "key": "C",
-            "text": "tambahan"
+            "text": "dipantulkan oleh permukaan datar"
           },
           {
             "key": "D",
-            "text": "primer"
+            "text": "dibiaskan saat beda kerapatan"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 12,
-        "question": "Berikut ini yang termasuk kelompok kebutuhan primer adalah ....",
+        "question": "Berdasarkan tabel percobaan di kelas, dinding gedung bioskop yang sempit dilapisi karpet peredam untuk mencegah bunyi pantul hampir bersamaan dengan suara asli yang disebut ....",
         "options": [
           {
             "key": "A",
-            "text": "televisi layar lebar, sepeda balap, dan jam tangan"
+            "text": "resonansi"
           },
           {
             "key": "B",
-            "text": "kamera digital, laptop gaming, dan sepatu bermerek"
+            "text": "frekuensi"
           },
           {
             "key": "C",
-            "text": "sandang (pakaian), pangan (makanan), dan papan (rumah)"
+            "text": "gaung"
           },
           {
             "key": "D",
-            "text": "mobil mewah, perhiasan berlian, dan liburan ke luar negeri"
+            "text": "gema"
           }
         ],
         "correctKey": "C"
       },
       {
         "number": 13,
-        "question": "Salah satu ciri pelaku ekonomi yang bijak dalam kehidupan sehari-hari adalah ....",
+        "question": "Sesuai tabel percobaan magnet, apabila dua kutub Utara magnet batang didekatkan satu sama lain, kedua ujung magnet tersebut akan saling ....",
         "options": [
           {
             "key": "A",
-            "text": "menyusun skala prioritas dengan mendahulukan kebutuhan pokok"
+            "text": "tolak-menolak menjauh"
           },
           {
             "key": "B",
-            "text": "menolak produk buatan perajin lokal"
+            "text": "tarik-menarik menempel"
           },
           {
             "key": "C",
-            "text": "membeli semua barang yang diinginkan tanpa perencanaan"
+            "text": "berhenti bergerak diam"
           },
           {
             "key": "D",
-            "text": "menghabiskan seluruh uang saku dalam satu hari"
+            "text": "hilang daya tariknya"
           }
         ],
         "correctKey": "A"
@@ -4105,23 +4105,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 23,
-        "question": "Sifat alami aliran air di permukaan bumi adalah mengalir dari ....",
+        "question": "Bagian penting di dalam paru-paru manusia yang berfungsi sebagai tempat pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂) adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "tempat rendah menuju tempat yang lebih tinggi"
+            "text": "kerongkongan"
           },
           {
             "key": "B",
-            "text": "lautan lepas menuju puncak gunung yang tinggi"
+            "text": "usus besar"
           },
           {
             "key": "C",
-            "text": "tempat tinggi hulu menuju tempat rendah hilir"
+            "text": "alveolus"
           },
           {
             "key": "D",
-            "text": "muara sungai di pesisir menuju mata air gunung"
+            "text": "lambung"
           }
         ],
         "correctKey": "C"
@@ -4470,23 +4470,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 8,
-        "question": "Urutan bilangan 34.500, 32.900, 35.100, 32.450 dari yang terkecil hingga terbesar adalah ....",
+        "question": "Jarum jam dinding sekolah menunjukkan tepat pukul 03.00. Besar sudut terkecil yang dibentuk oleh kedua jarum jam tersebut ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "32.900, 32.450, 34.500, 35.100"
+            "text": "45° (sudut lancip)"
           },
           {
             "key": "B",
-            "text": "32.450, 34.500, 32.900, 35.100"
+            "text": "120° (sudut tumpul)"
           },
           {
             "key": "C",
-            "text": "35.100, 34.500, 32.900, 32.450"
+            "text": "180° (sudut lurus)"
           },
           {
             "key": "D",
-            "text": "32.450, 32.900, 34.500, 35.100"
+            "text": "90° (sudut siku-siku)"
           }
         ],
         "correctKey": "D"
@@ -4539,23 +4539,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 11,
-        "question": "Hasil pembagian dari 72.000 : 8 adalah ....",
+        "question": "Diketahui besar dua sudut pada bangun segitiga ialah 65° dan 45°. Karena jumlah ketiga sudut segitiga 180°, besar sudut ketiganya adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "7.000"
+            "text": "60°"
           },
           {
             "key": "B",
-            "text": "6.000"
+            "text": "80°"
           },
           {
             "key": "C",
-            "text": "8.000"
+            "text": "90°"
           },
           {
             "key": "D",
-            "text": "9.000"
+            "text": "70°"
           }
         ],
         "correctKey": "D"
@@ -4838,69 +4838,69 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 24,
-        "question": "Sebuah segi enam beraturan memiliki panjang sisi 7 cm. Keliling segi enam beraturan tersebut adalah ....",
+        "question": "Perhatikan tabel penjualan buku tulis Koperasi Siswa SD Sidoarjo di bawah ini! Jumlah buku yang terjual mulai hari Senin hingga Rabu adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "42 cm"
+            "text": "47 buku"
           },
           {
             "key": "B",
-            "text": "56 cm"
+            "text": "52 buku"
           },
           {
             "key": "C",
-            "text": "35 cm"
+            "text": "43 buku"
           },
           {
             "key": "D",
-            "text": "49 cm"
+            "text": "60 buku"
           }
         ],
         "correctKey": "A"
       },
       {
         "number": 25,
-        "question": "Luas persegi dengan panjang sisi 11 cm adalah ....",
+        "question": "Sebuah bak mandi mainan berbentuk kubus memiliki panjang rusuk 12 cm. Volume maksimal kubus tersebut ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "44 cm²"
+            "text": "144 cm³"
           },
           {
             "key": "B",
-            "text": "110 cm²"
+            "text": "864 cm³"
           },
           {
             "key": "C",
-            "text": "22 cm²"
+            "text": "1.200 cm³"
           },
           {
             "key": "D",
-            "text": "121 cm²"
+            "text": "1.728 cm³"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 26,
-        "question": "Sebuah papan tulis berbentuk persegi panjang memiliki panjang 200 cm dan lebar 100 cm. Luas papan tulis tersebut adalah ....",
+        "question": "Perhatikan tabel piktogram hasil panen bandeng tambak Sidoarjo di bawah ini! Jika 1 ikon ikan mewakili 10 kg, selisih panen Tambak B dan Tambak C ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "600 cm²"
+            "text": "20 kg"
           },
           {
             "key": "B",
-            "text": "20.000 cm²"
+            "text": "30 kg"
           },
           {
             "key": "C",
-            "text": "2.000 cm²"
+            "text": "40 kg"
           },
           {
             "key": "D",
-            "text": "300 cm²"
+            "text": "60 kg"
           }
         ],
         "correctKey": "B"
@@ -5318,23 +5318,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 14,
-        "question": "Setiap makhluk yang bernyawa pasti akan mengalami kematian apabila ajalnya telah tiba. Hal ini membuktikan sifat Allah ....",
+        "question": "Peristiwa kematian manusia, bencana gempa bumi, dan gunung meletus dalam akidah Islam merupakan contoh dari ....",
         "options": [
           {
             "key": "A",
-            "text": "Al-Qawiyyu"
+            "text": "Yaumul Hisab"
           },
           {
             "key": "B",
-            "text": "Al-Muhyi"
+            "text": "Kiamat Kubra"
           },
           {
             "key": "C",
-            "text": "Al-Qayyum"
+            "text": "Yaumul Mizan"
           },
           {
             "key": "D",
-            "text": "Al-Mumit"
+            "text": "Kiamat Sughra"
           }
         ],
         "correctKey": "D"
@@ -5456,23 +5456,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 20,
-        "question": "Puasa sunah yang dilaksanakan pada tanggal 9 Zulhijah bagi kaum muslimin yang tidak sedang menunaikan ibadah haji adalah puasa ....",
+        "question": "Rukun haji yang paling utama berupa berdiam diri dan berdoa di Padang Arafah pada tanggal 9 Zulhijah dinamakan ....",
         "options": [
           {
             "key": "A",
-            "text": "Daud"
+            "text": "Tawaf"
           },
           {
             "key": "B",
-            "text": "Asyura"
+            "text": "Sa'i"
           },
           {
             "key": "C",
-            "text": "Arafah"
+            "text": "Wukuf"
           },
           {
             "key": "D",
-            "text": "Syawal"
+            "text": "Ihram"
           }
         ],
         "correctKey": "C"
@@ -5594,46 +5594,46 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 26,
-        "question": "Ketika memasuki Kota Mekah pada peristiwa Fathu Makkah, Rasulullah saw. memberikan jaminan keamanan kepada penduduk Mekah yang masuk ke rumah ....",
+        "question": "Ketika tetangga yang beragama lain sedang melaksanakan ibadah hari besarnya dengan khidmat, sikap toleransi (tasamuh) yang benar adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "Abrahah"
+            "text": "ikut merayakan ritual ibadah agamanya di tempat suci"
           },
           {
             "key": "B",
-            "text": "Abu Jahal"
+            "text": "menyetel suara musik sangat keras di depan rumahnya"
           },
           {
             "key": "C",
-            "text": "Abu Lahab"
+            "text": "mengejek tradisi perayaan agama lain bersama teman"
           },
           {
             "key": "D",
-            "text": "Abu Sufyan"
+            "text": "menghormati ketenangan ibadahnya tanpa mengganggu"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 27,
-        "question": "Sikap akhlak mulia yang ditunjukkan Rasulullah saw. kepada penduduk Mekah yang dahulu memusuhinya saat Fathu Makkah adalah ....",
+        "question": "Kerja bakti membersihkan selokan desa antara warga muslim dan nonmuslim sesama bangsa Indonesia mencerminkan persaudaraan ....",
         "options": [
           {
             "key": "A",
-            "text": "menghukum seluruh penduduk tanpa ampun"
+            "text": "Ukhuwah Islamiyah"
           },
           {
             "key": "B",
-            "text": "memaafkan mereka semua dengan lapang dada"
+            "text": "Ukhuwah Wathaniyah"
           },
           {
             "key": "C",
-            "text": "mengusir mereka keluar dari tanah Arab"
+            "text": "Ukhuwah Basyariyah"
           },
           {
             "key": "D",
-            "text": "merampas seluruh harta benda mereka"
+            "text": "Ukhuwah Nasabiyah"
           }
         ],
         "correctKey": "B"
@@ -5686,23 +5686,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 30,
-        "question": "Salah satu pesan penting dalam Khotbah Wada' Rasulullah saw. di Padang Arafah adalah ....",
+        "question": "Perhatikan tabel keteladanan sahabat Khulafaur Rasyidin di bawah ini! Khalifah kedua yang tegas memisahkan kebenaran dan kebatilan sehingga digelari Al-Faruq ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "bangsa Arab lebih mulia daripada bangsa lainnya"
+            "text": "Abu Bakar Ash-Shiddiq"
           },
           {
             "key": "B",
-            "text": "semua manusia setara di hadapan Allah kecuali ketakwaannya"
+            "text": "Umar bin Khattab"
           },
           {
             "key": "C",
-            "text": "diperbolehkannya praktik riba dalam jual beli"
+            "text": "Utsman bin Affan"
           },
           {
             "key": "D",
-            "text": "meninggalkan Al-Qur'an dan Sunah setelah Nabi wafat"
+            "text": "Ali bin Abi Thalib"
           }
         ],
         "correctKey": "B"
@@ -6120,46 +6120,46 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 18,
-        "question": "Strategi bertahan (defense) dalam permainan beregu bertujuan untuk ....",
+        "question": "Dalam olahraga bela diri pencak silat, sikap dasar menapakkan kedua kaki kuat ke lantai dengan lutut ditekuk untuk menjaga keseimbangan disebut ....",
         "options": [
           {
             "key": "A",
-            "text": "menutup ruang gerak lawan dan merebut bola sportif"
+            "text": "sikap kuda-kuda kokoh"
           },
           {
             "key": "B",
-            "text": "meninggalkan area pertahanan belakang tanpa penjagaan"
+            "text": "sikap kayang lentur"
           },
           {
             "key": "C",
-            "text": "melakukan dorongan keras terhadap pemain lawan main"
+            "text": "sikap meluncur lurus"
           },
           {
             "key": "D",
-            "text": "mengarahkan bola masuk ke dalam gawang tim sendiri"
+            "text": "sikap melayang tinggi"
           }
         ],
         "correctKey": "A"
       },
       {
         "number": 19,
-        "question": "Fungsi utama adanya peraturan dalam setiap permainan olahraga adalah ....",
+        "question": "Saat melakukan senam lantai guling depan di atas matras, setelah telapak tangan menumpu, bagian tubuh yang menyentuh matras dengan dagu menempel dada ialah ....",
         "options": [
           {
             "key": "A",
-            "text": "menguntungkan salah satu tim yang paling kuat saja"
+            "text": "ubun-ubun bagian atas kepala"
           },
           {
             "key": "B",
-            "text": "menyulitkan pemain pemula agar tidak ikut bertanding"
+            "text": "tulang dahi bagian depan muka"
           },
           {
             "key": "C",
-            "text": "membuat jalannya pertandingan cepat selesai lebih awal"
+            "text": "kedua lutut kaki kanan kiri"
           },
           {
             "key": "D",
-            "text": "menjaga ketertiban, keamanan, dan keadilan bermain"
+            "text": "tengkuk bagian leher belakang"
           }
         ],
         "correctKey": "D"
@@ -6258,69 +6258,69 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 24,
-        "question": "Contoh bentuk modifikasi alat agar permainan bola voli atau kasti lebih aman bagi siswa SD adalah ....",
+        "question": "Perhatikan tabel gerakan senam lantai di bawah ini! Gerakan menidurkan punggung lalu mengangkat kedua kaki rapat lurus ke atas sambil ditopang tangan di pinggang disebut ....",
         "options": [
           {
             "key": "A",
-            "text": "meninggikan tiang net lapangan hingga empat meter"
+            "text": "sikap kapal terbang"
           },
           {
             "key": "B",
-            "text": "mengganti bola kulit keras dengan bola plastik ringan"
+            "text": "sikap lilin"
           },
           {
             "key": "C",
-            "text": "mempersempit ukuran lapangan menjadi satu meter saja"
+            "text": "guling belakang"
           },
           {
             "key": "D",
-            "text": "menggunakan bola berbahan besi padat yang sangat berat"
+            "text": "lompat kangkang"
           }
         ],
         "correctKey": "B"
       },
       {
         "number": 25,
-        "question": "Langkah terakhir setelah merancang aturan permainan baru bersama kelompok adalah ....",
+        "question": "Berdasarkan tabel senam, ciri utama gerak berirama (senam irama) ialah keserasian gerak langkah kaki dan ayunan lengan yang mengikuti ....",
         "options": [
           {
             "key": "A",
-            "text": "membubarkan anggota kelompok sebelum jam olahraga"
+            "text": "lemparan bola kasti"
           },
           {
             "key": "B",
-            "text": "menyimpan catatan aturan di tas tanpa pernah dicoba"
+            "text": "tiupan peluit penalti"
           },
           {
             "key": "C",
-            "text": "menguji coba dan memperbaiki aturan yang kurang adil"
+            "text": "ketukan irama atau musik"
           },
           {
             "key": "D",
-            "text": "menyembunyikan daftar aturan dari kelompok belajar lain"
+            "text": "lintasan lompat jauh"
           }
         ],
         "correctKey": "C"
       },
       {
         "number": 26,
-        "question": "Nilai karakter yang dilatih ketika siswa berdiskusi menyepakati modifikasi aturan permainan bersama teman adalah ....",
+        "question": "Zat beracun utama di dalam asap rokok yang menyebabkan ketergantungan (kecanduan) serta merusak jaringan paru-paru adalah ....",
         "options": [
           {
             "key": "A",
-            "text": "kolaborasi dan komunikasi yang baik"
+            "text": "nikotin dan tar"
           },
           {
             "key": "B",
-            "text": "sikap egois dan menang sendiri"
+            "text": "oksigen dan air"
           },
           {
             "key": "C",
-            "text": "ketidakpedulian terhadap keselamatan teman"
+            "text": "kalsium dan besi"
           },
           {
             "key": "D",
-            "text": "sikap curang demi kemenangan"
+            "text": "vitamin dan serat"
           }
         ],
         "correctKey": "A"
@@ -7014,69 +7014,69 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 26,
-        "question": "Komposisi yang menyusun objek di sisi kiri dan kanan berbeda bentuk atau ukurannya, tetapi diatur jarak serta warnanya sehingga tetap terasa seimbang disebut komposisi ....",
+        "question": "Perhatikan tabel kerajinan anyaman di bawah ini! Helai bilah bambu atau daun pandan pada anyaman yang dipasang arah vertikal (tegak lurus) disebut ....",
         "options": [
           {
             "key": "A",
-            "text": "terpusat"
+            "text": "pakan"
           },
           {
             "key": "B",
-            "text": "sejajar"
+            "text": "simpul"
           },
           {
             "key": "C",
-            "text": "simetris"
+            "text": "arsir"
           },
           {
             "key": "D",
-            "text": "asimetris"
+            "text": "lungsi"
           }
         ],
         "correctKey": "D"
       },
       {
         "number": 27,
-        "question": "Komposisi yang meletakkan pusat perhatian objek utama tepat di tengah-tengah bidang gambar disebut komposisi ....",
+        "question": "Karya seni kerajinan tangan berbentuk gantungan pot dan gelang yang dibuat dari teknik merangkai simpul tali-temali disebut ....",
         "options": [
           {
             "key": "A",
-            "text": "sentral (terpusat)"
+            "text": "makrame"
           },
           {
             "key": "B",
-            "text": "menyebar"
+            "text": "kolase"
           },
           {
             "key": "C",
-            "text": "asimetris"
+            "text": "montase"
           },
           {
             "key": "D",
-            "text": "pinggir"
+            "text": "mozaik"
           }
         ],
         "correctKey": "A"
       },
       {
         "number": 28,
-        "question": "Langkah pertama yang tepat sebelum membuat gambar objek dengan proporsi dan komposisi yang baik adalah ....",
+        "question": "Berdasarkan tabel makrame, simpul dasar pembuka yang wajib dibuat pertama kali pada kayu atau cincin penggantung tali disebut simpul ....",
         "options": [
           {
             "key": "A",
-            "text": "langsung mewarnai seluruh kertas dengan spidol hitam"
+            "text": "rantai"
           },
           {
             "key": "B",
-            "text": "melakukan pengamatan terhadap perbandingan ukuran asli benda"
+            "text": "kepala"
           },
           {
             "key": "C",
-            "text": "menebalkan garis tanpa membuat sketsa terlebih dahulu"
+            "text": "ganda"
           },
           {
             "key": "D",
-            "text": "menggunting kertas gambar menjadi beberapa bagian"
+            "text": "tunggal"
           }
         ],
         "correctKey": "B"
@@ -7106,23 +7106,23 @@ export const SUBJECTS: ExamSubject[] = [
       },
       {
         "number": 30,
-        "question": "Perubahan warna secara bertahap dari warna gelap ke warna terang atau sebaliknya disebut ....",
+        "question": "Siti mengolah botol plastik bekas air mineral menjadi pot bunga gantung untuk menghias taman kelas. Kegiatan tersebut menerapkan prinsip ....",
         "options": [
           {
             "key": "A",
-            "text": "tekstur"
+            "text": "reduce (membeli kemasan baru)"
           },
           {
             "key": "B",
-            "text": "kontras"
+            "text": "burning (membakar sampah)"
           },
           {
             "key": "C",
-            "text": "gradasi"
+            "text": "recycle (mendaur ulang benda)"
           },
           {
             "key": "D",
-            "text": "repetisi"
+            "text": "throwing (membuang ke sungai)"
           }
         ],
         "correctKey": "C"
