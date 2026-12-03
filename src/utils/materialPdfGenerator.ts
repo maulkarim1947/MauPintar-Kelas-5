@@ -10,10 +10,10 @@ import {
 // A4 at ~150 DPI (exact 210:297 ratio)
 const PAGE_W_PX = 1240;
 const PAGE_H_PX = 1754;
-const MARGIN_X = 48;
-const CONTENT_W = PAGE_W_PX - MARGIN_X * 2; // 1144px
-const BODY_TOP_Y = 176;
-const FOOTER_TOP_Y = 1694;
+const MARGIN_X = 40;
+const CONTENT_W = PAGE_W_PX - MARGIN_X * 2; // 1160px
+const BODY_TOP_Y = 158;
+const FOOTER_TOP_Y = 1702;
 
 const COLOR_EMERALD = "#179E4C";
 const COLOR_EMERALD_DARK = "#0F6E34";
@@ -81,36 +81,40 @@ function wrapTextLines(
   text: string,
   maxWidth: number
 ): string[] {
-  const cleaned = text.replace(/\s+/g, " ").trim();
-  if (!cleaned) return [];
-  const words = cleaned.split(" ");
+  const paragraphs = text.split(/\r?\n/);
   const lines: string[] = [];
-  let current = "";
 
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (ctx.measureText(candidate).width <= maxWidth) {
-      current = candidate;
-    } else {
-      if (current) {
-        lines.push(current);
-        current = word;
+  for (const para of paragraphs) {
+    const cleaned = para.replace(/[ \t]+/g, " ").trim();
+    if (!cleaned) continue;
+    const words = cleaned.split(" ");
+    let current = "";
+
+    for (const word of words) {
+      const candidate = current ? `${current} ${word}` : word;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate;
       } else {
-        // Hard-break an overly long single token
-        let chunk = "";
-        for (const ch of word) {
-          if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
-            lines.push(chunk);
-            chunk = ch;
-          } else {
-            chunk += ch;
+        if (current) {
+          lines.push(current);
+          current = word;
+        } else {
+          // Hard-break an overly long single token
+          let chunk = "";
+          for (const ch of word) {
+            if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+              lines.push(chunk);
+              chunk = ch;
+            } else {
+              chunk += ch;
+            }
           }
+          current = chunk;
         }
-        current = chunk;
       }
     }
+    if (current) lines.push(current);
   }
-  if (current) lines.push(current);
   return lines;
 }
 
@@ -148,70 +152,70 @@ function drawPageChrome(
   ctx.fillRect(0, 0, PAGE_W_PX, PAGE_H_PX);
 
   // Top Emerald Header Bar
-  const headerY = 32;
-  const headerH = 68;
+  const headerY = 22;
+  const headerH = 62;
   drawRoundedOrBox(ctx, MARGIN_X, headerY, CONTENT_W, headerH, COLOR_EMERALD, COLOR_DARK, 2);
 
   // Logo thumbnail inside header
-  const logoSize = 52;
+  const logoSize = 48;
   const logoX = MARGIN_X + 10;
-  const logoY = headerY + 8;
+  const logoY = headerY + 7;
   drawRoundedOrBox(ctx, logoX, logoY, logoSize, logoSize, "#0F3D24", "#FFFFFF", 1.5);
   if (logoImg) {
     ctx.drawImage(logoImg, logoX + 1, logoY + 1, logoSize - 2, logoSize - 2);
   } else {
     ctx.fillStyle = "#FDE68A";
     ctx.font = fontStr(800, 18);
-    ctx.fillText("MP", logoX + 12, logoY + 33);
+    ctx.fillText("MP", logoX + 12, logoY + 31);
   }
 
   // Brand titles
   const textStartX = logoX + logoSize + 14;
   ctx.fillStyle = "#FFFFFF";
-  ctx.font = fontStr(800, 19);
+  ctx.font = fontStr(800, 18.5);
   ctx.fillText(
     "MAU PINTAR BIMBINGAN BELAJAR · BUKU SAKU MATERI SAS KELAS 5 SD",
     textStartX,
-    headerY + 29
+    headerY + 26
   );
 
   ctx.fillStyle = "#FEF08A";
-  ctx.font = fontStr(600, 13.5);
+  ctx.font = fontStr(600, 13);
   ctx.fillText(
-    "Kurikulum Merdeka Kemendikbudristek & Modul KKG SD Sidoarjo · Terintegrasi 30 Soal Ujian",
+    "Acuan: Buku Kemendikbudristek, CP & ATP Fase C, Erlangga, Ruangguru, Zenius & Modul KKG Sidoarjo",
     textStartX,
-    headerY + 52
+    headerY + 48
   );
 
   // Subject Strip below header
-  const stripY = headerY + headerH + 8;
-  const stripH = 54;
+  const stripY = headerY + headerH + 6;
+  const stripH = 50;
   drawRoundedOrBox(ctx, MARGIN_X, stripY, CONTENT_W, stripH, COLOR_OAK_SOFT, COLOR_GOLD, 2);
 
   ctx.fillStyle = COLOR_DARK;
-  ctx.font = fontStr(800, 18);
+  ctx.font = fontStr(800, 17.5);
   ctx.fillText(
     `${mod.subjectName.toUpperCase()} — HALAMAN ${pageInSubject} DARI 2`,
     MARGIN_X + 14,
-    stripY + 24
+    stripY + 22
   );
 
   ctx.fillStyle = COLOR_MUTED;
-  ctx.font = fontStr(600, 13);
+  ctx.font = fontStr(600, 12.5);
   const subNote =
     pageInSubject === 1
-      ? "Bagian 1: Rujukan Resmi, Konsep Inti & Tabel Pembelajaran (Bab Awal – Menengah)"
+      ? "Bagian 1: Rujukan CP/ATP, Pengertian, Ciri-Ciri & Tabel Pembelajaran Inti"
       : "Bagian 2: Materi Lanjutan, Pemetaan Strategis 30 Soal SAS & Catatan Anti-Miskonsepsi";
-  ctx.fillText(subNote, MARGIN_X + 14, stripY + 44);
+  ctx.fillText(subNote, MARGIN_X + 14, stripY + 41);
 
   // Page pill box on right of strip
   const pageTag = `Hal. ${overallPage} / ${totalPages}`;
   ctx.font = fontStr(700, 14, true);
   const tagW = ctx.measureText(pageTag).width + 24;
   const tagX = MARGIN_X + CONTENT_W - tagW - 12;
-  drawRoundedOrBox(ctx, tagX, stripY + 12, tagW, 30, "#FFFFFF", COLOR_EMERALD, 1.5);
+  drawRoundedOrBox(ctx, tagX, stripY + 10, tagW, 30, "#FFFFFF", COLOR_EMERALD, 1.5);
   ctx.fillStyle = COLOR_EMERALD_DARK;
-  ctx.fillText(pageTag, tagX + 12, stripY + 32);
+  ctx.fillText(pageTag, tagX + 12, stripY + 30);
 
   // Footer
   ctx.strokeStyle = "#C9BFA9";
@@ -222,17 +226,17 @@ function drawPageChrome(
   ctx.stroke();
 
   ctx.fillStyle = COLOR_MUTED;
-  ctx.font = fontStr(600, 12.5);
+  ctx.font = fontStr(600, 12);
   ctx.fillText(
-    "Mau Pintar Bimbingan Belajar · Materi Resmi Terintegrasi 30 Soal SAS Kelas 5 SD · Siap Cetak A4",
+    "Mau Pintar Bimbingan Belajar · Materi Lengkap CP/ATP Terintegrasi 30 Soal SAS Kelas 5 SD · Siap Cetak A4",
     MARGIN_X,
-    FOOTER_TOP_Y + 26
+    FOOTER_TOP_Y + 24
   );
 
   const rightFooter = `${mod.subjectName} (${pageInSubject}/2) · Hal. ${overallPage} dari ${totalPages}`;
-  ctx.font = fontStr(700, 12.5, true);
+  ctx.font = fontStr(700, 12, true);
   const rfW = ctx.measureText(rightFooter).width;
-  ctx.fillText(rightFooter, MARGIN_X + CONTENT_W - rfW, FOOTER_TOP_Y + 26);
+  ctx.fillText(rightFooter, MARGIN_X + CONTENT_W - rfW, FOOTER_TOP_Y + 24);
 }
 
 interface LayoutScale {
@@ -422,11 +426,11 @@ function drawTableBlock(
 
   const colWidths: number[] = [];
   if (numCols === 2) {
-    colWidths.push(CONTENT_W * 0.34, CONTENT_W * 0.66);
+    colWidths.push(CONTENT_W * 0.28, CONTENT_W * 0.72);
   } else if (numCols === 3) {
-    colWidths.push(CONTENT_W * 0.24, CONTENT_W * 0.34, CONTENT_W * 0.42);
+    colWidths.push(CONTENT_W * 0.2, CONTENT_W * 0.4, CONTENT_W * 0.4);
   } else if (numCols === 4) {
-    colWidths.push(CONTENT_W * 0.2, CONTENT_W * 0.26, CONTENT_W * 0.27, CONTENT_W * 0.27);
+    colWidths.push(CONTENT_W * 0.16, CONTENT_W * 0.28, CONTENT_W * 0.28, CONTENT_W * 0.28);
   } else {
     const eq = CONTENT_W / numCols;
     for (let i = 0; i < numCols; i++) colWidths.push(eq);
@@ -485,10 +489,20 @@ function drawTableBlock(
       );
       let cx = MARGIN_X;
       for (let c = 0; c < numCols; c++) {
-        ctx.fillStyle = c === 0 ? COLOR_DARK : "#2B2620";
-        ctx.font = fontStr(c === 0 ? 700 : 500, s.tableSize);
         const lines = cellWrapped[c];
         lines.forEach((line, idx) => {
+          const isSubLabel =
+            c > 0 && line.endsWith(":") && line.length <= 42 && !/^\d+\./.test(line);
+          if (c === 0) {
+            ctx.fillStyle = COLOR_DARK;
+            ctx.font = fontStr(700, s.tableSize);
+          } else if (isSubLabel) {
+            ctx.fillStyle = COLOR_EMERALD_DARK;
+            ctx.font = fontStr(700, s.tableSize);
+          } else {
+            ctx.fillStyle = "#2B2620";
+            ctx.font = fontStr(500, s.tableSize);
+          }
           ctx.fillText(line, cx + 8, cursor + s.tablePadY + s.tableSize + idx * s.tableLH);
         });
         if (c > 0) {

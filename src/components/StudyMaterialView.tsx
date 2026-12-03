@@ -22,6 +22,47 @@ interface StudyMaterialViewProps {
   onBackHome: () => void;
 }
 
+const renderStructuredCell = (cell: string, isFirstCol: boolean) => {
+  const lines = cell
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length <= 1) {
+    return <span>{cell}</span>;
+  }
+
+  return (
+    <div className="space-y-0.5">
+      {lines.map((line, idx) => {
+        const isLabel =
+          line.endsWith(":") && line.length <= 42 && !/^\d+\./.test(line);
+        const isListItem = /^(\d+\.|[-•▪])\s/.test(line);
+        if (isLabel) {
+          return (
+            <div
+              key={idx}
+              className={`font-bold text-[11px] sm:text-xs uppercase tracking-wide ${
+                idx > 0 ? "pt-1" : ""
+              } ${isFirstCol ? "text-[#0F6E34]" : "text-[#8C5A32]"}`}
+            >
+              {line}
+            </div>
+          );
+        }
+        return (
+          <div
+            key={idx}
+            className={isListItem ? "pl-2 text-[#1E1B16]" : "text-[#1E1B16]"}
+          >
+            {line}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
   initialSubjectId,
   onSpeak,
@@ -228,11 +269,11 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
                           {row.map((cell, cIdx) => (
                             <td
                               key={cIdx}
-                              className={`py-2 px-3 text-[#1E1B16] border-r border-[#E5E0D3] last:border-r-0 ${
+                              className={`py-2 px-3 text-[#1E1B16] border-r border-[#E5E0D3] last:border-r-0 align-top ${
                                 cIdx === 0 ? "font-bold text-[#0F6E34]" : ""
                               }`}
                             >
-                              {cell}
+                              {renderStructuredCell(cell, cIdx === 0)}
                             </td>
                           ))}
                         </tr>
